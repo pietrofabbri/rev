@@ -1,10 +1,10 @@
 # Ente certificatore nell'era AI: indice e sintesi
 
-Ultimo aggiornamento: 2026-11-18
+Ultimo aggiornamento: 2026-12-17
 
 **Il manuale operativo parte da [18-revisione-critica.md](18-revisione-critica.md)** (indice completo in [README.md](README.md)). Prezzi, decisioni, procedura e soglie vivono solo lì: questo file è solo un indice della ricerca.
 
-Documenti di ricerca (privati su claude.ai finché il promotore non li condivide):
+Documenti di ricerca (originali privati su claude.ai; dal 17 dic 2026 la copia valida, in markdown, è nel repository privato del promotore, insieme alle istruzioni per riprendere il lavoro):
 - Trattato I, le prove su AI e creatività: https://claude.ai/artifact/4uRBgLyRDNFne7GSbgWgi6
 - Trattato II, economia della certificazione: https://claude.ai/artifact/YZjQz197G5ocmRy2NjNWGv
 - Trattato III, portafoglio e piano: https://claude.ai/artifact/1JQFyfJZfmFEPs6hhtUGBK
