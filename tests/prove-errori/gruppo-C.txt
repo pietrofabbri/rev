@@ -1,0 +1,8 @@
+SAJEDINIA, Maryam, MOUSAVI, Seyed Mahed, BASILE, Valerio, «Evaluating Linguistic Speaker Profiles on Response Selection in Multi-Party Dialogue», in Atti di CLiC-it 2025, 2025, pp. 1028-1036
+LABRUNA, Tiziano, GALLO, Simone, DA SAN MARTINO, Giovanni, «Positional Bias in Binary Question Answering: How Uncertainty Shapes Model Preferences», in Atti di CLiC-it 2025, 2025, pp. 550-560
+VIGNOLI, Anna, COMBEI, Claudia Roberta, ZAPPULLA, Francesco, «Verso La Valutazione Automatizzata Dell'italiano L2: ETET Tra LLM E Tecnologie Vocali», in Atti di CLiC-it 2025, 2025, pp. 282-291
+ALZETTA, Chiara, MONTEMAGNI, Simonetta, «Low- vs High-level Lemmatization for Historical Languages. a Case Study on Italian», in Atti di CLiC-it 2025, 2025, pp. 21-30
+GOZZI, Manuel, FALLUCCHI, Francesca, «Bidirectional Emotional Influence in Human-LLM Interaction: Empirical Analysis and Methodological Framework», in Atti di CLiC-it 2025, 2025, pp. 490-499
+CASSOTTI, Pierluigi, TAHMASEBI, Nina, «A Hypothesis-Driven Framework for Detecting Lexical Semantic Change», in Atti di CLiC-it 2025, 2019, pp. 177-185
+BIANCHI, Luca, BONDIELLI, Alessandro, LENCI, Alessandro, «Seeing Cause and Time: A Visually Grounded Evaluation of Multimodal Models», in Atti di CLiC-it 2025, 2025, pp. 423-433
+BIANCHI, Luca, FERRI, Anna, «Le note silenziose. Un corpus di citazioni nelle tesi triennali», in Atti di CLiC-it 2025, 2025, pp. 44-57

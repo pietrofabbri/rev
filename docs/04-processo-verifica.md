@@ -1,6 +1,6 @@
 # Procedura di verifica
 
-Ultimo aggiornamento: 2026-11-19 · Revisione: dopo ogni 10 lavori, aggiornando i tempi reali · **Unica fonte dei tempi**
+Ultimo aggiornamento: 2026-12-24 · Revisione: dopo ogni 10 lavori, aggiornando i tempi reali · **Unica fonte dei tempi**
 
 ## Tempi obiettivo (stime mai misurate: si misurano al passo 4 di 18)
 

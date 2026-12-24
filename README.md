@@ -17,7 +17,7 @@ Il sito non ha server né build: sono file HTML, CSS e JavaScript serviti da Git
 | `registro.html` + `data/registro.json` | Registro pubblico delle verifiche |
 | `condizioni.html`, `privacy.html` | Bozze in revisione legale |
 | `tests/run.js` | Test del motore senza rete (`node tests/run.js`), eseguiti a ogni push |
-| `tests/prove-errori/` | Prova su 32 riferimenti con errori noti: resoconto, casi e programma per rifarla |
+| `tests/prove-errori/` | Prova su riferimenti con errori noti: resoconto, casi e istruzioni per rifarla con i cataloghi veri |
 
 ## Prima del lancio
 1. In `assets/config.js` compilare `contactEmail`, `operatorName`, `vatNumber`: il banner "anteprima" sparisce e i pulsanti d'ordine si attivano.
