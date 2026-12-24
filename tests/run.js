@@ -377,6 +377,198 @@ test("tra due verdi vince quello senza differenze", async () => {
   assert.ok(!r.diff);
 });
 
+// ---- servizio impeccabile (24 dic 2026): ogni difetto trovato ha qui la sua prova ----
+const art = (t, a, y, o) => ({ DOI: "10.1/x", type: "journal-article", title: t ? [t] : [], author: a.map((f) => ({ family: f, given: "A." })), issued: { "date-parts": [[y]] }, ...o });
+const cerca = (...items) => ({ ...EMPTY, "api.crossref.org/works?": reply(200, { message: { items } }) });
+const conDOI = (it, altro) => ({ ...EMPTY, ...altro, "api.crossref.org/works/10.": reply(200, { message: it }) });
+const olib = (d) => ({ ...EMPTY, "openlibrary.org": reply(200, { docs: [{ key: "/works/OL1W", ...d }] }) });
+const testo = (r) => r.found.replace(/<[^>]+>/g, "");
+
+test("mai verde: stesso titolo e anno, ma tutti altri autori", async () => {
+  setup(cerca(art("Machine learning in medicine", ["Rajkomar", "Dean"], 2019)));
+  const r = await X.checkOne("Bianchi, L. (2019). Machine learning in medicine. Rivista, 3, 1-9.");
+  assert.strictEqual(r.state, "giallo"); assert.ok(r.found.includes("altri autori") && r.found.includes("Rajkomar"));
+});
+test("titolo giusto con autori e anno sbagliati: giallo, non \"non trovato\" (R-63)", async () => {
+  setup(cerca(art("Attention is all you need", ["Vaswani"], 2017)));
+  assert.strictEqual((await X.checkOne("Bianchi, L. (2009). Attention is all you need. NeurIPS.")).state, "giallo");
+});
+test("titolo di una parola uguale per caso: nessun abbinamento", async () => {
+  setup(cerca(art("Memoria", ["Neri"], 2004)));
+  assert.strictEqual((await X.checkOne("Bianchi, L. (2019). Memoria. Torino: Einaudi.")).state, "rosso");
+});
+test("mai verde: DOI senza titolo nel catalogo", async () => {
+  setup(conDOI(art("", ["Neri"], 2019)));
+  const r = await X.checkOne("Neri, L. (2019). Un titolo qualsiasi. doi:10.1234/abc");
+  assert.strictEqual(r.state, "giallo"); assert.ok(r.found.includes("non riporta il titolo"));
+});
+test("mai verde: DOI di un titolo generico contenuto nel riferimento", async () => {
+  setup(conDOI(art("Introduction", ["Neri"], 2019)));
+  assert.strictEqual((await X.checkOne("Neri, L. (2019). Introduction to quantum cooking for students. doi:10.1234/abc")).state, "giallo");
+});
+test("mai verde: una parola del titolo sostituita", async () => {
+  setup(cerca(art("Deep learning models for early detection of lung cancer in smokers", ["Neri"], 2019)));
+  const r = await X.checkOne("Neri, A. (2019). Deep learning models for early detection of liver cancer in smokers. Rivista.");
+  assert.strictEqual(r.state, "giallo"); assert.ok(r.found.includes("lung cancer"));
+});
+test("sottotitolo mancante: verde con nota sul titolo", async () => {
+  setup(cerca(art("Il paese degli archivi: storia di una rivoluzione silenziosa", ["Neri"], 2019)));
+  const r = await X.checkOne("Neri, A. (2019). Il paese degli archivi. Rivista, 3.");
+  assert.strictEqual(r.state, "verde"); assert.deepStrictEqual(r.diff.map((d) => d.field), ["titolo"]);
+});
+test("l'autore non si cerca nel titolo", async () => {
+  setup(cerca(art("Vita di Garibaldi", ["Garibaldi"], 1998)));
+  assert.notStrictEqual((await X.checkOne("Mario Rossi, Vita di Garibaldi, Torino, Einaudi, 1998")).state, "verde");
+});
+test("articolo ritirato riconosciuto dal titolo; se non si può sapere, lo si dice", async () => {
+  setup(conDOI(art("RETRACTED: Attention is all you need", ["Vaswani"], 2017), { "openalex.org": reply(500, {}) }));
+  assert.strictEqual((await X.checkOne("Vaswani, A. (2017). Attention is all you need. doi:10.1234/abc")).state, "rosso");
+  setup(conDOI(art("Attention is all you need", ["Vaswani"], 2017), { "openalex.org": reply(500, {}) }));
+  const r = await X.checkOne("Vaswani, A. (2017). Attention is all you need. doi:10.1234/abc");
+  assert.strictEqual(r.state, "verde"); assert.ok(testo(r).includes("Non controllato: se l&#39;articolo") || testo(r).includes("Non controllato: se l'articolo"));
+  assert.strictEqual(r.limits.length, 1);
+});
+test("ISBN impossibile: da controllare", async () => {
+  setup(olib({ title: "Lezioni americane", author_name: ["Italo Calvino"], first_publish_year: 1988, publish_year: [1988] }));
+  const r = await X.checkOne("Italo Calvino, Lezioni americane, Milano, Garzanti, 1988, ISBN 978-88-04-31118-0");
+  assert.strictEqual(r.state, "giallo"); assert.ok(r.found.includes("non è valido"));
+});
+test("ISBN valido che nessuno conosce, o catalogo muto: lo si dice", async () => {
+  const libro = { title: "Lezioni americane", author_name: ["Italo Calvino"], first_publish_year: 1988, publish_year: [1988], key: "/w" };
+  const ref = "Italo Calvino, Lezioni americane, Milano, Garzanti, 1988, ISBN 9780306406157";
+  setup({ ...EMPTY, "openlibrary.org": (u) => reply(200, { docs: u.includes("isbn=") ? [] : [libro] }) });
+  let r = await X.checkOne(ref); assert.strictEqual(r.state, "verde"); assert.ok(r.found.includes("nessun catalogo consultato lo conosce"));
+  setup({ ...EMPTY, "openlibrary.org": (u) => (u.includes("isbn=") ? reply(500, {}) : reply(200, { docs: [libro] })) });
+  r = await X.checkOne(ref); assert.strictEqual(r.state, "verde"); assert.ok(r.found.includes("un catalogo non ha risposto"));
+});
+test("ISBN sconosciuto a Google: si cerca il titolo", async () => {
+  setup({ ...EMPTY, "googleapis.com/books": (u) => reply(200, u.includes("isbn%3A") ? {} : { items: [{ volumeInfo: { title: "Lezioni americane", authors: ["Italo Calvino"], publishedDate: "1988" } }] }) });
+  assert.strictEqual((await X.checkOne("Italo Calvino, Lezioni americane, Milano, Garzanti, 1988, ISBN 9780306406157")).state, "verde");
+});
+test("Open Library: anno tra le edizioni note, nessun avviso; altrimenti \"non controllato\" (R-62)", async () => {
+  const libro = { title: "Il paese mancato", author_name: ["Guido Crainz"], first_publish_year: 2003, publish_year: [2003, 2005] };
+  setup(olib(libro)); let r = await X.checkOne("Guido Crainz, Il paese mancato, Roma, Donzelli, 2005");
+  assert.strictEqual(r.state, "verde"); assert.strictEqual(r.limits.length, 0);
+  setup(olib(libro)); r = await X.checkOne("Guido Crainz, Il paese mancato, Roma, Donzelli, 1995");
+  assert.strictEqual(r.state, "verde"); assert.ok(!r.diff); assert.ok(r.limits[0].includes("l'anno 1995"));
+});
+test("solo le pagine non tornano: la nota avvisa che può sbagliare il catalogo (R-61)", async () => {
+  setup(cerca(art("Il paese degli archivi", ["Neri"], 2019, { page: "11-20" })));
+  assert.ok((await X.checkOne("Neri, A. (2019). Il paese degli archivi. Rivista, 3, 1-10.")).found.includes("guarda la prima pagina"));
+});
+test("DOI inesistente ma opera vera: da controllare, con l'opera trovata", async () => {
+  setup({ ...cerca(art("Attention is all you need", ["Vaswani"], 2017)), "api.crossref.org/works/10.": reply(404, {}), "api.datacite.org": reply(404, {}), "doi.org/api/handles": reply(404, {}) });
+  const r = await X.checkOne("Vaswani, A. (2017). Attention is all you need. doi:10.1234/sbagliato");
+  assert.strictEqual(r.state, "giallo"); assert.ok(r.found.includes("non esiste") && r.found.includes("10.1/x"));
+});
+test("DOI di un'altra agenzia (mEDRA), o doi.org muto: non lo sappiamo, mai \"non trovato\"", async () => {
+  const no = { ...EMPTY, "api.crossref.org/works/10.": reply(404, {}), "api.datacite.org": reply(404, {}) };
+  const ref = "Rossi, M. (2012). La nascita del catasto. Studi storici. doi:10.1447/12345";
+  setup({ ...no, "doi.org/api/handles": reply(200, { responseCode: 1 }) });
+  let r = await X.checkOne(ref); assert.strictEqual(r.state, "errore"); assert.ok(r.found.includes("agenzia"));
+  setup({ ...no, "doi.org/api/handles": () => { throw new TypeError("Failed to fetch"); } });
+  r = await X.checkOne(ref); assert.strictEqual(r.state, "errore"); assert.ok(r.retry);
+});
+test("DOI copiati male", () => {
+  const d = (s) => X.extractDOI(s);
+  assert.strictEqual(d("https://doi.org/10.1016/S0140-6736(97)11096-0)."), "10.1016/S0140-6736(97)11096-0");
+  assert.strictEqual(d("doi 10.1002/abc(12)"), "10.1002/abc(12)");
+  assert.strictEqual(d("https://doi.org/10.1016%2Fj.cell.2010.01.001"), "10.1016/j.cell.2010.01.001");
+  assert.strictEqual(d("DOI: 10.1016/ j.cell.2010.01.001"), "10.1016/j.cell.2010.01.001");
+  assert.strictEqual(d("<https://doi.org/10.1000/abc>"), "10.1000/abc");
+  assert.strictEqual(d("«…», doi:10.1000/abc»"), "10.1000/abc");
+});
+test("risposta senza i campi attesi, o pagina HTML: guasto, non \"non trovato\"", async () => {
+  const ref = "Rossi, M. (2021). Un libro che forse non esiste affatto. Roma: Editore.";
+  for (const b of [reply(200, { status: "ok" }), { status: 200, ok: true, json: async () => { throw new Error("<html>"); } }]) {
+    setup({ ...EMPTY, "api.crossref.org/works?": b });
+    const r = await X.checkOne(ref); assert.strictEqual(r.state, "errore"); assert.ok(r.retry && r.found.includes("Crossref"));
+  }
+});
+test("429: si aspetta e si riprova; Crossref bloccato dal browser è trattato allo stesso modo", async () => {
+  for (const guasto of [() => reply(429, {}), () => { throw new TypeError("Failed to fetch"); }]) {
+    let n = 0; const ok = reply(200, { message: { items: [art("Attention is all you need", ["Vaswani"], 2017)] } });
+    setup({ ...EMPTY, "api.crossref.org/works?": () => (++n < 3 ? guasto() : ok) });
+    assert.strictEqual((await X.checkOne("Vaswani, A. (2017). Attention is all you need. NeurIPS.")).state, "verde");
+    assert.strictEqual(n, 3);
+  }
+});
+test("429 che insiste: dopo quattro tentativi il catalogo non si interroga più", async () => {
+  let n = 0;
+  setup({ ...EMPTY, "api.crossref.org/works?": () => { n++; return reply(429, {}); } });
+  const out = await X.checkAll(Array.from({ length: 8 }, (_, i) => "Rossi, M. (2001). Titolo inventato numero " + i + ". Editore."));
+  assert.strictEqual(n, 4); assert.ok(out.results.every((r) => r.state === "errore" && r.retry));
+});
+test("Google Libri con quota finita: una sola richiesta", async () => {
+  let n = 0;
+  setup({ ...EMPTY, "googleapis.com/books": () => { n++; return reply(429, {}); } });
+  await X.checkAll(Array.from({ length: 5 }, (_, i) => "Rossi, M. (2001). Titolo inventato numero " + i + ". Editore."));
+  assert.ok(n <= 2, "richieste: " + n);
+});
+test("riprova solo le righe senza risposta", async () => {
+  let giu = true; const trovato = reply(200, { message: { items: [art("Attention is all you need", ["Vaswani"], 2017)] } });
+  setup({ ...EMPTY, "api.crossref.org/works?": () => (giu ? reply(500, {}) : trovato),
+    "googleapis.com/books": (u) => reply(200, u.includes("Lezioni") ? { items: [{ volumeInfo: { title: "Lezioni americane", authors: ["Italo Calvino"], publishedDate: "1988" } }] } : {}) });
+  const refs = ["Italo Calvino, Lezioni americane, Milano, Garzanti, 1988", "Vaswani, A. (2017). Attention is all you need. NeurIPS."];
+  const a = await X.checkAll(refs); assert.deepStrictEqual(a.results.map((r) => r.state), ["verde", "errore"]);
+  giu = false; calls = [];
+  const b = await X.checkAll(refs, null, { previous: a.raw });
+  assert.deepStrictEqual(b.results.map((r) => r.state), ["verde", "verde"]);
+  assert.ok(!calls.some((u) => u.includes("Lezioni")));
+});
+test("interruzione: le righe non raggiunte sono dichiarate, non \"non trovate\"", async () => {
+  let n = 0;
+  setup({ ...EMPTY, "api.crossref.org/works?": () => { if (++n === 3) X.stop(); return reply(200, { message: { items: [] } }); } });
+  const out = await X.checkAll(Array.from({ length: 12 }, (_, i) => "Rossi, M. (2001). Titolo inventato numero " + i + ". Editore."));
+  assert.ok(out.stopped); assert.strictEqual(out.results.filter((r) => r.state === "rosso").length < 4, true);
+  assert.ok(out.results[11].found.includes("interrotto"));
+});
+test("una riga che manda in errore il programma non ferma le altre", async () => {
+  setup({ ...EMPTY, "api.crossref.org/works?": reply(200, { message: { items: [{ title: 5, author: 7 }] } }) });
+  const out = await X.checkAll(["Rossi, M. (2001). Un titolo inventato. Editore.", "Bianchi, M. (2001). Altro titolo inventato. Editore."]);
+  assert.ok(out.results.every((r) => r && r.state === "errore"));
+});
+test("giornali, leggi, siti, tesi, rinvii e righe enormi: \"non lo sappiamo\", con il perché", async () => {
+  for (const [ref, dice] of [
+    ["Legge 7 agosto 1990, n. 241, Nuove norme in materia di procedimento amministrativo", "Normattiva"],
+    ["Cass., sez. un., 11 novembre 2008, n. 26972, in Foro it., 2009", "Legge o sentenza"],
+    ["ISTAT, Rapporto annuale, https://www.istat.it/rapporto (consultato il 3/3/2024)", "Pagina web"],
+    ["Mario Rossi, Il catasto a Ferrara, tesi di laurea, Università di Bologna, a.a. 2010/2011", "Tesi di laurea"],
+    ["P. Bianchi, «Il voto in piazza», la Repubblica, 12 marzo 2008, p. 5", "Articolo di giornale"],
+    ["Eco, Come si fa una tesi, op. cit., p. 33.", "rinvio"],
+    ["Rossi, M. (2001). " + "Un titolo che non finisce mai. ".repeat(40), "troppo lunga"]]) {
+    setup({ ...EMPTY }); const r = await X.checkOne(ref);
+    assert.strictEqual(r.state, "errore", ref); assert.ok(r.found.includes(dice), ref + " -> " + r.found);
+  }
+});
+test("dieci modi di scrivere lo stesso libro", () => {
+  for (const ref of ["Umberto Eco, Come si fa una tesi di laurea, Milano, Bompiani, 1977", "U. Eco, Come si fa una tesi di laurea, Bompiani, Milano 1977.",
+    "Eco, Umberto. Come si fa una tesi di laurea. Bompiani, 1977.", "Eco, Umberto. 1977. Come si fa una tesi di laurea. Milano: Bompiani.",
+    "Eco U., Come si fa una tesi di laurea, Milano, Bompiani, 1977", "ECO U. (1977), Come si fa una tesi di laurea, Bompiani, Milano.",
+    "ECO, Umberto, Come si fa una tesi di laurea, Milano, Bompiani, 1977", "Eco, Umberto, Come si fa una tesi di laurea, Milano, Bompiani, 1977",
+    "Eco, U. 1977, Come si fa una tesi di laurea, Bompiani, Milano.", "Eco, U. (1977). Come si fa una tesi di laurea. Milano: Bompiani."]) {
+    const p = X.parseRef(ref);
+    assert.deepStrictEqual([p.surname.toLowerCase(), p.title, p.year], ["eco", "Come si fa una tesi di laurea", 1977], ref);
+  }
+  const t = X.parseRef("Storia della scuola italiana, a cura di Mario Rossi, Torino, Einaudi, 1998.");
+  assert.deepStrictEqual([t.surname, t.title, t.publisher], ["Rossi", "Storia della scuola italiana", "Einaudi"]);
+  const r = X.parseRef("M. Rossi, La nascita del catasto, in «Studi storici», XII, 2008, 3, pp. 1-20.");
+  assert.deepStrictEqual([r.title, r.container, r.year], ["La nascita del catasto", "Studi storici", 2008]);
+  assert.strictEqual(X.parseRef("AA.VV., Storia della scuola, Laterza, Roma-Bari 1998.").surname, "");
+});
+test("bibliografia incollata da un PDF: a capo, sillabazione, titoli, numeri di pagina, \"———\"", () => {
+  const info = {}, r = X.splitRefs("Riferimenti bibliografici\n\nRossi, M. (2020). La nascita del catasto nel mezzo-\ngiorno d’Italia. Studi storici, 12,\n1-20.\n47\nEco, U. (1977). Come si fa una tesi. Bompiani.\n———, Il nome della rosa, Milano, Bompiani, 1980.\nciao ciao\n", info);
+  assert.strictEqual(r.length, 3); assert.ok(r[0].includes("mezzogiorno d’Italia. Studi storici, 12, 1-20."));
+  assert.ok(r[2].startsWith("Eco, U., Il nome della rosa"));
+  assert.strictEqual(X.splitRefs("Umberto Eco, Come si fa una tesi, Milano, Bompiani, 1977\nItalo Calvino, Lezioni americane, Milano, Garzanti, 1988\nStoria della scuola italiana, a cura di Mario Rossi, Torino, Einaudi, 1998").length, 3);
+  const c = {}; X.splitRefs("• corto\n• Eco, U. (1977). Come si fa una tesi. Bompiani.", c); assert.strictEqual(c.saltate, 1);
+});
+test("indirizzi strani dai cataloghi: nessun link pericoloso", async () => {
+  setup({ ...EMPTY, "googleapis.com/books": reply(200, { items: [{ volumeInfo: { title: "Lezioni <img src=x onerror=alert(1)> americane", authors: ["Italo Calvino"], publishedDate: "1988", infoLink: "javascript:alert(1)" } }] }) });
+  const r = await X.checkOne("Italo Calvino, Lezioni americane, Milano, Garzanti, 1988");
+  assert.ok(!/<img|href="javascript/.test(r.found));
+});
+
 (async () => {
   let fail = 0;
   for (const [name, fn] of tests){

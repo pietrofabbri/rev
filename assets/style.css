@@ -35,6 +35,7 @@ p{margin:.6em 0}
 .lead{font-size:1.18rem;color:var(--muted);max-width:var(--read);margin:.8rem 0 0}
 .small{font-size:.88rem;color:var(--muted)}
 .hidden{display:none!important}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 main{padding:40px 0 72px}
 
 /* intestazione */
@@ -96,13 +97,20 @@ progress{width:100%;height:8px;accent-color:var(--blue)}
 .pill.g{background:var(--green-soft);color:var(--green)}
 .pill.y{background:var(--amber-soft);color:var(--amber)}
 .pill.r{background:var(--red-soft);color:var(--red)}
+.pill.n{background:#e9ecf2;color:#3b455c}
+.links-row{margin-top:6px}
+.num-in{display:none}
+.summary:focus{outline:none}
+#rev-skipped:empty{display:none}
+.results .actions:not(:has(> :not(.hidden))){display:none}
 .results{margin-top:28px}
 .summary{font-size:1.15rem;margin:0 0 14px}
 .summary strong{font-weight:750}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
 th{font-size:.85rem;color:var(--muted);font-weight:600}
-td.ref{font-family:var(--type);font-size:.9rem}
+td.ref{font-family:var(--type);font-size:.9rem;overflow-wrap:anywhere}
+td{overflow-wrap:break-word}
 .table-wrap{overflow-x:auto}
 
 /* dopo il controllo */
@@ -162,6 +170,10 @@ main > ol, main > ul, main > p{max-width:var(--read)}
   .table-wrap tr{border-bottom:1px solid var(--line);padding:10px 0}
   .table-wrap td{border:0;padding:4px 0}
   td.num{display:none}
+  .num-in{display:inline}
+  .scheda textarea{font-size:16px}          /* sotto i 16px l'iPhone ingrandisce la pagina quando si scrive */
+  .actions .btn{min-height:44px}
+  .links-row a{display:inline-block;padding:6px 0}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{.site-head,.site-foot,.preview,.next,.actions{display:none}}

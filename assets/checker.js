@@ -1,9 +1,10 @@
 /*
  * REV — controllo automatico delle bibliografie.
  * Gira nel browser del visitatore: nessun server, nessun dato conservato.
- * Fonti: cataloghi propri (CSV), Crossref, DataCite (DOI di arXiv, Zenodo…), Google Libri, Open Library, OpenAlex (ritiri).
- * Regola: "non trovato" non significa "inesistente"; se un catalogo non risponde
- * l'esito è "non verificato", mai "non trovato".
+ * Fonti: cataloghi propri (CSV), Crossref, DataCite (DOI di arXiv, Zenodo…), Google Libri, Open Library, OpenAlex (ritiri),
+ * doi.org (il DOI esiste, quando Crossref e DataCite non lo conoscono).
+ * Regole: un verde sbagliato è il difetto peggiore, nel dubbio si dice "non lo sappiamo";
+ * "non trovato" non significa "inesistente"; se un catalogo non risponde l'esito non è mai "non trovato".
  */
 (function(root){
   "use strict";
@@ -454,7 +455,7 @@
     names = names.filter(Boolean);
     var aM = authorMatch(names, ref, parsed);
     var yM = !!(year && candYears.some(function(y){ return y && Math.abs(y - year) <= 1; }));
-    var ctx = {anon: parsed.anon || !!(parsed.title && !parsed.surname), noAuthors: !names.length, unread: !parsed.title, words: tokens(parsed.title ? mainTitle(parsed.title) : cleanTitle(title)).length};
+    var ctx = {anon: parsed.anon || !!(parsed.title && !parsed.surname), noAuthors: !names.length, unread: !parsed.title, words: tokens(!parsed.title ? cleanTitle(title) : share(parsed.title, cleanTitle(title) + " " + cleanTitle(subtitle)) >= 0.85 ? parsed.title : mainTitle(parsed.title)).length};
     // Anno esatto a parità del resto: sceglie l'edizione giusta tra più schede uguali.
     var exact = candYears.indexOf(year) > -1;
     return {sim:sim, aM:aM, yM:yM, year:year, noAuthors:!names.length, state:judge(sim, aM, yM, ctx), score: sim + (aM ? .4 : 0) + (yM ? .1 : 0) + (exact ? .1 : 0)};
@@ -463,16 +464,16 @@
   function link(url, text){ return /^https?:\/\//i.test(url||"") ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + "</a>" : esc(text); }
 
   // ---------- rete ----------
-  // Una richiesta alla volta per catalogo. Se un catalogo dice "troppe richieste" (429) si aspetta
+  // Poche richieste alla volta per catalogo (l'ultimo numero): Crossref ne vuole una sola. Se un catalogo dice "troppe richieste" (429) si aspetta
   // sempre di più; dopo tre attese non lo si interroga più per questo controllo, e l'esito è "non verificato".
   // Nel browser il 429 di Crossref arriva come errore di rete generico: per questo i due casi si trattano allo stesso modo.
-  var HOSTS = [[/crossref\.org/,"Crossref",300],[/datacite\.org/,"DataCite",150],[/googleapis\.com/,"Google Libri",100],[/openlibrary\.org/,"Open Library",350],[/openalex\.org/,"OpenAlex",100],[/doi\.org/,"doi.org",150]];
+  var HOSTS = [[/crossref\.org/,"Crossref",300,1],[/datacite\.org/,"DataCite",150,1],[/googleapis\.com/,"Google Libri",100,2],[/openlibrary\.org/,"Open Library",350,2],[/openalex\.org/,"OpenAlex",100,2],[/doi\.org/,"doi.org",150,1]];
   var net;
   function resetNet(){ net = {hosts:{}, stopped:false, ctls:[], onWait:null}; }
   resetNet();
   function hostOf(url){
-    var h = HOSTS.filter(function(x){ return x[0].test(url.split("?")[0]); })[0] || [null, "il catalogo", 0];
-    return net.hosts[h[1]] || (net.hosts[h[1]] = {name:h[1], gap:h[2], tail:Promise.resolve(), closed:false, fails:0});
+    var h = HOSTS.filter(function(x){ return x[0].test(url.split("?")[0]); })[0] || [null, "un catalogo", 0, 1];
+    return net.hosts[h[1]] || (net.hosts[h[1]] = {name:h[1], gap:h[2], tails:new Array(h[3]).fill(Promise.resolve()), turn:0, closed:false, fails:0});
   }
   function withPolite(url){
     if (!C.politeEmail || !/crossref|openalex/.test(url)) return url;
@@ -484,8 +485,8 @@
   function netError(host, why){ var e = new Error(host.name + ": " + why); e.catalog = host.name; return e; }
   function getJSON(url, opts){
     var h = hostOf(url), n = net;
-    var job = h.tail.then(function(){ return ask(url, opts || {}, h, n); });
-    h.tail = job.catch(function(){});
+    var k = h.turn++ % h.tails.length, job = h.tails[k].then(function(){ return ask(url, opts || {}, h, n); });
+    h.tails[k] = job.catch(function(){});
     return job;
   }
   // opts.missingOk: il 404 vuol dire "non registrato". opts.shape: una risposta senza i campi attesi è un guasto, non un "non trovato".
@@ -986,26 +987,53 @@
 
   // ---------- interfaccia (solo se la pagina contiene il modulo) ----------
   if (typeof document === "undefined") return;
-  var LABEL = {verde:["Trovato","g"], giallo:["Da controllare","y"], rosso:["Non trovato","r"], errore:["Non verificato","y"]};
+  var LABEL = {verde:["Trovato","g"], giallo:["Da controllare","y"], rosso:["Non trovato","r"], errore:["Non lo sappiamo","n"]};
   function $(id){ return document.getElementById(id); }
+  function show(id, on){ if ($(id)) $(id).classList.toggle("hidden", !on); }
   function init(){
     if (!$("rev-input")) return;
-    var lastReport = "", lastOut = null;
-    $("rev-max").textContent = C.maxRefs || 30;
-    $("rev-run").addEventListener("click", async function(){
-      var refs = splitRefs($("rev-input").value), st = $("rev-status");
-      if (!refs.length){ st.textContent = "Incolla almeno un riferimento, uno per riga."; return; }
-      var max = C.maxRefs || 30;
-      st.textContent = refs.length > max ? "Controllo i primi " + max + " riferimenti su " + refs.length + "…" : "Controllo " + refs.length + " riferimenti…";
-      var btn = $("rev-run"); btn.disabled = true;
-      var prog = $("rev-progress"); prog.classList.remove("hidden"); prog.value = 0;
-      var out = await checkAll(refs, function(d, n){ prog.max = n; prog.value = d; });
-      lastReport = render(out.list, out.results); lastOut = out;
-      if (root.REV_LINK && root.REV_LINK.run) root.REV_LINK.run(out.list);
-      btn.disabled = false; prog.classList.add("hidden"); st.textContent = "Fatto.";
-    });
+    var max = C.maxRefs || 30, all = [], start = 0, last = null, report = "", running = false;
+    $("rev-max").textContent = max;
+    function say(t){ $("rev-status").textContent = t; }
+    function busy(on){
+      running = on;
+      $("rev-run").disabled = on; $("rev-clear").disabled = on; $("rev-input").readOnly = on;
+      if ($("rev-file")) $("rev-file").disabled = on;
+      ["rev-retry","rev-next"].forEach(function(id){ if ($(id)) $(id).disabled = on; });
+      show("rev-stop", on); show("rev-progress", on); show("rev-count", on);
+    }
+    async function run(previous){
+      if (running) return;
+      if (navigator.onLine === false){ say("Sei senza connessione: il controllo ha bisogno di internet. Il testo resta qui, riprova quando torna la rete."); return; }
+      var block = all.slice(start, start + max), n = previous ? previous.filter(function(r){ return r.retry; }).length : block.length;
+      busy(true); $("rev-copied").textContent = "";
+      say("Controllo " + n + (n === 1 ? " riferimento." : " riferimenti.") + (n > 5 ? " Può volerci un minuto o due." : ""));
+      var prog = $("rev-progress"); prog.value = 0; prog.max = n; $("rev-count").textContent = "0 di " + n;
+      try {
+        var out = await checkAll(block, function(d, t){ prog.max = t; prog.value = d; $("rev-count").textContent = d + " di " + t; },
+          {previous:previous, onWait:function(name, ms){ say(name + " è lento o ha troppe richieste: aspettiamo " + Math.round(ms / 1000) + " secondi e riproviamo. Puoi interrompere e tenere i risultati già pronti."); }});
+        last = out; report = render(out.list, out.results, start, all.length);
+        if (root.REV_LINK && root.REV_LINK.run) root.REV_LINK.run(out.list);
+        say(out.stopped ? "Controllo interrotto." : "Fatto.");
+        $("rev-summary").focus({preventScroll:true}); $("rev-results").scrollIntoView({block:"start"});
+      } catch(e){ say("Il controllo si è fermato per un errore nostro. Il testo è ancora qui: riprova, o controlla poche righe alla volta."); }
+      finally { busy(false); }
+    }
+    function begin(){
+      var info = {}; all = splitRefs($("rev-input").value, info); start = 0;
+      if (!all.length){ say(info.saltate ? "Le righe sono troppo corte per essere riferimenti: servono almeno autore e titolo." : "Incolla almeno un riferimento, uno per riga."); $("rev-input").focus(); return; }
+      var note = $("rev-skipped");
+      if (note) note.textContent = info.saltate ? (info.saltate === 1 ? "Una riga era troppo corta e non è stata controllata." : info.saltate + " righe erano troppo corte e non sono state controllate.") : "";
+      run(null);
+    }
+    $("rev-run").addEventListener("click", begin);
+    $("rev-input").addEventListener("keydown", function(e){ if (e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); if (!running) begin(); } });
+    if ($("rev-stop")) $("rev-stop").addEventListener("click", function(){ say("Mi fermo…"); stop(); $("rev-run").focus(); });
+    if ($("rev-retry")) $("rev-retry").addEventListener("click", function(){ if (last) run(last.raw); });
+    if ($("rev-next")) $("rev-next").addEventListener("click", function(){ start += max; run(null); });
     $("rev-clear").addEventListener("click", function(){
-      $("rev-input").value = ""; $("rev-results").classList.add("hidden"); $("rev-status").textContent = "";
+      $("rev-input").value = ""; show("rev-results", false); show("rev-notes", false); say(""); all = []; last = null; $("rev-input").focus();
+      if ($("rev-file-status")) $("rev-file-status").textContent = "";
     });
     function download(name, text, type){
       var a = document.createElement("a"), url = URL.createObjectURL(new Blob([text], {type:type}));
@@ -1013,41 +1041,50 @@
       setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1000);
     }
     if ($("rev-ris")) $("rev-ris").addEventListener("click", function(){
-      if (lastOut) download("bibliografia-rev.ris", toRIS(buildRecords(lastOut.list, lastOut.results)), "application/x-research-info-systems");
+      if (last) download("bibliografia-rev.ris", toRIS(buildRecords(last.list, last.results)), "application/x-research-info-systems");
     });
     if ($("rev-bib")) $("rev-bib").addEventListener("click", function(){
-      if (lastOut) download("bibliografia-rev.bib", toBibTeX(buildRecords(lastOut.list, lastOut.results)), "application/x-bibtex");
+      if (last) download("bibliografia-rev.bib", toBibTeX(buildRecords(last.list, last.results)), "application/x-bibtex");
     });
     $("rev-copy").addEventListener("click", async function(){
-      try { await navigator.clipboard.writeText(lastReport); $("rev-copied").textContent = "Copiato."; }
+      try { await navigator.clipboard.writeText(report); $("rev-copied").textContent = "Copiato."; }
       catch(e){ $("rev-copied").textContent = "Copia non riuscita: seleziona la tabella e copiala a mano."; }
     });
   }
-  function render(list, results){
-    var counts = {verde:0, giallo:0, rosso:0, errore:0}, noted = 0, rows = $("rev-rows"), lines = [];
+  function render(list, results, start, total){
+    var counts = {verde:0, giallo:0, rosso:0, errore:0}, noted = 0, limited = 0, retry = 0, rows = $("rev-rows"), lines = [];
     rows.innerHTML = "";
     results.forEach(function(r, i){
-      counts[r.state]++;
+      counts[r.state]++; if (r.retry) retry++;
       if (r.state === "verde" && r.diff) noted++;
-      var lab = LABEL[r.state];
-      var tr = document.createElement("tr");
-      var more = r.state === "verde" ? "" : '<div class="small" style="margin-top:6px">Cerca a mano: ' +
+      if (r.state === "verde" && r.limits && r.limits.length) limited++;
+      var lab = LABEL[r.state], n = start + i + 1;
+      var tr = document.createElement("tr"); tr.setAttribute("role", "row");
+      var more = r.state === "verde" && !r.diff ? "" : '<div class="small links-row">Cerca a mano: ' +
         searchLinks(list[i]).map(function(l){ return link(l[1], l[0]); }).join(" · ") + "</div>";
-      tr.innerHTML = '<td class="num">' + (i+1) + '</td><td><span class="pill ' + lab[1] + '">' + lab[0] + '</span></td><td class="ref">' + esc(list[i]) + "</td><td>" + r.found + more + "</td>";
+      tr.innerHTML = '<td role="cell" class="num">' + n + '</td><td role="cell"><span class="pill ' + lab[1] + '">' + lab[0] + '</span></td><td role="cell" class="ref"><span class="num-in">' + n + ". </span>" + esc(list[i]) + '</td><td role="cell">' + r.found + more + "</td>";
       rows.appendChild(tr);
       var tmp = document.createElement("div"); tmp.innerHTML = r.found;
-      lines.push((i+1) + ". [" + lab[0] + "] " + list[i] + "\n   " + tmp.textContent);
+      lines.push(n + ". [" + lab[0] + "] " + list[i] + "\n   " + tmp.textContent);
     });
-    var n = results.length, open = counts.giallo + counts.rosso + counts.errore;
-    $("rev-summary").innerHTML = "Su " + n + " riferiment" + (n === 1 ? "o" : "i") + ": <strong>" + counts.verde + " trovat" + (counts.verde === 1 ? "o" : "i") + "</strong>" +
-      (noted ? " (" + noted + " con dati diversi dal catalogo)" : "") + ", " +
-      (counts.giallo + counts.errore) + " da controllare, " + counts.rosso + " non trovat" + (counts.rosso === 1 ? "o" : "i") + ".";
-    $("rev-results").classList.remove("hidden");
+    var n = results.length, open = counts.giallo + counts.rosso + counts.errore, left = total - start - n;
+    function many(k, one, more){ return k + " " + (k === 1 ? one : more); }
+    var extra = [];
+    if (noted) extra.push(noted + " con dati diversi dal catalogo");
+    if (limited) extra.push(limited + " con un dato che non abbiamo potuto controllare");
+    var said = "Su " + many(n, "riferimento", "riferimenti") + ": " + "<strong>" + many(counts.verde, "trovato", "trovati") + "</strong>" + (extra.length ? " (" + extra.join(", ") + ")" : "") +
+      ", " + counts.giallo + " da controllare, " + many(counts.rosso, "non trovato", "non trovati") +
+      (counts.errore ? ", " + counts.errore + " su cui non sappiamo rispondere" : "") + ".";
+    var rest = left > 0 ? " <strong>" + (left === 1 ? "Resta 1 riferimento non ancora controllato." : "Restano " + left + " riferimenti non ancora controllati.") + "</strong>" : "";
+    $("rev-summary").innerHTML = said + rest;
+    show("rev-retry", retry > 0); if ($("rev-retry")) $("rev-retry").textContent = retry === 1 ? "Riprova la riga senza risposta" : "Riprova le " + retry + " righe senza risposta";
+    show("rev-next", left > 0); if ($("rev-next")) $("rev-next").textContent = left === 1 ? "Controlla l'ultimo" : "Controlla i successivi " + Math.min(left, C.maxRefs || 30);
+    show("rev-results", true);
     if ($("rev-cta-title")) $("rev-cta-title").innerHTML = open ? 'Riferimenti da controllare a mano: <span id="rev-cta-count">' + open + "</span>"
-      : "Tutte le fonti sono nei cataloghi" + (noted ? ", ma " + noted + (noted === 1 ? " ha" : " hanno") + " dati diversi" : "");
-    else $("rev-cta-count").textContent = open;
-    return "Controllo automatico della bibliografia (" + new Date().toLocaleDateString("it-IT") + ")\n\n" + lines.join("\n") +
-      "\n\n\"Non trovato\" non significa \"inesistente\". Controllo automatico: non confronta rivista, editore e città e non valuta il contenuto delle fonti.";
+      : "Le opere sono nei cataloghi" + (noted ? ", ma " + noted + (noted === 1 ? " ha" : " hanno") + " dati diversi" : "");
+    else if ($("rev-cta-count")) $("rev-cta-count").textContent = open;
+    return "Controllo automatico della bibliografia (" + new Date().toLocaleDateString("it-IT") + ")\n" + $("rev-summary").textContent + "\n\n" + lines.join("\n") +
+      "\n\n\"Trovato\" vuol dire che l'opera esiste, non che tutti i dati sono giusti. \"Non trovato\" non significa \"inesistente\". Il controllo automatico non confronta rivista, editore e città e non valuta il contenuto delle fonti.";
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })(typeof window !== "undefined" ? window : globalThis);
