@@ -77,8 +77,11 @@ function ripulite(risposte) {
 }
 function rileggi(file) {
   const d = JSON.parse(fs.readFileSync(file, "utf8"));
+  // Lo strumento può chiedere a Open Library campi in più rispetto al giorno della prova: conta la domanda, non i campi.
+  const chiave = (u) => decodeURIComponent(u).replace(/&fields=[^&]*/, "").toLowerCase(), risposte = {};
+  Object.keys(d.risposte).forEach((u) => { risposte[chiave(u)] = d.risposte[u]; });
   const f = async (url) => {
-    const x = d.risposte[url];
+    const x = risposte[chiave(url)];
     if (!x) throw new Error("risposta non registrata: " + url);
     if (!x.status) throw new Error("catalogo non raggiungibile");
     return { status: x.status, ok: x.status >= 200 && x.status < 300, json: async () => x.corpo, text: async () => JSON.stringify(x.corpo) };

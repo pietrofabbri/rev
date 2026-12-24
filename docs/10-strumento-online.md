@@ -35,11 +35,11 @@ Si può incollare la bibliografia oppure caricare il file della tesi (Word, PDF,
 
 Controlla fino a 30 riferimenti nel browser del visitatore, nell'ordine:
 1. cataloghi propri in CSV, se configurati (oggi nessuno; in futuro l'archivio, D-12);
-2. per i DOI, Crossref e poi DataCite; per il resto, Crossref, Google Libri e controllo dell'ISBN su Open Library, in parallelo (libri cercati per titolo e cognome);
+2. per i DOI, Crossref, poi DataCite, poi doi.org (dice solo se il DOI esiste) insieme a una ricerca per titolo; per il resto, Crossref, Google Libri e controllo dell'ISBN su Open Library, in parallelo (libri cercati per titolo e cognome);
 3. Open Library per titolo e cognome;
 4. OpenAlex per gli articoli ritirati.
 
-Esiti: verde, giallo, rosso, "non verificato". Accanto al verde, dal 24 dic (D-29), la nota "Dati diversi dal catalogo" se non tornano anno, cognomi degli autori o pagine. Non confronta rivista o convegno, editore e città, né gli autori in più. Con "et al." guarda solo il primo autore; vale sia l'anno a stampa sia quello online; nei libri basta che torni un autore. Un ISBN che corrisponde a un altro titolo dà sempre giallo, anche se il titolo esiste; lo stesso ISBN in due righe dà giallo a entrambe. Per ogni non verde, link già pronti a OPAC SBN (ricerca per parole chiave: cognome e prime parole del titolo), Google Libri e Google Scholar. Gli articoli di quotidiano sono sempre "non verificato", con il rinvio all'archivio della testata. Se un catalogo non risponde, l'esito non è mai rosso. Nessun server, nessun dato conservato.
+Esiti: "Trovato" (verde), "Da controllare" (giallo), "Non trovato" (rosso), "Ritirato", "Non lo sappiamo" (fino al 24 dic si chiamava "non verificato"). Il verde chiede titolo **e** autore (D-30). Accanto al verde, la nota "Dati diversi dal catalogo" se non tornano titolo, anno, cognomi degli autori o pagine (D-29), e "Non controllato" per ciò che non si è potuto guardare. Non confronta rivista o convegno, editore e città, né gli autori in più. Con "et al." guarda solo il primo autore; vale sia l'anno a stampa sia quello online; nei libri basta che torni un autore. Un ISBN che corrisponde a un altro titolo dà sempre giallo, anche se il titolo esiste; lo stesso ISBN in due righe dà giallo a entrambe. Per ogni non verde, link già pronti a OPAC SBN (ricerca per parole chiave: cognome e prime parole del titolo), Google Libri e Google Scholar. Se non si trovano, giornali, leggi, siti, tesi e rinvii ("op. cit.") sono "Non lo sappiamo", con l'indicazione di dove cercare. Se un catalogo non risponde, l'esito non è mai rosso. Nessun server, nessun dato conservato.
 
 ## Configurazione
 Tutto in `assets/config.js`: contatti e partita IVA (finché mancano il sito resta in "anteprima"), prezzi, cataloghi propri, `politeEmail` e `googleBooksKey`. La chiave Google Libri è pubblica per forza (si usa dal browser): la proteggono le restrizioni su Google Cloud, cioè sito `https://pietrofabbri.github.io/*` e sola Books API (progetto "My First Project", "Chiave API 1"), da aggiornare se il sito cambia indirizzo (R-28). Attenzione: la regola sul sito va scritta per dominio (`/*`), non per cartella (`/rev/*`), altrimenti Google rifiuta le richieste. I prezzi del sito vengono solo da lì e devono coincidere con [02](02-offerta.md).
@@ -48,7 +48,8 @@ Tutto in `assets/config.js`: contatti e partita IVA (finché mancano il sito res
 Su GitHub: Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.
 
 ## Test
-- **Automatici:** `node tests/run.js` (26 casi, 10 presi dalle prove dal vivo del 19 nov), eseguiti da GitHub a ogni modifica.
+- **Automatici:** `node tests/run.js` (77 casi) e `node tests/stili.js` (93 articoli in dieci stili), eseguiti da GitHub a ogni modifica.
+- **Nel browser:** `node tests/browser.js` (13 prove: telefono, tastiera, cataloghi lenti, senza rete). Da lanciare a mano prima di pubblicare.
 - **Dal vivo, obbligatorio prima di annunciarlo (passo 3 di 18):**
 
 | Caso | Esito atteso |
@@ -69,7 +70,7 @@ Su GitHub: Settings → Pages → Deploy from a branch → `main` / `(root)` →
 | 19 nov, 2° giro (strumento corretto) | **18** | 1 (ISBN ripetuto, giusto) | 0 | 11, tutti per Google Libri | ISBN scambiato: giallo, giusto. Inventato: non verificato | — | **Non ancora superato** (18 su 20), nessun falso verde. Manca solo la chiave Google Libri (R-40) |
 | 19 nov, 3° giro (con chiave Google Libri) | **23** | 4 (ISBN ripetuto ×2, 2 edizioni simili) | 1 (falso: Curatolo 1911) | 2 | Inventato: rosso. ISBN scambiato: giallo. Entrambi giusti | — | **Superato.** Nessun verde falso |
 
-**24 dic, prova sugli errori noti** (32 articoli e 8 libri, dal cloud, senza Google Libri): anno, autori e pagine sbagliati degli articoli tutti segnalati; falsi allarmi sulle pagine per un convegno registrato male in Crossref; libri di Open Library senza nota sull'anno. Dati e limiti in `tests/dal-vivo/2026-12-24-prove-errori.md`.
+**24 dic, prova sugli errori noti** (32 articoli e 8 libri, dal cloud, senza Google Libri): anno, autori e pagine sbagliati degli articoli tutti segnalati; falsi allarmi sulle pagine per un convegno registrato male in Crossref; libri di Open Library senza nota sull'anno. Dal sito, la sera, con Google Libri: segnalati anche gli anni sbagliati dei libri, rossi i riferimenti inventati. Dati e limiti in `tests/dal-vivo/2026-12-24-prove-errori.md`.
 
 ## Ordini
 Oggi: per email. Con D-25 (passo 10 di 18): link di pagamento; dopo il pagamento, **pagina di conferma con numero d'ordine e indirizzo a cui inviare il file**; nella pagina d'ordine, accettazione delle condizioni e due caselle di consenso (registro pubblico, archivio); avviso del pagamento sul telefono del responsabile.

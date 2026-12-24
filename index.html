@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>REV · Controlla gratis la tua bibliografia</title>
-<meta name="description" content="Incolla la bibliografia: in un minuto vedi quali opere sono nei cataloghi, quali hanno anno, autori o pagine diversi da quelli registrati e quali nessun catalogo conosce. Gratis, senza registrazione.">
+<meta name="description" content="Incolla la bibliografia: in pochi minuti vedi quali opere sono nei cataloghi, quali hanno anno, autori o pagine diversi da quelli registrati e quali nessun catalogo conosce. Gratis, senza registrazione.">
 <meta property="og:title" content="REV · Le tue fonti esistono davvero?">
 <meta property="og:description" content="Controllo gratuito della bibliografia. Per tesi e libri, la verifica completa con correzioni pronte e firma di chi ha verificato.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <body>
 <main class="wrap">
   <h1>Le tue fonti esistono davvero?</h1>
-  <p class="lead">Incolla la bibliografia e premi <strong>Controlla le fonti</strong>. In un minuto vedi, riferimento per riferimento, se l'opera è nei cataloghi online, se anno, autori o pagine sono diversi da quelli registrati, o se nessun catalogo la conosce. Gratis, senza registrazione.</p>
+  <p class="lead">Incolla la bibliografia e premi <strong>Controlla le fonti</strong>. In pochi minuti vedi, riferimento per riferimento, se l'opera è nei cataloghi online, se anno, autori o pagine sono diversi da quelli registrati, o se nessun catalogo la conosce. Gratis, senza registrazione.</p>
 
   <section class="scheda" aria-labelledby="t-check">
     <div class="scheda-head"><span id="t-check">Controllo gratuito</span><span>fino a <span id="rev-max">30</span> riferimenti</span></div>
@@ -22,30 +22,38 @@
       <span class="small">oppure incolla la bibliografia qui sotto. Il file resta sul tuo computer: lo leggiamo nel browser.</span>
     </div>
     <p id="rev-file-status" class="small" role="status" aria-live="polite"></p>
-    <label for="rev-input">Un riferimento per riga, in qualsiasi stile</label>
+    <label for="rev-input">Un riferimento per riga. Se una voce va a capo, proviamo a riunirla</label>
     <textarea id="rev-input" spellcheck="false" placeholder="Eco, U. (1977). Come si fa una tesi di laurea. Milano: Bompiani.&#10;CRAINZ, Guido, Il paese mancato, Roma, Donzelli, 2003.&#10;Vaswani, A. et al. (2017). Attention Is All You Need. NeurIPS."></textarea>
     <div class="actions">
       <button class="btn" id="rev-run" type="button">Controlla le fonti</button>
+      <button class="btn ghost hidden" id="rev-stop" type="button">Interrompi</button>
       <button class="btn ghost" id="rev-clear" type="button">Svuota</button>
+      <span id="rev-count" class="small hidden" aria-hidden="true"></span>
       <span id="rev-status" class="small" role="status" aria-live="polite"></span>
     </div>
-    <progress id="rev-progress" class="hidden" value="0" max="1"></progress>
+    <progress id="rev-progress" class="hidden" value="0" max="1" aria-label="Riferimenti controllati"></progress>
     <ul class="legend" aria-label="Come leggere gli esiti">
-      <li><span class="pill g">Trovato</span> l'opera è nei cataloghi. Se anno, autori o pagine sono diversi da quelli registrati, lo trovi scritto accanto</li>
-      <li><span class="pill y">Da controllare</span> corrispondenza solo parziale, titolo diverso da quello del DOI, ISBN di un'altra opera, oppure un catalogo non ha risposto</li>
-      <li><span class="pill r">Non trovato</span> nessun catalogo la conosce: può esistere lo stesso</li>
+      <li><span class="pill g">Trovato</span> l'opera è nei cataloghi. Se titolo, anno, autori o pagine sono diversi, o se un dato non si può controllare, lo trovi scritto accanto</li>
+      <li><span class="pill y">Da controllare</span> qualcosa non torna: stesso titolo ma altri autori, titolo diverso da quello del DOI, DOI o ISBN sbagliato</li>
+      <li><span class="pill r">Non trovato</span> nessun catalogo la conosce: può esistere lo stesso. <strong>Ritirato</strong>: l'articolo esiste, ma la rivista lo ha annullato</li>
+      <li><span class="pill n">Non lo sappiamo</span> un catalogo non ha risposto, oppure è una fonte che i cataloghi non registrano (giornali, siti, leggi)</li>
     </ul>
   </section>
   <section id="rev-notes" class="notes-box hidden" aria-live="polite"></section>
-  <p class="small">I riferimenti partono dal tuo browser verso Crossref, DataCite, Google Libri, Open Library e OpenAlex; i link citati, verso la Wayback Machine e i siti stessi. Noi non li riceviamo e non li conserviamo. <a href="privacy.html">Privacy</a></p>
+  <p class="small">I riferimenti partono dal tuo browser verso Crossref, DataCite, doi.org, Google Libri, Open Library e OpenAlex; i link citati, verso la Wayback Machine e i siti stessi. Noi non li riceviamo e non li conserviamo. <a href="privacy.html">Privacy</a></p>
 
-  <section id="rev-results" class="results hidden" aria-live="polite">
-    <h2 class="hidden">Risultato del controllo</h2>
-    <p id="rev-summary" class="summary"></p>
+  <section id="rev-results" class="results hidden" aria-labelledby="t-results">
+    <h2 id="t-results" class="visually-hidden">Risultato del controllo</h2>
+    <p id="rev-summary" class="summary" tabindex="-1"></p>
+    <p id="rev-skipped" class="small"></p>
+    <div class="actions">
+      <button class="btn hidden" id="rev-next" type="button"></button>
+      <button class="btn ghost hidden" id="rev-retry" type="button"></button>
+    </div>
     <div class="table-wrap">
-      <table>
-        <thead><tr><th class="num">#</th><th>Esito</th><th>Riferimento</th><th>Che cosa abbiamo trovato</th></tr></thead>
-        <tbody id="rev-rows"></tbody>
+      <table role="table" aria-labelledby="t-results">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" class="num">#</th><th role="columnheader">Esito</th><th role="columnheader">Riferimento</th><th role="columnheader">Che cosa abbiamo trovato</th></tr></thead>
+        <tbody id="rev-rows" role="rowgroup"></tbody>
       </table>
     </div>
     <div class="actions">

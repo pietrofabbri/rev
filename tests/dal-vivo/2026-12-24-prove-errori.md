@@ -3,7 +3,7 @@
 **In breve.** Con le schede vere di Crossref lo strumento segnala anno, autori e pagine sbagliati proprio come nella simulazione. Ci sono però tre cose che la simulazione non mostrava:
 1. **Falsi allarmi sulle pagine.** Crossref ha le pagine sbagliate per un intero convegno. Su 93 articoli citati giusti, 30 ricevono la nota "Dati diversi dal catalogo".
 2. **Libri senza nota.** Se un libro è trovato solo in Open Library, l'anno sbagliato non viene segnalato.
-3. **Google Libri non ha risposto.** Per 13 riferimenti su 40 manca quindi l'esito finale. Serve ancora la prova dal sito.
+3. **Google Libri non ha risposto** dal terminale. La sera abbiamo rifatto quei casi **dal sito**, dove risponde: vedi "Seconda prova", in fondo.
 
 **I minuti umani mancano.** Da qui non si possono misurare. La tabella del cronometro in `docs/04` resta vuota.
 
@@ -87,8 +87,29 @@ I casi giusti erano pochi. Abbiamo quindi chiesto a Crossref le schede dei 93 ar
 - **Aver scelto una nota e non un giallo (D-29) è confermato.** Con il giallo, 30 riferimenti giusti sarebbero finiti tra quelli "da controllare".
 - **Tre proposte per il promotore** (`docs/18`, R-61, R-62, R-63). Il codice del sito non è stato cambiato.
 
+## Seconda prova, la sera, dal sito
+Sito pubblico, browser Chromium comandato da Claude, 19 riferimenti: gruppi L e C, più A12, B9, B12. Google Libri ha sempre risposto. DataCite e OpenAlex no: bloccati dalla rete del cloud.
+
+| Righe | Esito |
+|---|---|
+| L1-L3, giusti | verdi. L1 con falso allarme sull'anno: Google ha l'edizione 1983, il riferimento è del 1977 |
+| L4 e L7, anno sbagliato | verdi **con nota sull'anno**: segnalati |
+| L5, editore e città sbagliati | verde: limite noto |
+| L6, autore sostituito; L8, inventato | rossi |
+| C1-C8 | 6 rossi, 2 senza esito perché Crossref ha rifiutato la richiesta. Conferma: per questi atti serve la ricerca a mano |
+| B9, autori e anno sbagliati; B12, inventato | rossi |
+| A12, DOI inesistente | senza esito: DataCite bloccato |
+
+Con Google Libri attivo, quindi, i libri vanno come nella simulazione, più un falso allarme.
+
+## Dopo le correzioni (branch `cantiere/impeccabile`)
+Rileggendo le stesse risposte con lo strumento corretto (`prova.js --rileggi`):
+- errori scoperti da 13 a **16**, contando come scoperti anche L4 e L7, dove ora è scritto "anno non controllato"; sfuggiti da 3 a **1** (L5, l'editore);
+- A10 resta scoperto per caso: la nota esce per le pagine sbagliate di Crossref, non per il convegno;
+- falsi allarmi da 3 a 4: su L1 lo strumento dice che l'anno non è stato controllato.
+
 ## Che cosa manca
-- **La prova dal sito con Google Libri**, almeno per i gruppi C e L e per A12, B9, B12. Istruzioni in `tests/prove-errori/README.md`, prova 1.
+- **Provare dal sito A12**: servono DataCite e doi.org, che dal cloud non si raggiungono.
 - **I minuti umani.**
 - **Il link "Cerca a mano" di OPAC SBN.** Dal cloud OPAC chiede una verifica "non sono un robot". Ci siamo fermati lì.
 - Riviste, saggi in volume e quotidiani non sono nel campione. I libri sono solo 8.
