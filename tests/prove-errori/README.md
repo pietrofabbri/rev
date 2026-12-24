@@ -2,7 +2,7 @@
 
 > **Aggiornamento, 24 dicembre: la proposta è approvata e fatta (D-29).** I 12 verdi sbagliati restano verdi, ma 10 hanno ora la nota "Dati diversi dal catalogo"; nessuna nota sui riferimenti giusti. Sui 93 articoli la nota esce sempre per anno, autori e pagine, mai per il convegno; i 9 verdi di R-60 sono diventati rossi. Quello che segue descrive lo strumento **prima** della correzione. 
 
-> **Prova con i cataloghi veri: fatta il 24 dicembre dal cloud, tranne Google Libri.** Risultati in [`../dal-vivo/2026-12-24-prove-errori.md`](../dal-vivo/2026-12-24-prove-errori.md). In breve: negli articoli anno, autori e pagine sbagliati sono segnalati; Crossref ha le pagine sbagliate per un intero convegno e dà falsi allarmi; i libri trovati solo in Open Library non hanno la nota. Mancano la prova dal sito con Google Libri e i minuti umani.
+> **Prova con i cataloghi veri: fatta il 24 dicembre dal cloud, e la sera dal sito.** Risultati in [`../dal-vivo/2026-12-24-prove-errori.md`](../dal-vivo/2026-12-24-prove-errori.md). In breve: negli articoli anno, autori e pagine sbagliati sono segnalati; Crossref ha le pagine sbagliate per un intero convegno e dà falsi allarmi; i libri trovati solo in Open Library non hanno la nota. La sera è stata fatta anche la prova dal sito, con Google Libri. Dopo, lo strumento è stato reso più severo (D-30): gli esiti attesi qui sotto sono quelli nuovi. Mancano i minuti umani.
 
 **In breve.** Il verde dice che l'opera esiste, non che i suoi dati sono giusti. Su 16 riferimenti sbagliati apposta, 12 sono usciti verdi: tutti con anno, autori, pagine, convegno o titolo sbagliati. Le fonti inventate e i DOI sbagliati invece non passano.
 
@@ -100,17 +100,17 @@ Servono un computer con internet normale e Chrome. La prova 1 basta da sola. La 
 3. Incollare nella casella "Un riferimento per riga" e premere **Controlla le fonti**. Aspettare "Fatto.".
 4. Premere **Copia il risultato** e incollarlo in un file di testo, sotto il titolo "Gruppo A".
 5. Premere **Svuota** e ripetere i passi 2-4 con [gruppo-B.txt](https://github.com/pietrofabbri/rev/blob/main/tests/prove-errori/gruppo-B.txt), [gruppo-C.txt](https://github.com/pietrofabbri/rev/blob/main/tests/prove-errori/gruppo-C.txt) e [gruppo-L.txt](https://github.com/pietrofabbri/rev/blob/main/tests/prove-errori/gruppo-L.txt). Un gruppo alla volta: il massimo è 30 righe.
-6. Se una riga dice "Non verificato" perché un catalogo non ha risposto, rifare quel gruppo dopo qualche minuto.
+6. Se una riga dice "Non lo sappiamo" perché un catalogo non ha risposto, rifare quel gruppo dopo qualche minuto.
 7. Confrontare con la tabella qui sotto. La riga 1 del gruppo A è A1, la riga 2 è A2 e così via. "Trovato" = verde, "Da controllare" = giallo, "Non trovato" = rosso. Accanto ai verdi, guardare anche se compare "Dati diversi dal catalogo" (nella tabella: "nota").
 
 | Gruppo | Righe giuste | Esito atteso delle righe sbagliate |
 |---|---|---|
-| A | 1-4, verdi; 2 con nota sulle pagine | 5-10 verdi con nota, 11 giallo, 12 rosso |
-| B | 1-4, verdi; 1 e 4 con nota sulle pagine | 5-8, 10 e 11 verdi con nota; 9 e 12 rossi |
+| A | 1-4, verdi; 2 con nota sulle pagine | 5-10 verdi con nota, 11 e 12 gialli |
+| B | 1-4, verdi; 1 e 4 con nota sulle pagine | 5-7, 10 e 11 verdi con nota; 8 e 9 gialli; 12 rosso |
 | C | 1-5, rossi | 6-8 rossi |
 | L | 1-3, verdi | 4, 5 e 7 verdi; 6 e 8 rossi |
 
-Per A e B la tabella tiene conto della prova dal vivo del 24 dicembre. Le note su A2, A10, B1, B4 e B11 vengono da pagine sbagliate in Crossref: se il catalogo le corregge, spariscono. Per L 4 e 7 la nota sull'anno è la cosa da guardare: dal cloud, senza Google Libri, non è uscita.
+Per A e B la tabella tiene conto della prova dal vivo del 24 dicembre. Le note su A2, A10, B1, B4 e B11 vengono da pagine sbagliate in Crossref: se il catalogo le corregge, spariscono. Per L 4 e 7 la nota sull'anno è uscita la sera del 24 dicembre, dal sito, con Google Libri. "Non lo sappiamo" fino al 24 dicembre si chiamava "Non verificato".
 
 ### Prova 2, dal terminale (Claude sul Mac; serve Node 18 o successivo)
 ```
