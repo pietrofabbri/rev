@@ -160,7 +160,7 @@ test("cognomi composti", () => {
   assert.strictEqual(X.surnameOf("Giuseppe Cesare Abba"), "Abba");
   assert.strictEqual(X.surnameOf("Alexandre Dumas (padre)"), "Dumas");
   assert.ok(X.searchLinks("Denis Mack Smith, I Savoia re d'Italia, Milano, Rizzoli, 1990.")[0][1].includes("fieldvalue%5B1%5D=Mack%20Smith%20savoia"));
-  assert.ok(X.searchLinks("FOFI, Goffredo, Il ’68 senza Lenin, Roma, e/o, 1998.")[0][1].includes("fieldvalue%5B1%5D=FOFI%20senza%20lenin"));
+  assert.ok(X.searchLinks("FOFI, Goffredo, Il ’68 senza Lenin, Roma, e/o, 1998.")[0][1].includes("fieldvalue%5B1%5D=Fofi%20senza%20lenin"));
 });
 test("titolo corto di Crossref non combacia con tutto", async () => {
   setup({ ...EMPTY, "api.crossref.org/works?": reply(200, { message: { items: [
@@ -204,15 +204,15 @@ test("ISBN giusto confermato da Open Library: verde", async () => {
 // ---- casi reali della prova a secco del 19 nov (articolo di storia con 104 note) ----
 test("stile COGNOME, Nome", () => {
   const a = X.parseRef("FANTONI, Gianluca, Italy through the Red Lens, Londra, Palgrave, 2019.");
-  assert.strictEqual(a.surname, "FANTONI"); assert.strictEqual(a.title, "Italy through the Red Lens"); assert.strictEqual(a.year, 2019);
+  assert.strictEqual(a.surname, "Fantoni"); assert.strictEqual(a.title, "Italy through the Red Lens"); assert.strictEqual(a.year, 2019);
   const b = X.parseRef("MASONI, Tullio, VECCHI, Paolo, Cinenotizie in poesia e prosa. Zavattini e la non-fiction, Torino, Lindau, 2000, p. 3.");
-  assert.strictEqual(b.surname, "MASONI"); assert.strictEqual(b.title, "Cinenotizie in poesia e prosa. Zavattini e la non-fiction"); assert.strictEqual(b.year, 2000);
+  assert.strictEqual(b.surname, "Masoni"); assert.strictEqual(b.title, "Cinenotizie in poesia e prosa. Zavattini e la non-fiction"); assert.strictEqual(b.year, 2000);
   const c = X.parseRef("BARLETTA, Luigi (a cura di), Scritti scostumati per uno zibaldone gregorettiano, Napoli, Guida, 2012, p. 14.");
   assert.strictEqual(c.title, "Scritti scostumati per uno zibaldone gregorettiano");
   const d = X.parseRef("BRUNETTA, Gian Piero, Cent’anni di cinema italiano. Dal 1945 ai giorni nostri, vol. 2, Roma-Bari, Laterza, 2004.");
-  assert.strictEqual(d.surname, "BRUNETTA"); assert.ok(d.title.startsWith("Cent’anni di cinema italiano"));
+  assert.strictEqual(d.surname, "Brunetta"); assert.ok(d.title.startsWith("Cent’anni di cinema italiano"));
   const e = X.parseRef("DELLA CASA, Stefano, «Il cinema militante», in CANOVA, Gianni (ed.), Storia del cinema italiano, Venezia, Marsilio, 2002, pp. 3-9.");
-  assert.strictEqual(e.surname, "DELLA CASA"); assert.strictEqual(e.title, "Il cinema militante");
+  assert.strictEqual(e.surname, "Della Casa"); assert.strictEqual(e.title, "Il cinema militante");
 });
 test("articolo di quotidiano: mai rosso", async () => {
   setup({ ...EMPTY });
