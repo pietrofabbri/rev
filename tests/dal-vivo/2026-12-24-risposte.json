@@ -1,0 +1,4413 @@
+{
+ "data": "2026-12-24T15:02:32.538Z",
+ "risposte": {
+  "https://api.crossref.org/works/10.18653%2Fv1%2F2025.naacl-long.354": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "DOI": "10.18653/v1/2025.naacl-long.354",
+     "title": [
+      "Wav2Prompt: End-to-End Speech Prompt Learning and Task-based Fine-tuning for Text-based LLMs"
+     ],
+     "subtitle": [],
+     "author": [
+      {
+       "family": "Deng",
+       "given": "Keqi"
+      },
+      {
+       "family": "Sun",
+       "given": "Guangzhi"
+      },
+      {
+       "family": "Woodland",
+       "given": "Phil"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "published-print": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "6940-6956",
+     "publisher": "Association for Computational Linguistics"
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.naacl-long.354?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://api.crossref.org/works/10.18653%2Fv1%2F2025.emnlp-main.1742": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "DOI": "10.18653/v1/2025.emnlp-main.1742",
+     "title": [
+      "Conflicting Needles in a Haystack: How LLMs behave when faced with contradictory information"
+     ],
+     "subtitle": [],
+     "author": [
+      {
+       "family": "Kurfali",
+       "given": "Murathan"
+      },
+      {
+       "family": "Östling",
+       "given": "Robert"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "published-print": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "34349-34364",
+     "publisher": "Association for Computational Linguistics"
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.emnlp-main.1742?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://api.crossref.org/works/10.18653%2Fv1%2F2025.naacl-long.187": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "DOI": "10.18653/v1/2025.naacl-long.187",
+     "title": [
+      "CluSanT: Differentially Private and Semantically Coherent Text Sanitization"
+     ],
+     "subtitle": [],
+     "author": [
+      {
+       "family": "Awon",
+       "given": "Ahmed Musa"
+      },
+      {
+       "family": "Lu",
+       "given": "Yun"
+      },
+      {
+       "family": "Potka",
+       "given": "Shera"
+      },
+      {
+       "family": "Thomo",
+       "given": "Alex"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "published-print": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "3676-3693",
+     "publisher": "Association for Computational Linguistics"
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.naacl-long.187?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://api.crossref.org/works/10.18653%2Fv1%2F2025.acl-long.242": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "DOI": "10.18653/v1/2025.acl-long.242",
+     "title": [
+      "On the Limit of Language Models as Planning Formalizers"
+     ],
+     "subtitle": [],
+     "author": [
+      {
+       "family": "Huang",
+       "given": "Cassie"
+      },
+      {
+       "family": "Zhang",
+       "given": "Li"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "published-print": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "4880-4904",
+     "publisher": "Association for Computational Linguistics"
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.acl-long.242?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://api.crossref.org/works/10.18653%2Fv1%2F2025.naacl-long.621": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "DOI": "10.18653/v1/2025.naacl-long.621",
+     "title": [
+      "ParaICL: Towards Parallel In-Context Learning"
+     ],
+     "subtitle": [],
+     "author": [
+      {
+       "family": "Li",
+       "given": "Xingxuan"
+      },
+      {
+       "family": "Nguyen",
+       "given": "Xuan-Phi"
+      },
+      {
+       "family": "Joty",
+       "given": "Shafiq"
+      },
+      {
+       "family": "Bing",
+       "given": "Lidong"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "published-print": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "12501-12511",
+     "publisher": "Association for Computational Linguistics"
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.naacl-long.621?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://api.crossref.org/works/10.18653%2Fv1%2F2025.naacl-long.564": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "DOI": "10.18653/v1/2025.naacl-long.564",
+     "title": [
+      "REFFLY: Melody-Constrained Lyrics Editing Model"
+     ],
+     "subtitle": [],
+     "author": [
+      {
+       "family": "Zhao",
+       "given": "Songyan"
+      },
+      {
+       "family": "Li",
+       "given": "Bingxuan"
+      },
+      {
+       "family": "Tian",
+       "given": "Yufei"
+      },
+      {
+       "family": "Peng",
+       "given": "Nanyun"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "published-print": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "11295-11315",
+     "publisher": "Association for Computational Linguistics"
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.naacl-long.564?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://api.crossref.org/works/10.18653%2Fv1%2F2025.emnlp-main.973": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "DOI": "10.18653/v1/2025.emnlp-main.973",
+     "title": [
+      "MA-GTS: A Multi-Agent Framework for Solving Complex Graph Problems in Real-World Applications"
+     ],
+     "subtitle": [],
+     "author": [
+      {
+       "family": "Yuan",
+       "given": "Zike"
+      },
+      {
+       "family": "Liu",
+       "given": "Ming"
+      },
+      {
+       "family": "Wang",
+       "given": "Hui"
+      },
+      {
+       "family": "Qin",
+       "given": "Bing"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "published-print": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "19297-19315",
+     "publisher": "Association for Computational Linguistics"
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.emnlp-main.973?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://api.crossref.org/works/10.18653%2Fv1%2F2025.naacl-long.55": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "DOI": "10.18653/v1/2025.naacl-long.55",
+     "title": [
+      "Generating Complex Question Decompositions in the Face of Distribution Shifts"
+     ],
+     "subtitle": [],
+     "author": [
+      {
+       "family": "Han",
+       "given": "Kelvin"
+      },
+      {
+       "family": "Gardent",
+       "given": "Claire"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "published-print": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "1189-1211",
+     "publisher": "Association for Computational Linguistics"
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.naacl-long.55?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://api.crossref.org/works/10.18653%2Fv1%2F2025.emnlp-main.534": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "DOI": "10.18653/v1/2025.emnlp-main.534",
+     "title": [
+      "On the Role of Model Prior in Real-World Inductive Reasoning"
+     ],
+     "subtitle": [],
+     "author": [
+      {
+       "family": "Liu",
+       "given": "Zhuo"
+      },
+      {
+       "family": "Yu",
+       "given": "Ding"
+      },
+      {
+       "family": "He",
+       "given": "Hangfeng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "published-print": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "10571-10594",
+     "publisher": "Association for Computational Linguistics"
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.emnlp-main.534?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://api.crossref.org/works/10.18653%2Fv1%2F2025.emnlp-main.1439": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "DOI": "10.18653/v1/2025.emnlp-main.1439",
+     "title": [
+      "Unsupervised Concept Vector Extraction for Bias Control in LLMs"
+     ],
+     "subtitle": [],
+     "author": [
+      {
+       "family": "Cyberey",
+       "given": "Hannah"
+      },
+      {
+       "family": "Ji",
+       "given": "Yangfeng"
+      },
+      {
+       "family": "Evans",
+       "given": "David"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "published-print": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "28321-28343",
+     "publisher": "Association for Computational Linguistics"
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.emnlp-main.1439?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://api.crossref.org/works/10.18653%2Fv1%2F2025.emnlp-main.1519": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "DOI": "10.18653/v1/2025.emnlp-main.1519",
+     "title": [
+      "TSVer: A Benchmark for Fact Verification Against Time-Series Evidence"
+     ],
+     "subtitle": [],
+     "author": [
+      {
+       "family": "Strong",
+       "given": "Marek"
+      },
+      {
+       "family": "Vlachos",
+       "given": "Andreas"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "published-print": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "29894-29914",
+     "publisher": "Association for Computational Linguistics"
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.emnlp-main.1519?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://api.crossref.org/works/10.18653%2Fv1%2F2025.acl-long.99999": {
+   "status": 404,
+   "corpo": null
+  },
+  "https://api.datacite.org/dois/10.18653%2Fv1%2F2025.acl-long.99999": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=PatentScore%20inauthor%3AYoo": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Yoo%2C%20Y.%2C%20Xu%2C%20Q.%2C%20%26%20Cao%2C%20L.%20(2025).%20PatentScore%3A%20Multi-dimensional%20Evaluation%20of%20LLM-Generated%20Patent%20Claims.%20In%20Proceedings%20of%20the%202025%20Conference%20on%20Empirical%20Methods%20in%20Natural%20Language%20Processing%20(pp.%2030727-30746).": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.18653/v1/2025.emnlp-main.1564",
+       "title": [
+        "PatentScore: Multi-dimensional Evaluation of LLM-Generated Patent Claims"
+       ],
+       "author": [
+        {
+         "family": "Yoo",
+         "given": "Yongmin"
+        },
+        {
+         "family": "Xu",
+         "given": "Qiongkai"
+        },
+        {
+         "family": "Cao",
+         "given": "Longbing"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+       ],
+       "page": "30715-30734",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.emnlp-main.640",
+       "title": [
+        "Evaluating LLM-Generated Diagrams as Graphs"
+       ],
+       "author": [
+        {
+         "family": "Liang",
+         "given": "Chumeng"
+        },
+        {
+         "family": "You",
+         "given": "Jiaxuan"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+       ],
+       "page": "12689-12701",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.emnlp-main.872",
+       "title": [
+        "Media Source Matters More Than Content: Unveiling Political Bias in LLM-Generated Citations"
+       ],
+       "author": [
+        {
+         "family": "Dai",
+         "given": "Sunhao"
+        },
+        {
+         "family": "Cao",
+         "given": "Zhanshuo"
+        },
+        {
+         "family": "Wang",
+         "given": "Wenjie"
+        },
+        {
+         "family": "Pang",
+         "given": "Liang"
+        },
+        {
+         "family": "Xu",
+         "given": "Jun"
+        },
+        {
+         "family": "Ng",
+         "given": "See-Kiong"
+        },
+        {
+         "family": "Chua",
+         "given": "Tat-Seng"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+       ],
+       "page": "17267-17287",
+       "publisher": "Association for Computational Linguistics"
+      }
+     ]
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.emnlp-main.1564?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Improving%20Dialogue%20State%20Tracking%20through%20Combinatorial%20Search%20for%20In-Context%20Examples%20inauthor%3APyun": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Pyun%2C%20H.%2C%20Park%2C%20Y.%2C%20%26%20Jo%2C%20Y.%20(2025).%20Improving%20Dialogue%20State%20Tracking%20through%20Combinatorial%20Search%20for%20In-Context%20Examples.%20In%20Proceedings%20of%20the%2063rd%20Annual%20Meeting%20of%20the%20Association%20for%20Computational%20Linguistics%20(Volume%201%3A%20Long%20Papers)%20(pp.%2028694-28714).": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.18653/v1/2025.acl-long.1393",
+       "title": [
+        "Improving Dialogue State Tracking through Combinatorial Search for In-Context Examples"
+       ],
+       "author": [
+        {
+         "family": "Pyun",
+         "given": "Haesung"
+        },
+        {
+         "family": "Park",
+         "given": "Yoonah"
+        },
+        {
+         "family": "Jo",
+         "given": "Yohan"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "28694-28714",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.acl-long.920",
+       "title": [
+        "Improving Dialogue Discourse Parsing through Discourse-aware Utterance Clarification"
+       ],
+       "author": [
+        {
+         "family": "Fan",
+         "given": "Yaxin"
+        },
+        {
+         "family": "Li",
+         "given": "Peifeng"
+        },
+        {
+         "family": "Zhu",
+         "given": "Qiaoming"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "18800-18816",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.acl-long",
+       "title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings",
+       "publisher": "Association for Computational Linguistics"
+      }
+     ]
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.acl-long.1393?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Reliability%20of%20Topic%20Modeling%20inauthor%3ASchroeder": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Schroeder%2C%20K.%2C%20%26%20Wood-Doughty%2C%20Z.%20(2025).%20Reliability%20of%20Topic%20Modeling.%20In%20Proceedings%20of%20the%202025%20Conference%20of%20the%20Nations%20of%20the%20Americas%20Chapter%20of%20the%20Association%20for%20Computational%20Linguistics%3A%20Human%20Language%20Technologies%20(Volume%201%3A%20Long%20Papers)%20(pp.%202649-2662).": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.18653/v1/2025.naacl-long.134",
+       "title": [
+        "Reliability of Topic Modeling"
+       ],
+       "author": [
+        {
+         "family": "Schroeder",
+         "given": "Kayla"
+        },
+        {
+         "family": "Wood-Doughty",
+         "given": "Zach"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+       ],
+       "page": "2649-2662",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.naacl-long",
+       "title": [
+        "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.naacl-short",
+       "title": [
+        "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 2: Short Papers)"
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings",
+       "publisher": "Association for Computational Linguistics"
+      }
+     ]
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.naacl-long.134?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=LCES%20inauthor%3AShibata": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Shibata%2C%20T.%2C%20%26%20Miyamura%2C%20Y.%20(2025).%20LCES%3A%20Zero-shot%20Automated%20Essay%20Scoring%20via%20Pairwise%20Comparisons%20Using%20Large%20Language%20Models.%20In%20Proceedings%20of%20the%202025%20Conference%20on%20Empirical%20Methods%20in%20Natural%20Language%20Processing%20(pp.%2029988-30001).": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.18653/v1/2025.emnlp-main.1523",
+       "title": [
+        "LCES: Zero-shot Automated Essay Scoring via Pairwise Comparisons Using Large Language Models"
+       ],
+       "author": [
+        {
+         "family": "Shibata",
+         "given": "Takumi"
+        },
+        {
+         "family": "Miyamura",
+         "given": "Yuichi"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+       ],
+       "page": "29976-29989",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.emnlp-main.1601",
+       "title": [
+        "Beyond Pairwise: Global Zero-shot Temporal Graph Generation"
+       ],
+       "author": [
+        {
+         "family": "Eirew",
+         "given": "Alon"
+        },
+        {
+         "family": "Bar",
+         "given": "Kfir"
+        },
+        {
+         "family": "Dagan",
+         "given": "Ido"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+       ],
+       "page": "31428-31446",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2023.emnlp-main.354",
+       "title": [
+        "ZEROTOP: Zero-Shot Task-Oriented Semantic Parsing using Large Language Models"
+       ],
+       "author": [
+        {
+         "family": "Mekala",
+         "given": "Dheeraj"
+        },
+        {
+         "family": "Wolfe",
+         "given": "Jason"
+        },
+        {
+         "family": "Roy",
+         "given": "Subhro"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2023
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2023
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing"
+       ],
+       "page": "5792-5799",
+       "publisher": "Association for Computational Linguistics"
+      }
+     ]
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.emnlp-main.1523?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Ensemble%20Watermarks%20for%20Large%20Language%20Models%20inauthor%3ANiess": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Niess%2C%20G.%2C%20%26%20Kern%2C%20R.%20(2024).%20Ensemble%20Watermarks%20for%20Large%20Language%20Models.%20In%20Proceedings%20of%20the%2063rd%20Annual%20Meeting%20of%20the%20Association%20for%20Computational%20Linguistics%20(Volume%201%3A%20Long%20Papers)%20(pp.%202903-2916).": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.18653/v1/2025.acl-long.145",
+       "title": [
+        "Ensemble Watermarks for Large Language Models"
+       ],
+       "author": [
+        {
+         "family": "Niess",
+         "given": "Georg"
+        },
+        {
+         "family": "Kern",
+         "given": "Roman"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "2903-2916",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.acl-long.208",
+       "title": [
+        "AdaEdit: Advancing Continuous Knowledge Editing For Large Language Models"
+       ],
+       "author": [
+        {
+         "family": "Li",
+         "given": "Qi"
+        },
+        {
+         "family": "Chu",
+         "given": "Xiaowen"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "4127-4149",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.acl-long.1444",
+       "title": [
+        "Retrofitting Large Language Models with Dynamic Tokenization"
+       ],
+       "author": [
+        {
+         "family": "Feher",
+         "given": "Darius"
+        },
+        {
+         "family": "Vulić",
+         "given": "Ivan"
+        },
+        {
+         "family": "Minixhofer",
+         "given": "Benjamin"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "29866-29883",
+       "publisher": "Association for Computational Linguistics"
+      }
+     ]
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.acl-long.145?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Understanding%20Figurative%20Meaning%20through%20Explainable%20Visual%20Entailment%20inauthor%3ASaakyan": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Saakyan%2C%20A.%2C%20Kulkarni%2C%20S.%2C%20Chakrabarty%2C%20T.%2C%20%26%20Muresan%2C%20S.%20(2019).%20Understanding%20Figurative%20Meaning%20through%20Explainable%20Visual%20Entailment.%20In%20Proceedings%20of%20the%202025%20Conference%20of%20the%20Nations%20of%20the%20Americas%20Chapter%20of%20the%20Association%20for%20Computational%20Linguistics%3A%20Human%20Language%20Technologies%20(Volume": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.18653/v1/2025.naacl-long.1",
+       "title": [
+        "Understanding Figurative Meaning through Explainable Visual Entailment"
+       ],
+       "author": [
+        {
+         "family": "Saakyan",
+         "given": "Arkadiy"
+        },
+        {
+         "family": "Kulkarni",
+         "given": "Shreyas"
+        },
+        {
+         "family": "Chakrabarty",
+         "given": "Tuhin"
+        },
+        {
+         "family": "Muresan",
+         "given": "Smaranda"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+       ],
+       "page": "1-23",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2021.naacl-main.394",
+       "title": [
+        "ENTRUST: Argument Reframing with Language Models and Entailment"
+       ],
+       "author": [
+        {
+         "family": "Chakrabarty",
+         "given": "Tuhin"
+        },
+        {
+         "family": "Hidey",
+         "given": "Christopher"
+        },
+        {
+         "family": "Muresan",
+         "given": "Smaranda"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2021
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2021
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies"
+       ],
+       "page": "4958-4971",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2021.findings-acl.297",
+       "title": [
+        "Figurative Language in Recognizing Textual Entailment"
+       ],
+       "author": [
+        {
+         "family": "Chakrabarty",
+         "given": "Tuhin"
+        },
+        {
+         "family": "Ghosh",
+         "given": "Debanjan"
+        },
+        {
+         "family": "Poliak",
+         "given": "Adam"
+        },
+        {
+         "family": "Muresan",
+         "given": "Smaranda"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2021
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2021
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021"
+       ],
+       "page": "3354-3361",
+       "publisher": "Association for Computational Linguistics"
+      }
+     ]
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.naacl-long.1?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Translation%20and%20Fusion%20Improves%20Cross-lingual%20Information%20Extraction%20inauthor%3ABianchi": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Bianchi%2C%20L.%2C%20Shah%2C%20V.%2C%20%26%20Ritter%2C%20A.%20(2025).%20Translation%20and%20Fusion%20Improves%20Cross-lingual%20Information%20Extraction.%20In%20Proceedings%20of%20the%2063rd%20Annual%20Meeting%20of%20the%20Association%20for%20Computational%20Linguistics%20(Volume%201%3A%20Long%20Papers)%20(pp.%207744-7764).": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.18653/v1/2025.acl-long.382",
+       "title": [
+        "Translation and Fusion Improves Cross-lingual Information Extraction"
+       ],
+       "author": [
+        {
+         "family": "Chen",
+         "given": "Yang"
+        },
+        {
+         "family": "Shah",
+         "given": "Vedaant"
+        },
+        {
+         "family": "Ritter",
+         "given": "Alan"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "7744-7764",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.acl-long.1255",
+       "title": [
+        "Language Fusion for Parameter-Efficient Cross-lingual Transfer"
+       ],
+       "author": [
+        {
+         "family": "Borchert",
+         "given": "Philipp"
+        },
+        {
+         "family": "Vulić",
+         "given": "Ivan"
+        },
+        {
+         "family": "Moens",
+         "given": "Marie-Francine"
+        },
+        {
+         "family": "De Weerdt",
+         "given": "Jochen"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "25848-25868",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.acl-long.683",
+       "title": [
+        "LexCLiPR: Cross-Lingual Paragraph Retrieval from Legal Judgments"
+       ],
+       "author": [
+        {
+         "family": "Upadhya",
+         "given": "Rohit"
+        },
+        {
+         "family": "T.y.s.s",
+         "given": "Santosh"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "13971-13993",
+       "publisher": "Association for Computational Linguistics"
+      }
+     ]
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.acl-long.382?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Beyond%20True%20or%20False%20inauthor%3ABianchi": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Bianchi%2C%20L.%2C%20%26%20Ferri%2C%20A.%20(2025).%20Beyond%20True%20or%20False%3A%20Retrieval-Augmented%20Hierarchical%20Analysis%20of%20Nuanced%20Claims.%20In%20Proceedings%20of%20the%2063rd%20Annual%20Meeting%20of%20the%20Association%20for%20Computational%20Linguistics%20(Volume%201%3A%20Long%20Papers)%20(pp.%2029664-29679).": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.18653/v1/2025.acl-long.1434",
+       "title": [
+        "Beyond True or False: Retrieval-Augmented Hierarchical Analysis of Nuanced Claims"
+       ],
+       "author": [
+        {
+         "family": "Kargupta",
+         "given": "Priyanka"
+        },
+        {
+         "family": "Tian",
+         "given": "Runchu"
+        },
+        {
+         "family": "Han",
+         "given": "Jiawei"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "29664-29679",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.acl-long.1352",
+       "title": [
+        "GRAT: Guiding Retrieval-Augmented Reasoning through Process Rewards Tree Search"
+       ],
+       "author": [
+        {
+         "family": "Peng",
+         "given": "Xianshu"
+        },
+        {
+         "family": "Wei",
+         "given": "Wei"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "27861-27875",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.acl-long.261",
+       "title": [
+        "RPO: Retrieval Preference Optimization for Robust Retrieval-Augmented Generation"
+       ],
+       "author": [
+        {
+         "family": "Yan",
+         "given": "Shi-Qi"
+        },
+        {
+         "family": "Liu",
+         "given": "Quan"
+        },
+        {
+         "family": "Ling",
+         "given": "Zhen-Hua"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "5228-5240",
+       "publisher": "Association for Computational Linguistics"
+      }
+     ]
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.acl-long.1434?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Evaluating%20Evidence%20Attribution%20in%20Generated%20Fact%20Checking%20Explanations%20inauthor%3ABianchi": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Bianchi%2C%20L.%2C%20%26%20Ferri%2C%20A.%20(2016).%20Evaluating%20Evidence%20Attribution%20in%20Generated%20Fact%20Checking%20Explanations.%20In%20Proceedings%20of%20the%202025%20Conference%20of%20the%20Nations%20of%20the%20Americas%20Chapter%20of%20the%20Association%20for%20Computational%20Linguistics%3A%20Human%20Language%20Technologies%20(Volume%201%3A%20Long%20Papers)%20(pp.%205475-5496)": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.18653/v1/2025.naacl-long.282",
+       "title": [
+        "Evaluating Evidence Attribution in Generated Fact Checking Explanations"
+       ],
+       "author": [
+        {
+         "family": "Xing",
+         "given": "Rui"
+        },
+        {
+         "family": "Baldwin",
+         "given": "Timothy"
+        },
+        {
+         "family": "Lau",
+         "given": "Jey Han"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+       ],
+       "page": "5475-5496",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.naacl-long.320",
+       "title": [
+        "Decomposition Dilemmas: Does Claim Decomposition Boost or Burden Fact-Checking Performance?"
+       ],
+       "author": [
+        {
+         "family": "Hu",
+         "given": "Qisheng"
+        },
+        {
+         "family": "Long",
+         "given": "Quanyu"
+        },
+        {
+         "family": "Wang",
+         "given": "Wenya"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+       ],
+       "page": "6313-6336",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.naacl-long",
+       "title": [
+        "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings",
+       "publisher": "Association for Computational Linguistics"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Evaluating%20Evidence%20Attribution%20in%20Generated%20Fact%20Checking%20Explanations&author=Bianchi": {
+   "status": 200,
+   "corpo": {
+    "numFound": 0,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 0,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": []
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Social%20Genome%20inauthor%3AMathur": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Mathur%2C%20L.%2C%20Qian%2C%20M.%2C%20Liang%2C%20P.%20P.%2C%20%26%20Morency%2C%20L.%20P.%20(2025).%20Social%20Genome%3A%20Grounded%20Social%20Reasoning%20Abilities%20of%20Multimodal%20Models.%20In%20Proceedings%20of%20the%202025%20Conference%20on%20Empirical%20Methods%20in%20Natural%20Language%20Processing%20(pp.%20101-112).": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.18653/v1/2025.emnlp-main.1264",
+       "title": [
+        "Social Genome: Grounded Social Reasoning Abilities of Multimodal Models"
+       ],
+       "author": [
+        {
+         "family": "Mathur",
+         "given": "Leena"
+        },
+        {
+         "family": "Qian",
+         "given": "Marian"
+        },
+        {
+         "family": "Liang",
+         "given": "Paul Pu"
+        },
+        {
+         "family": "Morency",
+         "given": "Louis-Philippe"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+       ],
+       "page": "24879-24902",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2024.emnlp-main.1143",
+       "title": [
+        "Advancing Social Intelligence in AI Agents: Technical Challenges and Open Questions"
+       ],
+       "author": [
+        {
+         "family": "Mathur",
+         "given": "Leena"
+        },
+        {
+         "family": "Liang",
+         "given": "Paul Pu"
+        },
+        {
+         "family": "Morency",
+         "given": "Louis-Philippe"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2024
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2024
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing"
+       ],
+       "page": "20541-20560",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.emnlp-main.1541",
+       "title": [
+        "Structured Moral Reasoning in Language Models: A Value-Grounded Evaluation Framework"
+       ],
+       "author": [
+        {
+         "family": "Chakraborty",
+         "given": "Mohna"
+        },
+        {
+         "family": "Wang",
+         "given": "Lu"
+        },
+        {
+         "family": "Jurgens",
+         "given": "David"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+       ],
+       "page": "30283-30311",
+       "publisher": "Association for Computational Linguistics"
+      }
+     ]
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.emnlp-main.1264?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=SUE%20inauthor%3AFicsor": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Ficsor%2C%20T.%2C%20%26%20Berend%2C%20G.%20(2025).%20SUE%3A%20Sparsity-based%20Uncertainty%20Estimation.%20In%20Proceedings%20of%20the%202025%20Conference%20on%20Empirical%20Methods%20in%20Natural%20Language%20Processing%20(pp.%2032912-32929).": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.18653/v1/2025.emnlp-main.1671",
+       "title": [
+        "SUE: Sparsity-based Uncertainty Estimation via Sparse Dictionary Learning"
+       ],
+       "author": [
+        {
+         "family": "Ficsor",
+         "given": "Tamás"
+        },
+        {
+         "family": "Berend",
+         "given": "Gábor"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+       ],
+       "page": "32900-32917",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2020.emnlp-main.683",
+       "title": [
+        "Sparsity Makes Sense: Word Sense Disambiguation Using Sparse Contextualized Word Representations"
+       ],
+       "author": [
+        {
+         "family": "Berend",
+         "given": "Gábor"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2020
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2020
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)"
+       ],
+       "page": "8498-8508",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2025.emnlp-main.400",
+       "title": [
+        "UNCERTAINTY-LINE: Length-Invariant Estimation of Uncertainty for Large Language Models"
+       ],
+       "author": [
+        {
+         "family": "Vashurin",
+         "given": "Roman"
+        },
+        {
+         "family": "Goloburda",
+         "given": "Maiya"
+        },
+        {
+         "family": "Nakov",
+         "given": "Preslav"
+        },
+        {
+         "family": "Panov",
+         "given": "Maxim"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+       ],
+       "page": "7892-7919",
+       "publisher": "Association for Computational Linguistics"
+      }
+     ]
+    }
+   }
+  },
+  "https://api.openalex.org/works/doi:10.18653%2Fv1%2F2025.emnlp-main.1671?select=is_retracted": {
+   "status": 0,
+   "motivo": "Request was cancelled."
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Quiet%20libraries%20inauthor%3ABianchi": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Bianchi%2C%20L.%2C%20%26%20Ferri%2C%20A.%20(2024).%20Quiet%20libraries%3A%20Measuring%20citation%20drift%20in%20undergraduate%20theses.%20In%20Proceedings%20of%20the%2012th%20Workshop%20on%20Scholarly%20Integrity%20(pp.%2044-57).": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.1080/10691316.2026.2765543",
+       "title": [
+        "Citation patterns in undergraduate research: a citation analysis of senior honors theses"
+       ],
+       "author": [
+        {
+         "family": "McCray",
+         "given": "Austin"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2026,
+          11,
+          21
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2026,
+          11,
+          21
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "College &amp; Undergraduate Libraries"
+       ],
+       "page": "1-18",
+       "publisher": "Informa UK Limited"
+      },
+      {
+       "DOI": "10.3115/1699750",
+       "title": [
+        "Proceedings of the 2009 Workshop on Text and Citation Analysis for Scholarly Digital Libraries - NLPIR4DL '09"
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2009
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2009
+         ]
+        ]
+       },
+       "type": "proceedings",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.1080/10691310902754072",
+       "title": [
+        "A Librarian Research Consultation Requirement for University Honors Students Beginning Their Theses"
+       ],
+       "author": [
+        {
+         "family": "Isbell",
+         "given": "Dennis"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2009,
+          3,
+          20
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2009,
+          3,
+          30
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2009,
+          3,
+          20
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "College &amp; Undergraduate Libraries"
+       ],
+       "volume": "16",
+       "issue": "1",
+       "page": "53-57",
+       "publisher": "Informa UK Limited"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Quiet%20libraries&author=Bianchi": {
+   "status": 200,
+   "corpo": {
+    "numFound": 0,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 0,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": []
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Evaluating%20Linguistic%20Speaker%20Profiles%20on%20Response%20Selection%20in%20Multi-Party%20Dialogue%20inauthor%3ASAJEDINIA": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=SAJEDINIA%2C%20Maryam%2C%20MOUSAVI%2C%20Seyed%20Mahed%2C%20BASILE%2C%20Valerio%2C%20%C2%ABEvaluating%20Linguistic%20Speaker%20Profiles%20on%20Response%20Selection%20in%20Multi-Party%20Dialogue%C2%BB%2C%20in%20Atti%20di%20CLiC-it%202025%2C%202025%2C%20pp.%201028-1036": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.1002/vms3.70199/v2/response1",
+       "title": [
+        "Author response for \"Transforming Feather Meal Into a High‐Performance Feed for Broilers\""
+       ],
+       "author": [
+        {
+         "family": "Mandana Salehizadeh"
+        },
+        {
+         "family": "Maryam Tajabadi Ebrahimi"
+        },
+        {
+         "family": "Seyed Naser Mousavi"
+        },
+        {
+         "family": "Abbas Akhavan Sepahi"
+        },
+        {
+         "family": "Reza Orooji"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2024,
+          11,
+          29
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2024,
+          11,
+          29
+         ]
+        ]
+       },
+       "type": "peer-review",
+       "publisher": "Wiley"
+      },
+      {
+       "DOI": "10.18653/v1/2024.emnlp-main.628",
+       "title": [
+        "Do LLMs suffer from Multi-Party Hangover? A Diagnostic Approach to Addressee Recognition and Response Selection in Conversations"
+       ],
+       "author": [
+        {
+         "family": "Penzo",
+         "given": "Nicolò"
+        },
+        {
+         "family": "Sajedinia",
+         "given": "Maryam"
+        },
+        {
+         "family": "Lepri",
+         "given": "Bruno"
+        },
+        {
+         "family": "Tonelli",
+         "given": "Sara"
+        },
+        {
+         "family": "Guerini",
+         "given": "Marco"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2024
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2024
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing"
+       ],
+       "page": "11210-11233",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.1111/beer.12797/v5/response1",
+       "title": [
+        "Author response for \"A Bibliometric Analysis to Study the Evolution of Artificial Intelligence in Business Ethics\""
+       ],
+       "author": [
+        {
+         "family": "Mario Tani"
+        },
+        {
+         "family": "Valerio Muto"
+        },
+        {
+         "family": "Gianpaolo Basile"
+        },
+        {
+         "family": "Giulia Nevi"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          2,
+          17
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025,
+          2,
+          17
+         ]
+        ]
+       },
+       "type": "peer-review",
+       "publisher": "Wiley"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Evaluating%20Linguistic%20Speaker%20Profiles%20on%20Response%20Selection%20in%20Multi-Party%20Dialogue&author=SAJEDINIA": {
+   "status": 200,
+   "corpo": {
+    "numFound": 0,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 0,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": []
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Positional%20Bias%20in%20Binary%20Question%20Answering%20inauthor%3ALABRUNA": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=LABRUNA%2C%20Tiziano%2C%20GALLO%2C%20Simone%2C%20DA%20SAN%20MARTINO%2C%20Giovanni%2C%20%C2%ABPositional%20Bias%20in%20Binary%20Question%20Answering%3A%20How%20Uncertainty%20Shapes%20Model%20Preferences%C2%BB%2C%20in%20Atti%20di%20CLiC-it%202025%2C%202025%2C%20pp.%20550-560": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.35948/geo/0367-4134/37411_7032",
+       "title": [
+        "La «Rivista di storia dell’agricoltura»,  “creatura” di Imberciadori  ereditata da Giovanni Cherubini, ieri e oggi"
+       ],
+       "author": [
+        {
+         "family": "Piccinni",
+         "given": "Gabriella"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          12,
+          20
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025,
+          12,
+          20
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Atti dei Georgofili"
+       ],
+       "issue": "40",
+       "publisher": "Progettinrete Srl"
+      },
+      {
+       "DOI": "10.7206/cid.3071-7973.15",
+       "title": [
+        "Greed and Social Preferences: How Dispositional Greed Shapes Positional, Absolute, and Egalitarian Choices"
+       ],
+       "author": [
+        {
+         "family": "Macko",
+         "given": "Anna"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          12,
+          15
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025,
+          12,
+          15
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2025,
+          12,
+          15
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Collective and Individual Decisions"
+       ],
+       "volume": "37",
+       "issue": "2",
+       "publisher": "Kozminski University"
+      },
+      {
+       "DOI": "10.21203/rs.3.rs-6740167/v1",
+       "title": [
+        "Bias Mitigation in Visual Question Answering: Implementation and Analysis"
+       ],
+       "author": [
+        {
+         "family": "Shukla",
+         "given": "Krishna"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          5,
+          28
+         ]
+        ]
+       },
+       "type": "posted-content",
+       "publisher": "Springer Science and Business Media LLC"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Positional%20Bias%20in%20Binary%20Question%20Answering&author=LABRUNA": {
+   "status": 200,
+   "corpo": {
+    "numFound": 0,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 0,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": []
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Verso%20La%20Valutazione%20Automatizzata%20Dell'italiano%20L2%20inauthor%3AVIGNOLI": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=VIGNOLI%2C%20Anna%2C%20COMBEI%2C%20Claudia%20Roberta%2C%20ZAPPULLA%2C%20Francesco%2C%20%C2%ABVerso%20La%20Valutazione%20Automatizzata%20Dell'italiano%20L2%3A%20ETET%20Tra%20LLM%20E%20Tecnologie%20Vocali%C2%BB%2C%20in%20Atti%20di%20CLiC-it%202025%2C%202025%2C%20pp.%20282-291": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.54103/2037-3597/30425",
+       "title": [
+        "STANDARD PER LA MEDIAZIONE LINGUISTICA. VERSO UN APPROCCIO MULTIMODALE ALLE PRATICHE DI VALUTAZIONE LINGUISTICA"
+       ],
+       "author": [
+        {
+         "family": "Peri",
+         "given": "Giulia"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          12,
+          19
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2025,
+          12,
+          19
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Italiano LinguaDue"
+       ],
+       "volume": "17",
+       "issue": "2",
+       "page": "527-541",
+       "publisher": "Milano University Press"
+      },
+      {
+       "DOI": "10.2307/jj.34829343.20",
+       "title": [
+        "L’ARTE DELL’(AUTO)TRADUZIONE:"
+       ],
+       "subtitle": [
+        "IL ROMANZO DI ROBERTA FERNÁNDEZ TRA INGLESE, SPAGNOLO E ITALIANO",
+        "ROBERTA FERNÁNDEZ’S NOVEL BETWEEN ENGLISH, SPANISH AND ITALIAN"
+       ],
+       "author": [
+        {
+         "family": "Placidi",
+         "given": "Francesca"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          9,
+          5
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025,
+          9,
+          5
+         ]
+        ]
+       },
+       "type": "book-chapter",
+       "container-title": [
+        "Aventureras sin mapa. Trayectorias oblicuas en los márgenes del canon"
+       ],
+       "page": "309-328",
+       "publisher": "Dykinson"
+      },
+      {
+       "DOI": "10.54103/2037-3597/30443",
+       "title": [
+        "LA GEOGRAFIA DELLA PENISOLA NEI MANUALI DI ITALIANO L2/LS: STEREOTIPI DISCORSIVI TRA QUESTIONE MERIDIONALE E TURISTIFICAZIONE"
+       ],
+       "author": [
+        {
+         "family": "Battinelli",
+         "given": "Eleonora"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          12,
+          19
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2025,
+          12,
+          19
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Italiano LinguaDue"
+       ],
+       "volume": "17",
+       "issue": "2",
+       "page": "281-300",
+       "publisher": "Milano University Press"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Verso%20La%20Valutazione%20Automatizzata%20Dell'italiano%20L2&author=VIGNOLI": {
+   "status": 200,
+   "corpo": {
+    "numFound": 0,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 0,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": []
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Low-%20vs%20High-level%20Lemmatization%20for%20Historical%20Languages%20inauthor%3AALZETTA": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=ALZETTA%2C%20Chiara%2C%20MONTEMAGNI%2C%20Simonetta%2C%20%C2%ABLow-%20vs%20High-level%20Lemmatization%20for%20Historical%20Languages.%20a%20Case%20Study%20on%20Italian%C2%BB%2C%20in%20Atti%20di%20CLiC-it%202025%2C%202025%2C%20pp.%2021-30": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.4000/ijcol.1325",
+       "title": [
+        "POS Tagging and Lemmatization of Historical Varieties of Languages. The Challenge of Old Italian"
+       ],
+       "author": [
+        {
+         "family": "Favaro",
+         "given": "Manuel"
+        },
+        {
+         "family": "Biffi",
+         "given": "Marco"
+        },
+        {
+         "family": "Montemagni",
+         "given": "Simonetta"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2023
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2023
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Italian Journal of Computational Linguistics"
+       ],
+       "volume": "9",
+       "issue": "2",
+       "publisher": "OpenEdition"
+      },
+      {
+       "DOI": "10.4000/books.aaccademia.3327",
+       "title": [
+        "A Linguistic Failure Analysis of Classification of Medical Publications: A Study on Stemming vs Lemmatization"
+       ],
+       "author": [
+        {
+         "family": "Di Nunzio",
+         "given": "Giorgio Maria"
+        },
+        {
+         "family": "Vezzani",
+         "given": "Federica"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2018
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2018
+         ]
+        ]
+       },
+       "type": "book-chapter",
+       "container-title": [
+        "Proceedings of the Fifth Italian Conference on Computational Linguistics CLiC-it 2018"
+       ],
+       "page": "182-186",
+       "publisher": "Accademia University Press"
+      },
+      {
+       "DOI": "10.4000/books.aaccademia.8210",
+       "title": [
+        "Quantitative Linguistic Investigations across Universal Dependencies Treebanks"
+       ],
+       "author": [
+        {
+         "family": "Alzetta",
+         "given": "Chiara"
+        },
+        {
+         "family": "Dell’Orletta",
+         "given": "Felice"
+        },
+        {
+         "family": "Montemagni",
+         "given": "Simonetta"
+        },
+        {
+         "family": "Osenova",
+         "given": "Petya"
+        },
+        {
+         "family": "Simov",
+         "given": "Kiril"
+        },
+        {
+         "family": "Venturi",
+         "given": "Giulia"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2020
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2020
+         ]
+        ]
+       },
+       "type": "book-chapter",
+       "container-title": [
+        "Proceedings of the Seventh Italian Conference on Computational Linguistics CLiC-it 2020"
+       ],
+       "page": "9-15",
+       "publisher": "Accademia University Press"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Low-%20vs%20High-level%20Lemmatization%20for%20Historical%20Languages&author=ALZETTA": {
+   "status": 200,
+   "corpo": {
+    "numFound": 0,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 0,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": []
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Bidirectional%20Emotional%20Influence%20in%20Human-LLM%20Interaction%20inauthor%3AGOZZI": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=GOZZI%2C%20Manuel%2C%20FALLUCCHI%2C%20Francesca%2C%20%C2%ABBidirectional%20Emotional%20Influence%20in%20Human-LLM%20Interaction%3A%20Empirical%20Analysis%20and%20Methodological%20Framework%C2%BB%2C%20in%20Atti%20di%20CLiC-it%202025%2C%202025%2C%20pp.%20490-499": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.36227/techrxiv.175424557.74893196/v1",
+       "title": [
+        "A Hybrid Agency Framework: Modeling Human-LLM Interaction as a Cybernetic System"
+       ],
+       "author": [
+        {
+         "family": "Akers",
+         "given": "Nicholas"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          8,
+          3
+         ]
+        ]
+       },
+       "type": "posted-content",
+       "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+      },
+      {
+       "DOI": "10.1145/3765766.3765846",
+       "title": [
+        "The Influence of Robot-Robot Interaction on Human Impressions"
+       ],
+       "author": [
+        {
+         "family": "Minegishi",
+         "given": "Tomoya"
+        },
+        {
+         "family": "Takahashi",
+         "given": "Hideyuki"
+        },
+        {
+         "family": "Ishii",
+         "given": "Kentaro"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          11,
+          10
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025,
+          11,
+          10
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2026,
+          1,
+          2
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 13th International Conference on Human-Agent Interaction"
+       ],
+       "page": "497-499",
+       "publisher": "ACM"
+      },
+      {
+       "DOI": "10.3390/electronics14214349",
+       "title": [
+        "Degradation of Multi-Task Prompting Across Six NLP Tasks and LLM Families"
+       ],
+       "author": [
+        {
+         "family": "Di Maio",
+         "given": "Federico"
+        },
+        {
+         "family": "Gozzi",
+         "given": "Manuel"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          11,
+          6
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2025,
+          11,
+          6
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Electronics"
+       ],
+       "volume": "14",
+       "issue": "21",
+       "page": "4349",
+       "publisher": "MDPI AG"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Bidirectional%20Emotional%20Influence%20in%20Human-LLM%20Interaction&author=GOZZI": {
+   "status": 200,
+   "corpo": {
+    "numFound": 0,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 0,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": []
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=A%20Hypothesis-Driven%20Framework%20for%20Detecting%20Lexical%20Semantic%20Change%20inauthor%3ACASSOTTI": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=CASSOTTI%2C%20Pierluigi%2C%20TAHMASEBI%2C%20Nina%2C%20%C2%ABA%20Hypothesis-Driven%20Framework%20for%20Detecting%20Lexical%20Semantic%20Change%C2%BB%2C%20in%20Atti%20di%20CLiC-it%202025%2C%202019%2C%20pp.%20177-185": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.18653/v1/2024.acl-long.246",
+       "title": [
+        "Analyzing Semantic Change through Lexical Replacements"
+       ],
+       "author": [
+        {
+         "family": "Periti",
+         "given": "Francesco"
+        },
+        {
+         "family": "Cassotti",
+         "given": "Pierluigi"
+        },
+        {
+         "family": "Dubossarsky",
+         "given": "Haim"
+        },
+        {
+         "family": "Tahmasebi",
+         "given": "Nina"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2024
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2024
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "4495-4510",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.18653/v1/2024.acl-long.249",
+       "title": [
+        "Using Synchronic Definitions and Semantic Relations to Classify Semantic Change Types"
+       ],
+       "author": [
+        {
+         "family": "Cassotti",
+         "given": "Pierluigi"
+        },
+        {
+         "family": "De Pascale",
+         "given": "Stefano"
+        },
+        {
+         "family": "Tahmasebi",
+         "given": "Nina"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2024
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2024
+         ]
+        ]
+       },
+       "type": "proceedings-article",
+       "container-title": [
+        "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+       ],
+       "page": "4539-4553",
+       "publisher": "Association for Computational Linguistics"
+      },
+      {
+       "DOI": "10.4000/books.aaccademia.8343",
+       "title": [
+        "Analysis of lexical semantic changes in corpora with the Diachronic Engine"
+       ],
+       "author": [
+        {
+         "family": "Cassotti",
+         "given": "Pierluigi"
+        },
+        {
+         "family": "Basile",
+         "given": "Pierpaolo"
+        },
+        {
+         "family": "De Gemmis",
+         "given": "Marco"
+        },
+        {
+         "family": "Semeraro",
+         "given": "Giovanni"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2020
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2020
+         ]
+        ]
+       },
+       "type": "book-chapter",
+       "container-title": [
+        "Proceedings of the Seventh Italian Conference on Computational Linguistics CLiC-it 2020"
+       ],
+       "page": "85-91",
+       "publisher": "Accademia University Press"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=A%20Hypothesis-Driven%20Framework%20for%20Detecting%20Lexical%20Semantic%20Change&author=CASSOTTI": {
+   "status": 200,
+   "corpo": {
+    "numFound": 0,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 0,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": []
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Seeing%20Cause%20and%20Time%20inauthor%3ABIANCHI": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=BIANCHI%2C%20Luca%2C%20BONDIELLI%2C%20Alessandro%2C%20LENCI%2C%20Alessandro%2C%20%C2%ABSeeing%20Cause%20and%20Time%3A%20A%20Visually%20Grounded%20Evaluation%20of%20Multimodal%20Models%C2%BB%2C%20in%20Atti%20di%20CLiC-it%202025%2C%202025%2C%20pp.%20423-433": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.31224/4330",
+       "title": [
+        "Deep Learning-driven Real-time Whole Body Obstacle Avoidance For Multi-DoF Redundant Manipulator In Space"
+       ],
+       "author": [
+        {
+         "family": "Mark",
+         "given": "Steven"
+        },
+        {
+         "family": "Louis Dupont"
+        },
+        {
+         "family": "Luca Bianchi"
+        },
+        {
+         "family": "Alessandro Greco"
+        },
+        {
+         "family": "Jane Rally"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          1,
+          29
+         ]
+        ]
+       },
+       "type": "posted-content",
+       "publisher": "Open Engineering Inc"
+      },
+      {
+       "DOI": "10.17791/jcs.2015.16.4.401",
+       "title": [
+        "You Are What you Do. An Empirical Characterization of the Semantic Content of the Thematic Roles for a Group of Italian Verbs"
+       ],
+       "author": [
+        {
+         "family": "Gianluca E. Lebani"
+        },
+        {
+         "family": "Alessandro Lenci"
+        },
+        {
+         "family": "Alessandro Bondielli"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2015,
+          12
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2015,
+          12
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Journal of Cognitive Science"
+       ],
+       "volume": "16",
+       "issue": "4",
+       "page": "401-430",
+       "publisher": "Institute for Cognitive Science"
+      },
+      {
+       "DOI": "10.35948/geo/0367-4134/37318_6939",
+       "title": [
+        "Agricoltura, dagli insegnamenti del passato  alle prospettive. Spunti dalle opere  di Plinio il Vecchio e di Alessandro Manzoni"
+       ],
+       "author": [
+        {
+         "family": "Georgofili",
+         "given": "Redazione"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          2,
+          15
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025,
+          2,
+          15
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Atti dei Georgofili"
+       ],
+       "issue": "37",
+       "publisher": "Progettinrete Srl"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Seeing%20Cause%20and%20Time&author=BIANCHI": {
+   "status": 200,
+   "corpo": {
+    "numFound": 0,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 0,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": []
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Le%20note%20silenziose%20inauthor%3ABIANCHI": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=BIANCHI%2C%20Luca%2C%20FERRI%2C%20Anna%2C%20%C2%ABLe%20note%20silenziose.%20Un%20corpus%20di%20citazioni%20nelle%20tesi%20triennali%C2%BB%2C%20in%20Atti%20di%20CLiC-it%202025%2C%202025%2C%20pp.%2044-57": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.5771/9783495987797-35",
+       "title": [
+        "Le citazioni platoniche nel corpus Galenicum: un censimento"
+       ],
+       "author": [
+        {
+         "family": "Ronchini",
+         "given": "Lorenzo"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2026
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2026
+         ]
+        ]
+       },
+       "type": "book-chapter",
+       "container-title": [
+        "Il miglior medico legge Platone"
+       ],
+       "page": "35-54",
+       "publisher": "Verlag Karl Alber"
+      },
+      {
+       "DOI": "10.5771/9783495987797-269",
+       "title": [
+        "Per un bilancio"
+       ],
+       "author": [
+        {
+         "family": "Ronchini",
+         "given": "Lorenzo"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2026
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2026
+         ]
+        ]
+       },
+       "type": "book-chapter",
+       "container-title": [
+        "Il miglior medico legge Platone"
+       ],
+       "page": "269-296",
+       "publisher": "Verlag Karl Alber"
+      },
+      {
+       "DOI": "10.26530/oapen_347515",
+       "title": [
+        "Le tesi di laurea nelle biblioteche di architettura"
+       ],
+       "author": [
+        {
+         "family": "Sangiorgi",
+         "given": "Serena"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2003
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2003
+         ]
+        ]
+       },
+       "type": "monograph",
+       "publisher": "Firenze University Press"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Le%20note%20silenziose&author=BIANCHI": {
+   "status": 200,
+   "corpo": {
+    "numFound": 0,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 0,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": []
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Come%20si%20fa%20una%20tesi%20di%20laurea%20inauthor%3AEco": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Umberto%20Eco%2C%20Come%20si%20fa%20una%20tesi%20di%20laurea%2C%20Milano%2C%20Bompiani%2C%201977": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.1007/978-3-476-05780-8_8",
+       "title": [
+        "Wie man eine wissenschaftliche Abschlußarbeit schreibt (Come si fa una tesi di laurea)"
+       ],
+       "author": [
+        {
+         "family": "Bampi",
+         "given": "Zeno"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2021
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2021
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2021,
+          3,
+          28
+         ]
+        ]
+       },
+       "type": "book-chapter",
+       "container-title": [
+        "Umberto Eco-Handbuch"
+       ],
+       "page": "107-112",
+       "publisher": "J.B. Metzler"
+      },
+      {
+       "DOI": "10.30682/9791254776384",
+       "title": [
+        "Come scrivere una tesi di laurea sperimentale"
+       ],
+       "subtitle": [
+        ""
+       ],
+       "author": [
+        {
+         "family": "Sgolastra",
+         "given": "Fabio"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          11,
+          10
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2025,
+          11,
+          14
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2025,
+          11,
+          10
+         ]
+        ]
+       },
+       "type": "monograph",
+       "publisher": "Fondazione Bologna University Press"
+      },
+      {
+       "DOI": "10.4000/questionsdecommunication.5885",
+       "title": [
+        "Umberto Eco, Dire quasi la stessa cosa. Esperienze di traduzione"
+       ],
+       "subtitle": [
+        "Milano, Bompiani, coll. Il campo semiotico, 2003, 395 p."
+       ],
+       "author": [
+        {
+         "family": "Vinti",
+         "given": "Carlo"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2003
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2003
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Questions de communication"
+       ],
+       "volume": "4",
+       "page": "441-443",
+       "publisher": "OpenEdition"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Come%20si%20fa%20una%20tesi%20di%20laurea&author=Eco": {
+   "status": 200,
+   "corpo": {
+    "numFound": 1,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 1,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": [
+     {
+      "author_name": [
+       "Umberto Eco"
+      ],
+      "first_publish_year": 1989,
+      "key": "/works/OL46987676W",
+      "title": "Come si fa una tesi di laurea"
+     }
+    ]
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Il%20paese%20mancato%20inauthor%3ACRAINZ": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=CRAINZ%2C%20Guido%2C%20Il%20paese%20mancato%2C%20Roma%2C%20Donzelli%2C%202003": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.57590/em_6-2015_3340337",
+       "title": [
+        "Il paese mancato: il difficile rapporto tra popolazione omosessuale, società e imprese in Italia"
+       ],
+       "author": [
+        {
+         "family": "BASAGLIA, STEFANO"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2015
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2015
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "ECONOMIA &amp; MANAGEMENT"
+       ],
+       "issue": "6",
+       "page": "107-119",
+       "publisher": "Egea Spa"
+      },
+      {
+       "DOI": "10.18352/incontri.836",
+       "title": [
+        "Il paese mancato di Piero Gobetti"
+       ],
+       "author": [
+        {
+         "family": "Perazzoli",
+         "given": "Giovanni"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2011,
+          12,
+          14
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2011,
+          12,
+          14
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Incontri. Rivista europea di studi italiani"
+       ],
+       "volume": "26",
+       "issue": "2",
+       "page": "73-82",
+       "publisher": "Uopen Journals"
+      },
+      {
+       "DOI": "10.13128/cambio-19302",
+       "title": [
+        "Il Paese reale. Dall'assassinio di Moro all'Italia di oggi di G. Crainz"
+       ],
+       "author": [
+        {
+         "family": "Marchianò",
+         "given": "Francesco"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2016,
+          10,
+          17
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2016,
+          10,
+          17
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Cambio. Rivista sulle Trasformazioni Sociali"
+       ],
+       "volume": "3",
+       "issue": "5",
+       "page": "236-237",
+       "publisher": "Firenze University Press"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Il%20paese%20mancato&author=CRAINZ": {
+   "status": 200,
+   "corpo": {
+    "numFound": 1,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 1,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": [
+     {
+      "author_name": [
+       "Guido Crainz"
+      ],
+      "first_publish_year": 2003,
+      "key": "/works/OL2832371W",
+      "subtitle": "dal miracolo economico agli anni Ottanta",
+      "title": "Il paese mancato"
+     }
+    ]
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Borbonia%20felix%20inauthor%3ADe%20Lorenzo": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Renata%20De%20Lorenzo%2C%20Borbonia%20felix%2C%20Roma%2C%20Salerno%20Editrice%2C%202013": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.4000/rh19.4713",
+       "title": [
+        "Renata DE LORENZO, Borbonia felix. Il Regno delle Due Sicilie alla vigilia del crollo"
+       ],
+       "subtitle": [
+        "Roma, Salerno editrice, 2013, 230 p. ISBN : 978-88-8402-830-3. 13 euros."
+       ],
+       "author": [
+        {
+         "family": "Delpu",
+         "given": "Pierre-Marie"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2014
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2014
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Revue d'histoire du XIXe siècle"
+       ],
+       "volume": "48",
+       "page": "211-212",
+       "publisher": "OpenEdition"
+      },
+      {
+       "DOI": "10.4000/rh19.4489",
+       "title": [
+        "Renata de Lorenzo, Murat"
+       ],
+       "subtitle": [
+        "Roma, Salerno Editrice, 2011, 414 p. ISNB : 978-88-8402-712-2. 24 euros."
+       ],
+       "author": [
+        {
+         "family": "Delpu",
+         "given": "Pierre-Marie"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2013
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2013
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Revue d'histoire du XIXe siècle"
+       ],
+       "volume": "46",
+       "page": "198-199",
+       "publisher": "OpenEdition"
+      },
+      {
+       "DOI": "10.5944/hdp.21.2013.40768",
+       "title": [
+        "Reseña de: Gustavo CORNI, Fascismo. Condanne e revisioni, Roma, Salerno Editrice, 2011"
+       ],
+       "author": [
+        {
+         "family": "Alares López",
+         "given": "Gustavo"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2013,
+          6,
+          30
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2013,
+          6,
+          30
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Historia del Presente"
+       ],
+       "issue": "21",
+       "page": "175-177",
+       "publisher": "UNED Universidad Nacional de Educacion a Distancia"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Borbonia%20felix&author=De%20Lorenzo": {
+   "status": 200,
+   "corpo": {
+    "numFound": 1,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 1,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": [
+     {
+      "author_name": [
+       "Renata De Lorenzo"
+      ],
+      "first_publish_year": 2013,
+      "key": "/works/OL22333288W",
+      "title": "Borbonia felix"
+     }
+    ]
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Controstoria%20dell'unit%C3%A0%20d'Italia%20inauthor%3ADi%20Fiore": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Gigi%20Di%20Fiore%2C%20Controstoria%20dell'unit%C3%A0%20d'Italia%2C%20Milano%2C%20Rizzoli%2C%201999": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.5380/rel.v86i2.30975",
+       "title": [
+        "Apresentação do Dossiê \"150 anni dell' unità d' Italia\""
+       ],
+       "author": [
+        {
+         "family": "Zanette",
+         "given": "Lucia Sgobaro"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2012,
+          12,
+          31
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2012,
+          12,
+          31
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Revista Letras"
+       ],
+       "volume": "86",
+       "issue": "2",
+       "publisher": "Universidade Federal do Parana"
+      },
+      {
+       "DOI": "10.54103/scrittidistoria.325.c787",
+       "title": [
+        "Un altro centenario. La Statale di Milano e Italia 61"
+       ],
+       "author": [
+        {
+         "family": "Baioni",
+         "given": "Massimo"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2026,
+          12,
+          2
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2026,
+          12,
+          2
+         ]
+        ]
+       },
+       "type": "book-chapter",
+       "container-title": [
+        "L' Università Statale di Milano. Un secolo di storia (1924-2024)"
+       ],
+       "publisher": "Milano University Press"
+      },
+      {
+       "DOI": "10.4081/gimle.885",
+       "title": [
+        "SPA067 |  PROTOCOLLI DI SORVEGLIANZA SANITARIA NEL SETTORE SANITÀ: FOCUS SUL RISCHIO BIOLOGICO"
+       ],
+       "subtitle": [
+        "&lt;a href=\"https://medicine.pagepress.net/gimle/search/index?query=Paolo+Carrer&amp;issues=73\"&gt;Paolo Carrer&lt;/a&gt; | &lt;i&gt;Dipartimento di Scienze Biomediche e Cliniche, Università degli Studi di Milano - Unità Operativa Ospedaliera di Medicina del Lavoro, ASST Fatebenefratelli Sacco, Milano, Italia&lt;/i&gt;"
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2026,
+          10,
+          1
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2026,
+          10,
+          1
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Giornale Italiano di Medicina del Lavoro ed Ergonomia"
+       ],
+       "volume": "48",
+       "issue": "s2",
+       "publisher": "PAGEPress Publications"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Controstoria%20dell'unit%C3%A0%20d'Italia&author=Di%20Fiore": {
+   "status": 200,
+   "corpo": {
+    "numFound": 1,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 1,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": [
+     {
+      "author_name": [
+       "Gigi Di Fiore"
+      ],
+      "first_publish_year": 2007,
+      "key": "/works/OL3114145W",
+      "title": "Controstoria dell'unità d'Italia"
+     }
+    ]
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=O%20Roma%20o%20morte%20inauthor%3APetacco": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Arrigo%20Petacco%2C%20O%20Roma%20o%20morte%2C%20Torino%2C%20Einaudi%2C%202010": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.5903/al_uzh-9",
+       "title": [
+        "Recensione a Anilda Ibrahimi, \"Non c'è dolcezza\", Torino, Einaudi, 2012.",
+        "Recensione a Anilda Ibrahimi, \"Non c’è dolcezza\", Torino, Einaudi, 2012."
+       ],
+       "author": [
+        {
+         "family": "Camilotti",
+         "given": "Silvia"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2012,
+          9,
+          10
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2012,
+          9,
+          10
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "altrelettere"
+       ],
+       "publisher": "altrelettere"
+      },
+      {
+       "DOI": "10.4081/rp.2020.304",
+       "title": [
+        "Nel contagio",
+        "In the infection"
+       ],
+       "subtitle": [
+        "Paolo Giordano, Einaudi, Torino, 2020"
+       ],
+       "author": [
+        {
+         "family": "Bruschi",
+         "given": "Gianfranco"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2021,
+          2,
+          5
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2021,
+          2,
+          5
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Ricerca Psicoanalitica"
+       ],
+       "volume": "31",
+       "issue": "3",
+       "publisher": "PAGEPress Publications"
+      },
+      {
+       "DOI": "10.4081/rp.2019.104",
+       "title": [
+        "The Game. Alessandro Baricco. Einaudi Editore, Torino, 2018"
+       ],
+       "author": [
+        {
+         "family": "Vanni",
+         "given": "Fabio"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2020,
+          1,
+          2
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2020,
+          1,
+          2
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Ricerca Psicoanalitica"
+       ],
+       "volume": "30",
+       "issue": "1",
+       "page": "117-121",
+       "publisher": "PAGEPress Publications"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=O%20Roma%20o%20morte&author=Petacco": {
+   "status": 200,
+   "corpo": {
+    "numFound": 1,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 1,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": [
+     {
+      "author_name": [
+       "Arrigo Petacco"
+      ],
+      "first_publish_year": 2010,
+      "key": "/works/OL22389774W",
+      "title": "O Roma o morte"
+     }
+    ]
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Autobiografia%20di%20una%20repubblica%20inauthor%3ABianchi": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Luca%20Bianchi%2C%20Autobiografia%20di%20una%20repubblica%2C%20Roma%2C%20Donzelli%2C%202009": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.36253/crom-16464",
+       "title": [
+        "Angelo Ventrone (a cura di), L’ossessione del nemico. Memorie divise nella storia della Repubblica, Roma, Donzelli, 2006"
+       ],
+       "author": [
+        {
+         "family": "Scroccu",
+         "given": "Gianluca"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          6,
+          3
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2025,
+          6,
+          3
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Cromohs - Cyber Review of Modern Historiography"
+       ],
+       "issue": "13",
+       "publisher": "Firenze University Press"
+      },
+      {
+       "DOI": "10.4000/books.efr.1896",
+       "title": [
+        "Capitolo 2. Una Forma Urbis pre-augustea?"
+       ],
+       "author": [
+        {
+         "family": "Rodríguez-Almeida",
+         "given": "Emilio"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2002
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2002
+         ]
+        ]
+       },
+       "type": "book-chapter",
+       "container-title": [
+        "Formae urbis antiquae"
+       ],
+       "page": "13-21",
+       "publisher": "Publications de l’École française de Rome"
+      },
+      {
+       "DOI": "10.5840/agstm201252236",
+       "title": [
+        "Sant’Agostino nella tradizione cristiana occidentale e orientale: Atti dell’XI Simposio intercristiano, Roma 3-5 settembre 2009, a cura di Luca Bianchi"
+       ],
+       "author": [
+        {
+         "family": "Ioannidis",
+         "given": "Fotios S."
+        },
+        {
+         "name": "Instituto Patristico Augustinianum"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2012
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2012
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Augustinianum"
+       ],
+       "volume": "52",
+       "issue": "2",
+       "page": "558-561",
+       "publisher": "Philosophy Documentation Center"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Autobiografia%20di%20una%20repubblica&author=Bianchi": {
+   "status": 200,
+   "corpo": {
+    "numFound": 0,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 0,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": []
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Storia%20della%20Repubblica%20inauthor%3ACrainz": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Guido%20Crainz%2C%20Storia%20della%20Repubblica%2C%20Roma%2C%20Donzelli%2C%202015": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.36253/crom-16464",
+       "title": [
+        "Angelo Ventrone (a cura di), L’ossessione del nemico. Memorie divise nella storia della Repubblica, Roma, Donzelli, 2006"
+       ],
+       "author": [
+        {
+         "family": "Scroccu",
+         "given": "Gianluca"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2025,
+          6,
+          3
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2025,
+          6,
+          3
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Cromohs - Cyber Review of Modern Historiography"
+       ],
+       "issue": "13",
+       "publisher": "Firenze University Press"
+      },
+      {
+       "DOI": "10.52056/9791254693872/08",
+       "title": [
+        "Nazionalismi, memorie, usi politici della storia. Intervista a Guido Crainz"
+       ],
+       "author": [
+        {
+         "family": "Morganti",
+         "given": "Silvia"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2023
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2023
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Novecento"
+       ],
+       "issue": "19",
+       "publisher": "Viella srl"
+      },
+      {
+       "DOI": "10.1017/s1353294400008152",
+       "title": [
+        "Guido Crainz, Storia del miracolo italiano. Culture, identità, trasformazioni fra anni cinquanta e sessanta, Donzelli, Rome, 1998, 254 pp., ISBN 88-7989-424-2, pbk 35,000 Lire"
+       ],
+       "author": [
+        {
+         "family": "Croci",
+         "given": "Osvaldo"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2000,
+          11
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2000,
+          11
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2016,
+          5,
+          18
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Modern Italy"
+       ],
+       "volume": "5",
+       "issue": "2",
+       "page": "227-228",
+       "publisher": "Cambridge University Press (CUP)"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Storia%20della%20Repubblica&author=Crainz": {
+   "status": 200,
+   "corpo": {
+    "numFound": 1,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 1,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": [
+     {
+      "author_name": [
+       "Guido Crainz"
+      ],
+      "first_publish_year": 2016,
+      "key": "/works/OL32740185W",
+      "title": "Storia della Repubblica"
+     }
+    ]
+   }
+  },
+  "https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&fields=items(volumeInfo(title,subtitle,authors,publishedDate,publisher,infoLink,industryIdentifiers))&q=Teoria%20generale%20delle%20biblioteche%20invisibili%20inauthor%3ABianchi": {
+   "status": 429
+  },
+  "https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=Luca%20Bianchi%2C%20Teoria%20generale%20delle%20biblioteche%20invisibili%2C%20Bologna%2C%20Il%20Mulino%2C%202019": {
+   "status": 200,
+   "corpo": {
+    "message": {
+     "items": [
+      {
+       "DOI": "10.1017/s0048840200023078",
+       "title": [
+        "Serge Moscovici e Willem Doise, Dissensi e Consensi. Una teoria generale delle decisioni collettive, Bologna, Il Mulino, 1992, pp. 304."
+       ],
+       "author": [
+        {
+         "family": "Zucchini",
+         "given": "Francesco"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          1994,
+          8
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          1994,
+          8
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2018,
+          7,
+          17
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Italian Political Science Review/Rivista Italiana di Scienza Politica"
+       ],
+       "volume": "24",
+       "issue": "2",
+       "page": "377-378",
+       "publisher": "Cambridge University Press (CUP)"
+      },
+      {
+       "DOI": "10.1080/23248823.2024.2330806",
+       "title": [
+        "Il Sistema delle conferenze. Terza Camera o sede di ratifica?"
+       ],
+       "subtitle": [
+        "by Luca Castelli, Bologna, Il Mulino, 2023, 176 pp., € 16.00 (hardback), ISBN: 9788815386373"
+       ],
+       "author": [
+        {
+         "family": "Ripamonti",
+         "given": "Gaia Matilde"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          2024,
+          3,
+          20
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          2024,
+          10
+         ]
+        ]
+       },
+       "published-online": {
+        "date-parts": [
+         [
+          2024,
+          3,
+          20
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Contemporary Italian Politics"
+       ],
+       "volume": "16",
+       "issue": "4",
+       "page": "495-497",
+       "publisher": "Informa UK Limited"
+      },
+      {
+       "DOI": "10.1163/182539197x00140",
+       "title": [
+        "GILLES-GASTON GRANGER, La scienza e le scienze, trad. it. di Tommaso Bianchi, Bologna, Il Mulino, 1996, 122 pp. («Universale Paperkacks il Mulino» 306)."
+       ],
+       "author": [
+        {
+         "family": "POLIZZI",
+         "given": "GASPARE"
+        }
+       ],
+       "issued": {
+        "date-parts": [
+         [
+          1997
+         ]
+        ]
+       },
+       "published-print": {
+        "date-parts": [
+         [
+          1997
+         ]
+        ]
+       },
+       "type": "journal-article",
+       "container-title": [
+        "Nuncius"
+       ],
+       "volume": "12",
+       "issue": "1",
+       "page": "161-165",
+       "publisher": "Walter de Gruyter GmbH"
+      }
+     ]
+    }
+   }
+  },
+  "https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,key&title=Teoria%20generale%20delle%20biblioteche%20invisibili&author=Bianchi": {
+   "status": 200,
+   "corpo": {
+    "numFound": 0,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 0,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": []
+   }
+  }
+ }
+}
