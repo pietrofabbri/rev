@@ -1,0 +1,13 @@
+{
+ "nota": "Gruppo L: libri veri con errori messi da noi. I libri esistono e i loro dati originali sono corretti (campo libro). 'Bianchi' e il libro L8 sono inventati.",
+ "casi": [
+  {"id":"L1","errore":null,"riferimento":"Umberto Eco, Come si fa una tesi di laurea, Milano, Bompiani, 1977","libro":{"title":"Come si fa una tesi di laurea","authors":["Umberto Eco"],"publisher":"Bompiani","publishedDate":"1977"}},
+  {"id":"L2","errore":null,"riferimento":"CRAINZ, Guido, Il paese mancato, Roma, Donzelli, 2003","libro":{"title":"Il paese mancato","authors":["Guido Crainz"],"publisher":"Donzelli","publishedDate":"2003"}},
+  {"id":"L3","errore":null,"riferimento":"Renata De Lorenzo, Borbonia felix, Roma, Salerno Editrice, 2013","libro":{"title":"Borbonia felix","authors":["Renata De Lorenzo"],"publisher":"Salerno Editrice","publishedDate":"2013"}},
+  {"id":"L4","errore":"anno sbagliato di 8","riferimento":"Gigi Di Fiore, Controstoria dell'unità d'Italia, Milano, Rizzoli, 1999","libro":{"title":"Controstoria dell'unità d'Italia","authors":["Gigi Di Fiore"],"publisher":"Rizzoli","publishedDate":"2007"}},
+  {"id":"L5","errore":"città ed editore sbagliati","riferimento":"Arrigo Petacco, O Roma o morte, Torino, Einaudi, 2010","libro":{"title":"O Roma o morte","authors":["Arrigo Petacco"],"publisher":"Mondadori","publishedDate":"2010"}},
+  {"id":"L6","errore":"autore sostituito","riferimento":"Luca Bianchi, Autobiografia di una repubblica, Roma, Donzelli, 2009","libro":{"title":"Autobiografia di una repubblica","authors":["Guido Crainz"],"publisher":"Donzelli","publishedDate":"2009"}},
+  {"id":"L7","errore":"anno sbagliato di 1","riferimento":"Guido Crainz, Storia della Repubblica, Roma, Donzelli, 2015","libro":{"title":"Storia della Repubblica","authors":["Guido Crainz"],"publisher":"Donzelli","publishedDate":"2016"}},
+  {"id":"L8","errore":"libro inventato","riferimento":"Luca Bianchi, Teoria generale delle biblioteche invisibili, Bologna, Il Mulino, 2019","libro":null}
+ ]
+}

@@ -1,0 +1,4226 @@
+{
+ "nota": "Dati bibliografici veri dall'ACL Anthology (commit 52af33d, CC BY 4.0). Gli errori sono inseriti apposta da noi: gli articoli originali sono corretti. 'Bianchi' e 'Ferri' sono nomi inventati. Le voci con errore=null sono giuste.",
+ "casi": [
+  {
+   "id": "A1",
+   "riferimento": "Deng, K., Sun, G., & Woodland, P. (2025). Wav2Prompt: End-to-End Speech Prompt Learning and Task-based Fine-tuning for Text-based LLMs. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 6940-6956). https://doi.org/10.18653/v1/2025.naacl-long.354",
+   "errore": null,
+   "doi": {
+    "DOI": "10.18653/v1/2025.naacl-long.354",
+    "title": [
+     "Wav2Prompt: End-to-End Speech Prompt Learning and Task-based Fine-tuning for Text-based LLMs"
+    ],
+    "author": [
+     {
+      "family": "Deng",
+      "given": "Keqi"
+     },
+     {
+      "family": "Sun",
+      "given": "Guangzhi"
+     },
+     {
+      "family": "Woodland",
+      "given": "Phil"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "type": "proceedings-article",
+    "container-title": [
+     "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+    ],
+    "page": "6940-6956"
+   },
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.354",
+     "title": [
+      "Wav2Prompt: End-to-End Speech Prompt Learning and Task-based Fine-tuning for Text-based LLMs"
+     ],
+     "author": [
+      {
+       "family": "Deng",
+       "given": "Keqi"
+      },
+      {
+       "family": "Sun",
+       "given": "Guangzhi"
+      },
+      {
+       "family": "Woodland",
+       "given": "Phil"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "6940-6956"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.610",
+     "title": [
+      "Making LLMs Better Many-to-Many Speech-to-Text Translators with Curriculum Learning"
+     ],
+     "author": [
+      {
+       "family": "Du",
+       "given": "Yexing"
+      },
+      {
+       "family": "Pan",
+       "given": "Youcheng"
+      },
+      {
+       "family": "Ma",
+       "given": "Ziyang"
+      },
+      {
+       "family": "Yang",
+       "given": "Bo"
+      },
+      {
+       "family": "Yang",
+       "given": "Yifan"
+      },
+      {
+       "family": "Deng",
+       "given": "Keqi"
+      },
+      {
+       "family": "Chen",
+       "given": "Xie"
+      },
+      {
+       "family": "Xiang",
+       "given": "Yang"
+      },
+      {
+       "family": "Liu",
+       "given": "Ming"
+      },
+      {
+       "family": "Qin",
+       "given": "Bing"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "12466-12478"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.626",
+     "title": [
+      "HFT: Half Fine-Tuning for Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Hui",
+       "given": "Tingfeng"
+      },
+      {
+       "family": "Zhang",
+       "given": "Zhenyu"
+      },
+      {
+       "family": "Wang",
+       "given": "Shuohuan"
+      },
+      {
+       "family": "Xu",
+       "given": "Weiran"
+      },
+      {
+       "family": "Sun",
+       "given": "Yu"
+      },
+      {
+       "family": "Wu",
+       "given": "Hua"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "12791-12819"
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "riferimento": "Kurfali, M., & Östling, R. (2025). Conflicting Needles in a Haystack: How LLMs behave when faced with contradictory information. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (pp. 34361-34376). https://doi.org/10.18653/v1/2025.emnlp-main.1742",
+   "errore": null,
+   "doi": {
+    "DOI": "10.18653/v1/2025.emnlp-main.1742",
+    "title": [
+     "Conflicting Needles in a Haystack: How LLMs behave when faced with contradictory information"
+    ],
+    "author": [
+     {
+      "family": "Kurfali",
+      "given": "Murathan"
+     },
+     {
+      "family": "Östling",
+      "given": "Robert"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "type": "proceedings-article",
+    "container-title": [
+     "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+    ],
+    "page": "34361-34376"
+   },
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1742",
+     "title": [
+      "Conflicting Needles in a Haystack: How LLMs behave when faced with contradictory information"
+     ],
+     "author": [
+      {
+       "family": "Kurfali",
+       "given": "Murathan"
+      },
+      {
+       "family": "Östling",
+       "given": "Robert"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "34361-34376"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-short.37",
+     "title": [
+      "Internal and External Impacts of Natural Language Processing Papers"
+     ],
+     "author": [
+      {
+       "family": "Zhang",
+       "given": "Yu"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)"
+     ],
+     "page": "488-494"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.592",
+     "title": [
+      "Modeling Bottom-up Information Quality during Language Processing"
+     ],
+     "author": [
+      {
+       "family": "Ding",
+       "given": "Cui"
+      },
+      {
+       "family": "Yin",
+       "given": "Yanning"
+      },
+      {
+       "family": "Jäger",
+       "given": "Lena Ann"
+      },
+      {
+       "family": "Wilcox",
+       "given": "Ethan"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "11709-11721"
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "riferimento": "Awon, A. M., Lu, Y., Potka, S., & Thomo, A. (2025). CluSanT: Differentially Private and Semantically Coherent Text Sanitization. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 3676-3693). https://doi.org/10.18653/v1/2025.naacl-long.187",
+   "errore": null,
+   "doi": {
+    "DOI": "10.18653/v1/2025.naacl-long.187",
+    "title": [
+     "CluSanT: Differentially Private and Semantically Coherent Text Sanitization"
+    ],
+    "author": [
+     {
+      "family": "Awon",
+      "given": "Ahmed Musa"
+     },
+     {
+      "family": "Lu",
+      "given": "Yun"
+     },
+     {
+      "family": "Potka",
+      "given": "Shera"
+     },
+     {
+      "family": "Thomo",
+      "given": "Alex"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "type": "proceedings-article",
+    "container-title": [
+     "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+    ],
+    "page": "3676-3693"
+   },
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.187",
+     "title": [
+      "CluSanT: Differentially Private and Semantically Coherent Text Sanitization"
+     ],
+     "author": [
+      {
+       "family": "Awon",
+       "given": "Ahmed Musa"
+      },
+      {
+       "family": "Lu",
+       "given": "Yun"
+      },
+      {
+       "family": "Potka",
+       "given": "Shera"
+      },
+      {
+       "family": "Thomo",
+       "given": "Alex"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "3676-3693"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.347",
+     "title": [
+      "PIC: Unlocking Long-Form Text Generation Capabilities of Large Language Models via Position ID Compression"
+     ],
+     "author": [
+      {
+       "family": "Que",
+       "given": "Haoran"
+      },
+      {
+       "family": "Rong",
+       "given": "Wenge"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "6982-6995"
+    },
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.513",
+     "title": [
+      "Evaluating and Improving Graph to Text Generation with Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "He",
+       "given": "Jie"
+      },
+      {
+       "family": "Yang",
+       "given": "Yijun"
+      },
+      {
+       "family": "Long",
+       "given": "Wanqiu"
+      },
+      {
+       "family": "Xiong",
+       "given": "Deyi"
+      },
+      {
+       "family": "Gutierrez Basulto",
+       "given": "Victor"
+      },
+      {
+       "family": "Pan",
+       "given": "Jeff Z."
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "10219-10244"
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "riferimento": "Huang, C., & Zhang, L. (2025). On the Limit of Language Models as Planning Formalizers. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 4880-4904). https://doi.org/10.18653/v1/2025.acl-long.242",
+   "errore": null,
+   "doi": {
+    "DOI": "10.18653/v1/2025.acl-long.242",
+    "title": [
+     "On the Limit of Language Models as Planning Formalizers"
+    ],
+    "author": [
+     {
+      "family": "Huang",
+      "given": "Cassie"
+     },
+     {
+      "family": "Zhang",
+      "given": "Li"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "type": "proceedings-article",
+    "container-title": [
+     "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+    ],
+    "page": "4880-4904"
+   },
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.acl-long.242",
+     "title": [
+      "On the Limit of Language Models as Planning Formalizers"
+     ],
+     "author": [
+      {
+       "family": "Huang",
+       "given": "Cassie"
+      },
+      {
+       "family": "Zhang",
+       "given": "Li"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "4880-4904"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1530",
+     "title": [
+      "LongSafety: Evaluating Long-Context Safety of Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Lu",
+       "given": "Yida"
+      },
+      {
+       "family": "Cheng",
+       "given": "Jiale"
+      },
+      {
+       "family": "Zhang",
+       "given": "Zhexin"
+      },
+      {
+       "family": "Cui",
+       "given": "Shiyao"
+      },
+      {
+       "family": "Wang",
+       "given": "Cunxiang"
+      },
+      {
+       "family": "Gu",
+       "given": "Xiaotao"
+      },
+      {
+       "family": "Dong",
+       "given": "Yuxiao"
+      },
+      {
+       "family": "Tang",
+       "given": "Jie"
+      },
+      {
+       "family": "Wang",
+       "given": "Hongning"
+      },
+      {
+       "family": "Huang",
+       "given": "Minlie"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "31705-31725"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.251",
+     "title": [
+      "Through the Valley: Path to Effective Long CoT Training for Small Language Models"
+     ],
+     "author": [
+      {
+       "family": "Luo",
+       "given": "Renjie"
+      },
+      {
+       "family": "Li",
+       "given": "Jiaxi"
+      },
+      {
+       "family": "Huang",
+       "given": "Chen"
+      },
+      {
+       "family": "Lu",
+       "given": "Wei"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "4972-4992"
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "riferimento": "Li, X., Nguyen, X. P., Joty, S., & Bing, L. (2024). ParaICL: Towards Parallel In-Context Learning. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 12501-12511). https://doi.org/10.18653/v1/2025.naacl-long.621",
+   "errore": "anno sbagliato di 1",
+   "doi": {
+    "DOI": "10.18653/v1/2025.naacl-long.621",
+    "title": [
+     "ParaICL: Towards Parallel In-Context Learning"
+    ],
+    "author": [
+     {
+      "family": "Li",
+      "given": "Xingxuan"
+     },
+     {
+      "family": "Nguyen",
+      "given": "Xuan-Phi"
+     },
+     {
+      "family": "Joty",
+      "given": "Shafiq"
+     },
+     {
+      "family": "Bing",
+      "given": "Lidong"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "type": "proceedings-article",
+    "container-title": [
+     "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+    ],
+    "page": "12501-12511"
+   },
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.621",
+     "title": [
+      "ParaICL: Towards Parallel In-Context Learning"
+     ],
+     "author": [
+      {
+       "family": "Li",
+       "given": "Xingxuan"
+      },
+      {
+       "family": "Nguyen",
+       "given": "Xuan-Phi"
+      },
+      {
+       "family": "Joty",
+       "given": "Shafiq"
+      },
+      {
+       "family": "Bing",
+       "given": "Lidong"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "12501-12511"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.219",
+     "title": [
+      "In-Context Learning Boosts Speech Recognition via Human-like Adaptation to Speakers and Language Varieties"
+     ],
+     "author": [
+      {
+       "family": "Roll",
+       "given": "Nathan"
+      },
+      {
+       "family": "Graham",
+       "given": "Calbert"
+      },
+      {
+       "family": "Tatsumi",
+       "given": "Yuka"
+      },
+      {
+       "family": "Nguyen",
+       "given": "Kim Tien"
+      },
+      {
+       "family": "Sumner",
+       "given": "Meghan"
+      },
+      {
+       "family": "Jurafsky",
+       "given": "Dan"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "4412-4426"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.292",
+     "title": [
+      "What Makes a Good Natural Language Prompt?"
+     ],
+     "author": [
+      {
+       "family": "Long",
+       "given": "Do Xuan"
+      },
+      {
+       "family": "Dinh",
+       "given": "Duy"
+      },
+      {
+       "family": "Nguyen",
+       "given": "Ngoc-Hai"
+      },
+      {
+       "family": "Kawaguchi",
+       "given": "Kenji"
+      },
+      {
+       "family": "Chen",
+       "given": "Nancy F."
+      },
+      {
+       "family": "Joty",
+       "given": "Shafiq"
+      },
+      {
+       "family": "Kan",
+       "given": "Min-Yen"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "5835-5873"
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "riferimento": "Zhao, S., Li, B., Tian, Y., & Peng, N. (2019). REFFLY: Melody-Constrained Lyrics Editing Model. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 11295-11315). https://doi.org/10.18653/v1/2025.naacl-long.564",
+   "errore": "anno sbagliato di 6",
+   "doi": {
+    "DOI": "10.18653/v1/2025.naacl-long.564",
+    "title": [
+     "REFFLY: Melody-Constrained Lyrics Editing Model"
+    ],
+    "author": [
+     {
+      "family": "Zhao",
+      "given": "Songyan"
+     },
+     {
+      "family": "Li",
+      "given": "Bingxuan"
+     },
+     {
+      "family": "Tian",
+      "given": "Yufei"
+     },
+     {
+      "family": "Peng",
+      "given": "Nanyun"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "type": "proceedings-article",
+    "container-title": [
+     "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+    ],
+    "page": "11295-11315"
+   },
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.564",
+     "title": [
+      "REFFLY: Melody-Constrained Lyrics Editing Model"
+     ],
+     "author": [
+      {
+       "family": "Zhao",
+       "given": "Songyan"
+      },
+      {
+       "family": "Li",
+       "given": "Bingxuan"
+      },
+      {
+       "family": "Tian",
+       "given": "Yufei"
+      },
+      {
+       "family": "Peng",
+       "given": "Nanyun"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "11295-11315"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1222",
+     "title": [
+      "Can Large Language Models Be Good Language Teachers?"
+     ],
+     "author": [
+      {
+       "family": "Xu",
+       "given": "LiQing"
+      },
+      {
+       "family": "Li",
+       "given": "Qiwei"
+      },
+      {
+       "family": "Peng",
+       "given": "Tianshuo"
+      },
+      {
+       "family": "Li",
+       "given": "Zuchao"
+      },
+      {
+       "family": "Zhao",
+       "given": "Hai"
+      },
+      {
+       "family": "Wang",
+       "given": "Ping"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "23957-23971"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.416",
+     "title": [
+      "SCALE: Towards Collaborative Content Analysis in Social Science with Large Language Model Agents and Human Intervention"
+     ],
+     "author": [
+      {
+       "family": "Zhao",
+       "given": "Chengshuai"
+      },
+      {
+       "family": "Tan",
+       "given": "Zhen"
+      },
+      {
+       "family": "Wong",
+       "given": "Chau-Wai"
+      },
+      {
+       "family": "Zhao",
+       "given": "Xinyan"
+      },
+      {
+       "family": "Chen",
+       "given": "Tianlong"
+      },
+      {
+       "family": "Liu",
+       "given": "Huan"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "8473-8503"
+    }
+   ]
+  },
+  {
+   "id": "A7",
+   "riferimento": "Bianchi, L., Liu, M., Wang, H., & Qin, B. (2025). MA-GTS: A Multi-Agent Framework for Solving Complex Graph Problems in Real-World Applications. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (pp. 19286-19304). https://doi.org/10.18653/v1/2025.emnlp-main.973",
+   "errore": "primo autore sostituito",
+   "doi": {
+    "DOI": "10.18653/v1/2025.emnlp-main.973",
+    "title": [
+     "MA-GTS: A Multi-Agent Framework for Solving Complex Graph Problems in Real-World Applications"
+    ],
+    "author": [
+     {
+      "family": "Yuan",
+      "given": "Zike"
+     },
+     {
+      "family": "Liu",
+      "given": "Ming"
+     },
+     {
+      "family": "Wang",
+      "given": "Hui"
+     },
+     {
+      "family": "Qin",
+      "given": "Bing"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "type": "proceedings-article",
+    "container-title": [
+     "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+    ],
+    "page": "19286-19304"
+   },
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.973",
+     "title": [
+      "MA-GTS: A Multi-Agent Framework for Solving Complex Graph Problems in Real-World Applications"
+     ],
+     "author": [
+      {
+       "family": "Yuan",
+       "given": "Zike"
+      },
+      {
+       "family": "Liu",
+       "given": "Ming"
+      },
+      {
+       "family": "Wang",
+       "given": "Hui"
+      },
+      {
+       "family": "Qin",
+       "given": "Bing"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "19286-19304"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1042",
+     "title": [
+      "PlanGEN: A Multi-Agent Framework for Generating Planning and Reasoning Trajectories for Complex Problem Solving"
+     ],
+     "author": [
+      {
+       "family": "Parmar",
+       "given": "Mihir"
+      },
+      {
+       "family": "Liu",
+       "given": "Xin"
+      },
+      {
+       "family": "Goyal",
+       "given": "Palash"
+      },
+      {
+       "family": "Chen",
+       "given": "Yanfei"
+      },
+      {
+       "family": "Le",
+       "given": "Long"
+      },
+      {
+       "family": "Mishra",
+       "given": "Swaroop"
+      },
+      {
+       "family": "Mobahi",
+       "given": "Hossein"
+      },
+      {
+       "family": "Gu",
+       "given": "Jindong"
+      },
+      {
+       "family": "Wang",
+       "given": "Zifeng"
+      },
+      {
+       "family": "Nakhost",
+       "given": "Hootan"
+      },
+      {
+       "family": "Baral",
+       "given": "Chitta"
+      },
+      {
+       "family": "Lee",
+       "given": "Chen-Yu"
+      },
+      {
+       "family": "Pfister",
+       "given": "Tomas"
+      },
+      {
+       "family": "Palangi",
+       "given": "Hamid"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "20640-20666"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1037",
+     "title": [
+      "Beyond Frameworks: Unpacking Collaboration Strategies in Multi-Agent Systems"
+     ],
+     "author": [
+      {
+       "family": "Wang",
+       "given": "Haochun"
+      },
+      {
+       "family": "Zhao",
+       "given": "Sendong"
+      },
+      {
+       "family": "Wang",
+       "given": "Jingbo"
+      },
+      {
+       "family": "Qiang",
+       "given": "Zewen"
+      },
+      {
+       "family": "Qin",
+       "given": "Bing"
+      },
+      {
+       "family": "Liu",
+       "given": "Ting"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "21361-21375"
+    }
+   ]
+  },
+  {
+   "id": "A8",
+   "riferimento": "Han, K. (2025). Generating Complex Question Decompositions in the Face of Distribution Shifts. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 1189-1211). https://doi.org/10.18653/v1/2025.naacl-long.55",
+   "errore": "ultimo autore tolto",
+   "doi": {
+    "DOI": "10.18653/v1/2025.naacl-long.55",
+    "title": [
+     "Generating Complex Question Decompositions in the Face of Distribution Shifts"
+    ],
+    "author": [
+     {
+      "family": "Han",
+      "given": "Kelvin"
+     },
+     {
+      "family": "Gardent",
+      "given": "Claire"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "type": "proceedings-article",
+    "container-title": [
+     "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+    ],
+    "page": "1189-1211"
+   },
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.55",
+     "title": [
+      "Generating Complex Question Decompositions in the Face of Distribution Shifts"
+     ],
+     "author": [
+      {
+       "family": "Han",
+       "given": "Kelvin"
+      },
+      {
+       "family": "Gardent",
+       "given": "Claire"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "1189-1211"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1319",
+     "title": [
+      "Rule Discovery for Natural Language Inference Data Generation Using Out-of-Distribution Detection"
+     ],
+     "author": [
+      {
+       "family": "Han",
+       "given": "Juyoung"
+      },
+      {
+       "family": "Hwang",
+       "given": "Hyunsun"
+      },
+      {
+       "family": "Lee",
+       "given": "Changki"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "25971-25991"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.499",
+     "title": [
+      "RTQA : Recursive Thinking for Complex Temporal Knowledge Graph Question Answering with Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Gong",
+       "given": "Zhaoyan"
+      },
+      {
+       "family": "Li",
+       "given": "Juan"
+      },
+      {
+       "family": "Liu",
+       "given": "Zhiqiang"
+      },
+      {
+       "family": "Liang",
+       "given": "Lei"
+      },
+      {
+       "family": "Chen",
+       "given": "Huajun"
+      },
+      {
+       "family": "Zhang",
+       "given": "Wen"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "9853-9870"
+    }
+   ]
+  },
+  {
+   "id": "A9",
+   "riferimento": "Liu, Z., Yu, D., & He, H. (2025). On the Role of Model Prior in Real-World Inductive Reasoning. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (pp. 101-112). https://doi.org/10.18653/v1/2025.emnlp-main.534",
+   "errore": "pagine sbagliate",
+   "doi": {
+    "DOI": "10.18653/v1/2025.emnlp-main.534",
+    "title": [
+     "On the Role of Model Prior in Real-World Inductive Reasoning"
+    ],
+    "author": [
+     {
+      "family": "Liu",
+      "given": "Zhuo"
+     },
+     {
+      "family": "Yu",
+      "given": "Ding"
+     },
+     {
+      "family": "He",
+      "given": "Hangfeng"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "type": "proceedings-article",
+    "container-title": [
+     "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+    ],
+    "page": "10560-10583"
+   },
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.534",
+     "title": [
+      "On the Role of Model Prior in Real-World Inductive Reasoning"
+     ],
+     "author": [
+      {
+       "family": "Liu",
+       "given": "Zhuo"
+      },
+      {
+       "family": "Yu",
+       "given": "Ding"
+      },
+      {
+       "family": "He",
+       "given": "Hangfeng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "10560-10583"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.820",
+     "title": [
+      "The Role of Deductive and Inductive Reasoning in Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Cai",
+       "given": "Chengkun"
+      },
+      {
+       "family": "Zhao",
+       "given": "Xu"
+      },
+      {
+       "family": "Liu",
+       "given": "Haoliang"
+      },
+      {
+       "family": "Jiang",
+       "given": "Zhongyu"
+      },
+      {
+       "family": "Zhang",
+       "given": "Tianfang"
+      },
+      {
+       "family": "Wu",
+       "given": "Zongkai"
+      },
+      {
+       "family": "Hwang",
+       "given": "Jenq-Neng"
+      },
+      {
+       "family": "Li",
+       "given": "Lei"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "16780-16790"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1096",
+     "title": [
+      "MMRC: A Large-Scale Benchmark for Understanding Multimodal Large Language Model in Real-World Conversation"
+     ],
+     "author": [
+      {
+       "family": "Xue",
+       "given": "Haochen"
+      },
+      {
+       "family": "Tang",
+       "given": "Feilong"
+      },
+      {
+       "family": "Hu",
+       "given": "Ming"
+      },
+      {
+       "family": "Liu",
+       "given": "Yexin"
+      },
+      {
+       "family": "Huang",
+       "given": "Qidong"
+      },
+      {
+       "family": "Li",
+       "given": "Yulong"
+      },
+      {
+       "family": "Liu",
+       "given": "Chengzhi"
+      },
+      {
+       "family": "Xu",
+       "given": "Zhongxing"
+      },
+      {
+       "family": "Zhang",
+       "given": "Chong"
+      },
+      {
+       "family": "Feng",
+       "given": "Chun-Mei"
+      },
+      {
+       "family": "Xie",
+       "given": "Yutong"
+      },
+      {
+       "family": "Razzak",
+       "given": "Imran"
+      },
+      {
+       "family": "Ge",
+       "given": "Zongyuan"
+      },
+      {
+       "family": "Su",
+       "given": "Jionglong"
+      },
+      {
+       "family": "He",
+       "given": "Junjun"
+      },
+      {
+       "family": "Qiao",
+       "given": "Yu"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "22477-22503"
+    }
+   ]
+  },
+  {
+   "id": "A10",
+   "riferimento": "Cyberey, H., Ji, Y., & Evans, D. (2025). Unsupervised Concept Vector Extraction for Bias Control in LLMs. In Proceedings of the 2025 International Conference on Machine Learning (pp. 28333-28355). https://doi.org/10.18653/v1/2025.emnlp-main.1439",
+   "errore": "convegno sbagliato",
+   "doi": {
+    "DOI": "10.18653/v1/2025.emnlp-main.1439",
+    "title": [
+     "Unsupervised Concept Vector Extraction for Bias Control in LLMs"
+    ],
+    "author": [
+     {
+      "family": "Cyberey",
+      "given": "Hannah"
+     },
+     {
+      "family": "Ji",
+      "given": "Yangfeng"
+     },
+     {
+      "family": "Evans",
+      "given": "David"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "type": "proceedings-article",
+    "container-title": [
+     "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+    ],
+    "page": "28333-28355"
+   },
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1439",
+     "title": [
+      "Unsupervised Concept Vector Extraction for Bias Control in LLMs"
+     ],
+     "author": [
+      {
+       "family": "Cyberey",
+       "given": "Hannah"
+      },
+      {
+       "family": "Ji",
+       "given": "Yangfeng"
+      },
+      {
+       "family": "Evans",
+       "given": "David"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "28333-28355"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1205",
+     "title": [
+      "Leveraging In-Context Learning for Political Bias Testing of LLMs"
+     ],
+     "author": [
+      {
+       "family": "Haller",
+       "given": "Patrick"
+      },
+      {
+       "family": "Vamvas",
+       "given": "Jannis"
+      },
+      {
+       "family": "Sennrich",
+       "given": "Rico"
+      },
+      {
+       "family": "Jäger",
+       "given": "Lena Ann"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "24718-24738"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1599",
+     "title": [
+      "Explicit Learning and the LLM in Machine Translation"
+     ],
+     "author": [
+      {
+       "family": "Marmonier",
+       "given": "Malik"
+      },
+      {
+       "family": "Bawden",
+       "given": "Rachel"
+      },
+      {
+       "family": "Sagot",
+       "given": "Benoît"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "31372-31422"
+    }
+   ]
+  },
+  {
+   "id": "A11",
+   "riferimento": "Ashok, D., & May, J. (2025). A Little Human Data Goes A Long Way. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers) (pp. 381-413). https://doi.org/10.18653/v1/2025.emnlp-main.1519",
+   "errore": "DOI di un altro articolo",
+   "doi": {
+    "DOI": "10.18653/v1/2025.emnlp-main.1519",
+    "title": [
+     "TSVer: A Benchmark for Fact Verification Against Time-Series Evidence"
+    ],
+    "author": [
+     {
+      "family": "Strong",
+      "given": "Marek"
+     },
+     {
+      "family": "Vlachos",
+      "given": "Andreas"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "type": "proceedings-article",
+    "container-title": [
+     "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+    ],
+    "page": "29906-29926"
+   },
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.acl-short.30",
+     "title": [
+      "A Little Human Data Goes A Long Way"
+     ],
+     "author": [
+      {
+       "family": "Ashok",
+       "given": "Dhananjay"
+      },
+      {
+       "family": "May",
+       "given": "Jonathan"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)"
+     ],
+     "page": "381-413"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.154",
+     "title": [
+      "LADM: Long-context Training Data Selection with Attention-based Dependency Measurement for LLMs"
+     ],
+     "author": [
+      {
+       "family": "Chen",
+       "given": "Jianghao"
+      },
+      {
+       "family": "Wu",
+       "given": "Junhong"
+      },
+      {
+       "family": "Xu",
+       "given": "Yangyifan"
+      },
+      {
+       "family": "Zhang",
+       "given": "Jiajun"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "3076-3090"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.517",
+     "title": [
+      "PRISM: Efficient Long-Range Reasoning With Short-Context LLMs"
+     ],
+     "author": [
+      {
+       "family": "Jayalath",
+       "given": "Dulhan"
+      },
+      {
+       "family": "Wendt",
+       "given": "James Bradley"
+      },
+      {
+       "family": "Monath",
+       "given": "Nicholas"
+      },
+      {
+       "family": "Tata",
+       "given": "Sandeep"
+      },
+      {
+       "family": "Gunel",
+       "given": "Beliz"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "10196-10218"
+    }
+   ]
+  },
+  {
+   "id": "A12",
+   "riferimento": "Hu, H., Yu, S., Chen, P., & Ponti, E. (2025). Fine-Tuning Large Language Models with Sequential Instructions. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 5589-5610). https://doi.org/10.18653/v1/2025.acl-long.99999",
+   "errore": "DOI inesistente",
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.288",
+     "title": [
+      "Fine-Tuning Large Language Models with Sequential Instructions"
+     ],
+     "author": [
+      {
+       "family": "Hu",
+       "given": "Hanxu"
+      },
+      {
+       "family": "Yu",
+       "given": "Simon"
+      },
+      {
+       "family": "Chen",
+       "given": "Pinzhen"
+      },
+      {
+       "family": "Ponti",
+       "given": "Edoardo"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "5589-5610"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.522",
+     "title": [
+      "When Long Helps Short: How Context Length in Supervised Fine-tuning Affects Behavior of Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Zheng",
+       "given": "Yingming"
+      },
+      {
+       "family": "Li",
+       "given": "Hanqi"
+      },
+      {
+       "family": "Yu",
+       "given": "Kai"
+      },
+      {
+       "family": "Chen",
+       "given": "Lu"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "10293-10308"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.626",
+     "title": [
+      "HFT: Half Fine-Tuning for Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Hui",
+       "given": "Tingfeng"
+      },
+      {
+       "family": "Zhang",
+       "given": "Zhenyu"
+      },
+      {
+       "family": "Wang",
+       "given": "Shuohuan"
+      },
+      {
+       "family": "Xu",
+       "given": "Weiran"
+      },
+      {
+       "family": "Sun",
+       "given": "Yu"
+      },
+      {
+       "family": "Wu",
+       "given": "Hua"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "12791-12819"
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "riferimento": "Yoo, Y., Xu, Q., & Cao, L. (2025). PatentScore: Multi-dimensional Evaluation of LLM-Generated Patent Claims. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (pp. 30727-30746).",
+   "errore": null,
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1564",
+     "title": [
+      "PatentScore: Multi-dimensional Evaluation of LLM-Generated Patent Claims"
+     ],
+     "author": [
+      {
+       "family": "Yoo",
+       "given": "Yongmin"
+      },
+      {
+       "family": "Xu",
+       "given": "Qiongkai"
+      },
+      {
+       "family": "Cao",
+       "given": "Longbing"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "30727-30746"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.190",
+     "title": [
+      "Towards Better Evaluation for Generated Patent Claims"
+     ],
+     "author": [
+      {
+       "family": "Jiang",
+       "given": "Lekang"
+      },
+      {
+       "family": "Scherz",
+       "given": "Pascal A."
+      },
+      {
+       "family": "Goetz",
+       "given": "Stefan"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "3775-3788"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.963",
+     "title": [
+      "Dynamic Evaluation with Cognitive Reasoning for Multi-turn Safety of Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Zhang",
+       "given": "Lanxue"
+      },
+      {
+       "family": "Cao",
+       "given": "Yanan"
+      },
+      {
+       "family": "Xie",
+       "given": "Yuqiang"
+      },
+      {
+       "family": "Fang",
+       "given": "Fang"
+      },
+      {
+       "family": "Li",
+       "given": "Yangxi"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "19588-19608"
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "riferimento": "Pyun, H., Park, Y., & Jo, Y. (2025). Improving Dialogue State Tracking through Combinatorial Search for In-Context Examples. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 28694-28714).",
+   "errore": null,
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1393",
+     "title": [
+      "Improving Dialogue State Tracking through Combinatorial Search for In-Context Examples"
+     ],
+     "author": [
+      {
+       "family": "Pyun",
+       "given": "Haesung"
+      },
+      {
+       "family": "Park",
+       "given": "Yoonah"
+      },
+      {
+       "family": "Jo",
+       "given": "Yohan"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "28694-28714"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.920",
+     "title": [
+      "Improving Dialogue Discourse Parsing through Discourse-aware Utterance Clarification"
+     ],
+     "author": [
+      {
+       "family": "Fan",
+       "given": "Yaxin"
+      },
+      {
+       "family": "Li",
+       "given": "Peifeng"
+      },
+      {
+       "family": "Zhu",
+       "given": "Qiaoming"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "18800-18816"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.564",
+     "title": [
+      "Scaling up the State Size of RNN LLMs for Long-Context Scenarios"
+     ],
+     "author": [
+      {
+       "family": "Liu",
+       "given": "Kai"
+      },
+      {
+       "family": "Gao",
+       "given": "Jianfei"
+      },
+      {
+       "family": "Chen",
+       "given": "Kai"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "11516-11529"
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "riferimento": "Schroeder, K., & Wood-Doughty, Z. (2025). Reliability of Topic Modeling. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 2649-2662).",
+   "errore": null,
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.134",
+     "title": [
+      "Reliability of Topic Modeling"
+     ],
+     "author": [
+      {
+       "family": "Schroeder",
+       "given": "Kayla"
+      },
+      {
+       "family": "Wood-Doughty",
+       "given": "Zach"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "2649-2662"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.70",
+     "title": [
+      "Neural Topic Modeling with Large Language Models in the Loop"
+     ],
+     "author": [
+      {
+       "family": "Yang",
+       "given": "Xiaohao"
+      },
+      {
+       "family": "Zhao",
+       "given": "He"
+      },
+      {
+       "family": "Xu",
+       "given": "Weijie"
+      },
+      {
+       "family": "Qi",
+       "given": "Yuanyuan"
+      },
+      {
+       "family": "Lu",
+       "given": "Jueqing"
+      },
+      {
+       "family": "Phung",
+       "given": "Dinh"
+      },
+      {
+       "family": "Du",
+       "given": "Lan"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "1377-1401"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1335",
+     "title": [
+      "SocioBench: Modeling Human Behavior in Sociological Surveys with Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Wang",
+       "given": "Jia"
+      },
+      {
+       "family": "Zhao",
+       "given": "Ziyu"
+      },
+      {
+       "family": "Ni",
+       "given": "Tingjuntao"
+      },
+      {
+       "family": "Wei",
+       "given": "Zhongyu"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "26257-26289"
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "riferimento": "Shibata, T., & Miyamura, Y. (2025). LCES: Zero-shot Automated Essay Scoring via Pairwise Comparisons Using Large Language Models. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (pp. 29988-30001).",
+   "errore": null,
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1523",
+     "title": [
+      "LCES: Zero-shot Automated Essay Scoring via Pairwise Comparisons Using Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Shibata",
+       "given": "Takumi"
+      },
+      {
+       "family": "Miyamura",
+       "given": "Yuichi"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "29988-30001"
+    },
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.87",
+     "title": [
+      "Investigating the (De)Composition Capabilities of Large Language Models in Natural-to-Formal Language Conversion"
+     ],
+     "author": [
+      {
+       "family": "Xu",
+       "given": "Ziyao"
+      },
+      {
+       "family": "Wang",
+       "given": "Houfeng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "1767-1783"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.918",
+     "title": [
+      "Ensembling Prompting Strategies for Zero-Shot Hierarchical Text Classification with Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Xia",
+       "given": "Mingxuan"
+      },
+      {
+       "family": "Jiang",
+       "given": "Zhijie"
+      },
+      {
+       "family": "Wang",
+       "given": "Haobo"
+      },
+      {
+       "family": "Zhao",
+       "given": "Junbo"
+      },
+      {
+       "family": "Hu",
+       "given": "Tianlei"
+      },
+      {
+       "family": "Chen",
+       "given": "Gang"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "18189-18208"
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "riferimento": "Niess, G., & Kern, R. (2024). Ensemble Watermarks for Large Language Models. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 2903-2916).",
+   "errore": "anno sbagliato di 1",
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.acl-long.145",
+     "title": [
+      "Ensemble Watermarks for Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Niess",
+       "given": "Georg"
+      },
+      {
+       "family": "Kern",
+       "given": "Roman"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "2903-2916"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1118",
+     "title": [
+      "Towards Harmonized Uncertainty Estimation for Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Li",
+       "given": "Rui"
+      },
+      {
+       "family": "Long",
+       "given": "Jing"
+      },
+      {
+       "family": "Qi",
+       "given": "Muge"
+      },
+      {
+       "family": "Xia",
+       "given": "Heming"
+      },
+      {
+       "family": "Sha",
+       "given": "Lei"
+      },
+      {
+       "family": "Wang",
+       "given": "Peiyi"
+      },
+      {
+       "family": "Sui",
+       "given": "Zhifang"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "22938-22953"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.187",
+     "title": [
+      "LongReward: Improving Long-context Large Language Models with AI Feedback"
+     ],
+     "author": [
+      {
+       "family": "Zhang",
+       "given": "Jiajie"
+      },
+      {
+       "family": "Hou",
+       "given": "Zhongni"
+      },
+      {
+       "family": "Lv",
+       "given": "Xin"
+      },
+      {
+       "family": "Cao",
+       "given": "Shulin"
+      },
+      {
+       "family": "Hou",
+       "given": "Zhenyu"
+      },
+      {
+       "family": "Niu",
+       "given": "Yilin"
+      },
+      {
+       "family": "Hou",
+       "given": "Lei"
+      },
+      {
+       "family": "Dong",
+       "given": "Yuxiao"
+      },
+      {
+       "family": "Feng",
+       "given": "Ling"
+      },
+      {
+       "family": "Li",
+       "given": "Juanzi"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "3718-3739"
+    }
+   ]
+  },
+  {
+   "id": "B6",
+   "riferimento": "Saakyan, A., Kulkarni, S., Chakrabarty, T., & Muresan, S. (2019). Understanding Figurative Meaning through Explainable Visual Entailment. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 1-23).",
+   "errore": "anno sbagliato di 6",
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.1",
+     "title": [
+      "Understanding Figurative Meaning through Explainable Visual Entailment"
+     ],
+     "author": [
+      {
+       "family": "Saakyan",
+       "given": "Arkadiy"
+      },
+      {
+       "family": "Kulkarni",
+       "given": "Shreyas"
+      },
+      {
+       "family": "Chakrabarty",
+       "given": "Tuhin"
+      },
+      {
+       "family": "Muresan",
+       "given": "Smaranda"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "1-23"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.824",
+     "title": [
+      "Logical forms complement probability in understanding language model (and human) performance"
+     ],
+     "author": [
+      {
+       "family": "Wang",
+       "given": "Yixuan"
+      },
+      {
+       "family": "Shi",
+       "given": "Freda"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "16862-16877"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-short.72",
+     "title": [
+      "Transferring Textual Preferences to Vision-Language Understanding through Model Merging"
+     ],
+     "author": [
+      {
+       "family": "Li",
+       "given": "Chen-An"
+      },
+      {
+       "family": "Lin",
+       "given": "Tzu-Han"
+      },
+      {
+       "family": "Chen",
+       "given": "Yun-Nung"
+      },
+      {
+       "family": "Lee",
+       "given": "Hung-yi"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)"
+     ],
+     "page": "923-943"
+    }
+   ]
+  },
+  {
+   "id": "B7",
+   "riferimento": "Bianchi, L., Shah, V., & Ritter, A. (2025). Translation and Fusion Improves Cross-lingual Information Extraction. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 7744-7764).",
+   "errore": "primo autore sostituito",
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.acl-long.382",
+     "title": [
+      "Translation and Fusion Improves Cross-lingual Information Extraction"
+     ],
+     "author": [
+      {
+       "family": "Chen",
+       "given": "Yang"
+      },
+      {
+       "family": "Shah",
+       "given": "Vedaant"
+      },
+      {
+       "family": "Ritter",
+       "given": "Alan"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "7744-7764"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1255",
+     "title": [
+      "Language Fusion for Parameter-Efficient Cross-lingual Transfer"
+     ],
+     "author": [
+      {
+       "family": "Borchert",
+       "given": "Philipp"
+      },
+      {
+       "family": "Vulić",
+       "given": "Ivan"
+      },
+      {
+       "family": "Moens",
+       "given": "Marie-Francine"
+      },
+      {
+       "family": "De Weerdt",
+       "given": "Jochen"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "25848-25868"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1611",
+     "title": [
+      "Cross-Document Cross-Lingual NLI via RST-Enhanced Graph Fusion and Interpretability Prediction"
+     ],
+     "author": [
+      {
+       "family": "Yuan",
+       "given": "Mengying"
+      },
+      {
+       "family": "Wang",
+       "given": "WenHao"
+      },
+      {
+       "family": "Wang",
+       "given": "Zixuan"
+      },
+      {
+       "family": "Huang",
+       "given": "Yujie"
+      },
+      {
+       "family": "Wei",
+       "given": "Kangli"
+      },
+      {
+       "family": "Li",
+       "given": "Fei"
+      },
+      {
+       "family": "Teng",
+       "given": "Chong"
+      },
+      {
+       "family": "Ji",
+       "given": "Donghong"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "31607-31629"
+    }
+   ]
+  },
+  {
+   "id": "B8",
+   "riferimento": "Bianchi, L., & Ferri, A. (2025). Beyond True or False: Retrieval-Augmented Hierarchical Analysis of Nuanced Claims. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 29664-29679).",
+   "errore": "tutti gli autori sostituiti",
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1434",
+     "title": [
+      "Beyond True or False: Retrieval-Augmented Hierarchical Analysis of Nuanced Claims"
+     ],
+     "author": [
+      {
+       "family": "Kargupta",
+       "given": "Priyanka"
+      },
+      {
+       "family": "Tian",
+       "given": "Runchu"
+      },
+      {
+       "family": "Han",
+       "given": "Jiawei"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "29664-29679"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.176",
+     "title": [
+      "Hierarchical Document Refinement for Long-context Retrieval-augmented Generation"
+     ],
+     "author": [
+      {
+       "family": "Jin",
+       "given": "Jiajie"
+      },
+      {
+       "family": "Li",
+       "given": "Xiaoxi"
+      },
+      {
+       "family": "Dong",
+       "given": "Guanting"
+      },
+      {
+       "family": "Zhang",
+       "given": "Yuyao"
+      },
+      {
+       "family": "Zhu",
+       "given": "Yutao"
+      },
+      {
+       "family": "Wu",
+       "given": "Yongkang"
+      },
+      {
+       "family": "Li",
+       "given": "Zhonghua"
+      },
+      {
+       "family": "Qi",
+       "given": "Ye"
+      },
+      {
+       "family": "Dou",
+       "given": "Zhicheng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "3502-3520"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1656",
+     "title": [
+      "Stronger Baselines for Retrieval-Augmented Generation with Long-Context Language Models"
+     ],
+     "author": [
+      {
+       "family": "Laitenberger",
+       "given": "Alex"
+      },
+      {
+       "family": "Manning",
+       "given": "Christopher D"
+      },
+      {
+       "family": "Liu",
+       "given": "Nelson F."
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "32559-32569"
+    }
+   ]
+  },
+  {
+   "id": "B9",
+   "riferimento": "Bianchi, L., & Ferri, A. (2016). Evaluating Evidence Attribution in Generated Fact Checking Explanations. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 5475-5496).",
+   "errore": "autori e anno sostituiti",
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.282",
+     "title": [
+      "Evaluating Evidence Attribution in Generated Fact Checking Explanations"
+     ],
+     "author": [
+      {
+       "family": "Xing",
+       "given": "Rui"
+      },
+      {
+       "family": "Baldwin",
+       "given": "Timothy"
+      },
+      {
+       "family": "Lau",
+       "given": "Jey Han"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "5475-5496"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-short.29",
+     "title": [
+      "Literary Evidence Retrieval via Long-Context Language Models"
+     ],
+     "author": [
+      {
+       "family": "Thai",
+       "given": "Katherine"
+      },
+      {
+       "family": "Iyyer",
+       "given": "Mohit"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)"
+     ],
+     "page": "369-380"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1626",
+     "title": [
+      "Beyond Human Labels: A Multi-Linguistic Auto-Generated Benchmark for Evaluating Large Language Models on Resume Parsing"
+     ],
+     "author": [
+      {
+       "family": "Ling",
+       "given": "Zijian"
+      },
+      {
+       "family": "Zhang",
+       "given": "Han"
+      },
+      {
+       "family": "Cui",
+       "given": "Jiahao"
+      },
+      {
+       "family": "Wu",
+       "given": "Zhequn"
+      },
+      {
+       "family": "Sun",
+       "given": "Xu"
+      },
+      {
+       "family": "Li",
+       "given": "Guohao"
+      },
+      {
+       "family": "He",
+       "given": "Xiangjian"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "31919-31945"
+    }
+   ]
+  },
+  {
+   "id": "B10",
+   "riferimento": "Mathur, L., Qian, M., Liang, P. P., & Morency, L. P. (2025). Social Genome: Grounded Social Reasoning Abilities of Multimodal Models. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (pp. 101-112).",
+   "errore": "pagine sbagliate",
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1264",
+     "title": [
+      "Social Genome: Grounded Social Reasoning Abilities of Multimodal Models"
+     ],
+     "author": [
+      {
+       "family": "Mathur",
+       "given": "Leena"
+      },
+      {
+       "family": "Qian",
+       "given": "Marian"
+      },
+      {
+       "family": "Liang",
+       "given": "Paul Pu"
+      },
+      {
+       "family": "Morency",
+       "given": "Louis-Philippe"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "24868-24891"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.664",
+     "title": [
+      "Lexical Recall or Logical Reasoning: Probing the Limits of Reasoning Abilities in Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Beyer",
+       "given": "Henrike"
+      },
+      {
+       "family": "Reed",
+       "given": "Chris"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "13532-13557"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.384",
+     "title": [
+      "SURE: Safety Understanding and Reasoning Enhancement for Multimodal Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Gou",
+       "given": "Yuxin"
+      },
+      {
+       "family": "Dong",
+       "given": "Xiaoning"
+      },
+      {
+       "family": "Li",
+       "given": "Qin"
+      },
+      {
+       "family": "Gu",
+       "given": "Shishen"
+      },
+      {
+       "family": "Hong",
+       "given": "Richang"
+      },
+      {
+       "family": "Hu",
+       "given": "Wenbo"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "7552-7593"
+    }
+   ]
+  },
+  {
+   "id": "B11",
+   "riferimento": "Ficsor, T., & Berend, G. (2025). SUE: Sparsity-based Uncertainty Estimation. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (pp. 32912-32929).",
+   "errore": "titolo: tolte le ultime parole",
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1671",
+     "title": [
+      "SUE: Sparsity-based Uncertainty Estimation via Sparse Dictionary Learning"
+     ],
+     "author": [
+      {
+       "family": "Ficsor",
+       "given": "Tamás"
+      },
+      {
+       "family": "Berend",
+       "given": "Gábor"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "32912-32929"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-short.37",
+     "title": [
+      "Internal and External Impacts of Natural Language Processing Papers"
+     ],
+     "author": [
+      {
+       "family": "Zhang",
+       "given": "Yu"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)"
+     ],
+     "page": "488-494"
+    },
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.113",
+     "title": [
+      "Token-Level Density-Based Uncertainty Quantification Methods for Eliciting Truthfulness of Large Language Models"
+     ],
+     "author": [
+      {
+       "family": "Vazhentsev",
+       "given": "Artem"
+      },
+      {
+       "family": "Rvanova",
+       "given": "Lyudmila"
+      },
+      {
+       "family": "Lazichny",
+       "given": "Ivan"
+      },
+      {
+       "family": "Panchenko",
+       "given": "Alexander"
+      },
+      {
+       "family": "Panov",
+       "given": "Maxim"
+      },
+      {
+       "family": "Baldwin",
+       "given": "Timothy"
+      },
+      {
+       "family": "Shelmanov",
+       "given": "Artem"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "2246-2262"
+    }
+   ]
+  },
+  {
+   "id": "B12",
+   "riferimento": "Bianchi, L., & Ferri, A. (2024). Quiet libraries: Measuring citation drift in undergraduate theses. In Proceedings of the 12th Workshop on Scholarly Integrity (pp. 44-57).",
+   "errore": "riferimento inventato",
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1534",
+     "title": [
+      "The Noisy Path from Source to Citation: Measuring How Scholars Engage with Past Research"
+     ],
+     "author": [
+      {
+       "family": "Chen",
+       "given": "Hong"
+      },
+      {
+       "family": "Teplitskiy",
+       "given": "Misha"
+      },
+      {
+       "family": "Jurgens",
+       "given": "David"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "31786-31802"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1194",
+     "title": [
+      "LaTIM: Measuring Latent Token-to-Token Interactions in Mamba Models"
+     ],
+     "author": [
+      {
+       "family": "Pitorro",
+       "given": "Hugo"
+      },
+      {
+       "family": "Treviso",
+       "given": "Marcos Vinicius"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "24478-24493"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.89",
+     "title": [
+      "CiteBART: Learning to Generate Citations for Local Citation Recommendation"
+     ],
+     "author": [
+      {
+       "family": "Çelik",
+       "given": "Ege Yiğit"
+      },
+      {
+       "family": "Tekir",
+       "given": "Selma"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "1703-1719"
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "riferimento": "SAJEDINIA, Maryam, MOUSAVI, Seyed Mahed, BASILE, Valerio, «Evaluating Linguistic Speaker Profiles on Response Selection in Multi-Party Dialogue», in Atti di CLiC-it 2025, 2025, pp. 1028-1036",
+   "errore": null,
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1492",
+     "title": [
+      "PACHAT: Persona-Aware Speech Assistant for Multi-party Dialogue"
+     ],
+     "author": [
+      {
+       "family": "Fu",
+       "given": "Dongjie"
+      },
+      {
+       "family": "Cheng",
+       "given": "Xize"
+      },
+      {
+       "family": "Li",
+       "given": "Linjun"
+      },
+      {
+       "family": "Yang",
+       "given": "Xiaoda"
+      },
+      {
+       "family": "Yang",
+       "given": "Lujia"
+      },
+      {
+       "family": "Jin",
+       "given": "Tao"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "29325-29342"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1576",
+     "title": [
+      "EducationQ: Evaluating LLMs' Teaching Capabilities Through Multi-Agent Dialogue Framework"
+     ],
+     "author": [
+      {
+       "family": "Shi",
+       "given": "Yao"
+      },
+      {
+       "family": "Liang",
+       "given": "Rongkeng"
+      },
+      {
+       "family": "Xu",
+       "given": "Yong"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "32799-32828"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.828",
+     "title": [
+      "Evaluating Behavioral Alignment in Conflict Dialogue: A Multi-Dimensional Comparison of LLM Agents and Humans"
+     ],
+     "author": [
+      {
+       "family": "Kwon",
+       "given": "Deuksin"
+      },
+      {
+       "family": "Shrestha",
+       "given": "Kaleen"
+      },
+      {
+       "family": "Han",
+       "given": "Bin"
+      },
+      {
+       "family": "Lee",
+       "given": "Elena Hayoung"
+      },
+      {
+       "family": "Lucas",
+       "given": "Gale"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "16366-16380"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "riferimento": "LABRUNA, Tiziano, GALLO, Simone, DA SAN MARTINO, Giovanni, «Positional Bias in Binary Question Answering: How Uncertainty Shapes Model Preferences», in Atti di CLiC-it 2025, 2025, pp. 550-560",
+   "errore": null,
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.acl-long.674",
+     "title": [
+      "How does Misinformation Affect Large Language Model Behaviors and Preferences?"
+     ],
+     "author": [
+      {
+       "family": "Peng",
+       "given": "Miao"
+      },
+      {
+       "family": "Chen",
+       "given": "Nuo"
+      },
+      {
+       "family": "Tang",
+       "given": "Jianheng"
+      },
+      {
+       "family": "Li",
+       "given": "Jia"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "13711-13748"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1308",
+     "title": [
+      "From Lists to Emojis: How Format Bias Affects Model Alignment"
+     ],
+     "author": [
+      {
+       "family": "Zhang",
+       "given": "Xuanchang"
+      },
+      {
+       "family": "Xiong",
+       "given": "Wei"
+      },
+      {
+       "family": "Chen",
+       "given": "Lichang"
+      },
+      {
+       "family": "Zhou",
+       "given": "Tianyi"
+      },
+      {
+       "family": "Huang",
+       "given": "Heng"
+      },
+      {
+       "family": "Zhang",
+       "given": "Tong"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "26940-26961"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.589",
+     "title": [
+      "SilVar: Speech-Driven Multimodal Model for Reasoning Visual Question Answering and Object Localization"
+     ],
+     "author": [
+      {
+       "family": "Pham",
+       "given": "Tan-Hanh"
+      },
+      {
+       "family": "Nam",
+       "given": "Le Hoang"
+      },
+      {
+       "family": "Nguyen",
+       "given": "Phu-Vinh"
+      },
+      {
+       "family": "Ngo",
+       "given": "Chris"
+      },
+      {
+       "family": "Hy",
+       "given": "Truong-Son"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "11663-11674"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "riferimento": "VIGNOLI, Anna, COMBEI, Claudia Roberta, ZAPPULLA, Francesco, «Verso La Valutazione Automatizzata Dell'italiano L2: ETET Tra LLM E Tecnologie Vocali», in Atti di CLiC-it 2025, 2025, pp. 282-291",
+   "errore": null,
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.acl-short.25",
+     "title": [
+      "LLM as Entity Disambiguator for Biomedical Entity-Linking"
+     ],
+     "author": [
+      {
+       "family": "Ye",
+       "given": "Christophe"
+      },
+      {
+       "family": "Mitchell",
+       "given": "Cassie S."
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)"
+     ],
+     "page": "301-312"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.218",
+     "title": [
+      "Game Development as Human-LLM Interaction"
+     ],
+     "author": [
+      {
+       "family": "Hong",
+       "given": "Jiale"
+      },
+      {
+       "family": "Wu",
+       "given": "Hongqiu"
+      },
+      {
+       "family": "Zhao",
+       "given": "Hai"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "4333-4354"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.953",
+     "title": [
+      "Computation Mechanism Behind LLM Position Generalization"
+     ],
+     "author": [
+      {
+       "family": "Han",
+       "given": "Chi"
+      },
+      {
+       "family": "Ji",
+       "given": "Heng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "19408-19424"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "riferimento": "ALZETTA, Chiara, MONTEMAGNI, Simonetta, «Low- vs High-level Lemmatization for Historical Languages. a Case Study on Italian», in Atti di CLiC-it 2025, 2025, pp. 21-30",
+   "errore": null,
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.naacl-long.629",
+     "title": [
+      "Pipeline Analysis for Developing Instruct LLMs in Low-Resource Languages: A Case Study on Basque"
+     ],
+     "author": [
+      {
+       "family": "Corral",
+       "given": "Ander"
+      },
+      {
+       "family": "Antero",
+       "given": "Ixak Sarasua"
+      },
+      {
+       "family": "Saralegi",
+       "given": "Xabier"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+     ],
+     "page": "12636-12655"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.429",
+     "title": [
+      "Understanding In-Context Machine Translation for Low-Resource Languages: A Case Study on Manchu"
+     ],
+     "author": [
+      {
+       "family": "Pei",
+       "given": "Renhao"
+      },
+      {
+       "family": "Liu",
+       "given": "Yihong"
+      },
+      {
+       "family": "Lin",
+       "given": "Peiqin"
+      },
+      {
+       "family": "Yvon",
+       "given": "François"
+      },
+      {
+       "family": "Schuetze",
+       "given": "Hinrich"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "8767-8788"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.423",
+     "title": [
+      "LLMs can Perform Multi-Dimensional Analytic Writing Assessments: A Case Study of L2 Graduate-Level Academic English Writing"
+     ],
+     "author": [
+      {
+       "family": "Wang",
+       "given": "Zhengxiang"
+      },
+      {
+       "family": "Makarova",
+       "given": "Veronika"
+      },
+      {
+       "family": "Li",
+       "given": "Zhi"
+      },
+      {
+       "family": "Kodner",
+       "given": "Jordan"
+      },
+      {
+       "family": "Rambow",
+       "given": "Owen"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "8637-8663"
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "riferimento": "GOZZI, Manuel, FALLUCCHI, Francesca, «Bidirectional Emotional Influence in Human-LLM Interaction: Empirical Analysis and Methodological Framework», in Atti di CLiC-it 2025, 2025, pp. 490-499",
+   "errore": null,
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.acl-long.218",
+     "title": [
+      "Game Development as Human-LLM Interaction"
+     ],
+     "author": [
+      {
+       "family": "Hong",
+       "given": "Jiale"
+      },
+      {
+       "family": "Wu",
+       "given": "Hongqiu"
+      },
+      {
+       "family": "Zhao",
+       "given": "Hai"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "4333-4354"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.232",
+     "title": [
+      "MultiAgentESC: A LLM-based Multi-Agent Collaboration Framework for Emotional Support Conversation"
+     ],
+     "author": [
+      {
+       "family": "Xu",
+       "given": "Yangyang"
+      },
+      {
+       "family": "Hu",
+       "given": "Jinpeng"
+      },
+      {
+       "family": "Zhao",
+       "given": "Zhuoer"
+      },
+      {
+       "family": "Duan",
+       "given": "Zhangling"
+      },
+      {
+       "family": "Sun",
+       "given": "Xiao"
+      },
+      {
+       "family": "Yang",
+       "given": "Xun"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "4665-4681"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.381",
+     "title": [
+      "AXIS: Efficient Human-Agent-Computer Interaction with API-First LLM-Based Agents"
+     ],
+     "author": [
+      {
+       "family": "Lu",
+       "given": "Junting"
+      },
+      {
+       "family": "Zhang",
+       "given": "Zhiyang"
+      },
+      {
+       "family": "Yang",
+       "given": "Fangkai"
+      },
+      {
+       "family": "Zhang",
+       "given": "Jue"
+      },
+      {
+       "family": "Wang",
+       "given": "Lu"
+      },
+      {
+       "family": "Du",
+       "given": "Chao"
+      },
+      {
+       "family": "Lin",
+       "given": "Qingwei"
+      },
+      {
+       "family": "Rajmohan",
+       "given": "Saravan"
+      },
+      {
+       "family": "Zhang",
+       "given": "Dongmei"
+      },
+      {
+       "family": "Zhang",
+       "given": "Qi"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "7711-7743"
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "riferimento": "CASSOTTI, Pierluigi, TAHMASEBI, Nina, «A Hypothesis-Driven Framework for Detecting Lexical Semantic Change», in Atti di CLiC-it 2025, 2019, pp. 177-185",
+   "errore": "anno sbagliato di 6",
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.782",
+     "title": [
+      "Complex Numerical Reasoning with Numerical Semantic Pre-training Framework"
+     ],
+     "author": [
+      {
+       "family": "Zhang",
+       "given": "Jun"
+      },
+      {
+       "family": "E",
+       "given": "Haihong"
+      },
+      {
+       "family": "Hu",
+       "given": "Tianyi"
+      },
+      {
+       "family": "Zhu",
+       "given": "Yifan"
+      },
+      {
+       "family": "Song",
+       "given": "Meina"
+      },
+      {
+       "family": "Luo",
+       "given": "Haoran"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "15480-15514"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1596",
+     "title": [
+      "Pluralistic Alignment for Healthcare: A Role-Driven Framework"
+     ],
+     "author": [
+      {
+       "family": "Zhong",
+       "given": "Jiayou"
+      },
+      {
+       "family": "Shetty",
+       "given": "Anudeex"
+      },
+      {
+       "family": "Jia",
+       "given": "Chao"
+      },
+      {
+       "family": "Lin",
+       "given": "Xuanrui"
+      },
+      {
+       "family": "Naseem",
+       "given": "Usman"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "31320-31343"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1791",
+     "title": [
+      "Current Semantic-change Quantification Methods Struggle with Discovery in the Wild"
+     ],
+     "author": [
+      {
+       "family": "Umarova",
+       "given": "Khonzoda"
+      },
+      {
+       "family": "Lee",
+       "given": "Lillian"
+      },
+      {
+       "family": "Kim",
+       "given": "Laerdon"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "35354-35367"
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "riferimento": "BIANCHI, Luca, BONDIELLI, Alessandro, LENCI, Alessandro, «Seeing Cause and Time: A Visually Grounded Evaluation of Multimodal Models», in Atti di CLiC-it 2025, 2025, pp. 423-433",
+   "errore": "primo autore sostituito",
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1264",
+     "title": [
+      "Social Genome: Grounded Social Reasoning Abilities of Multimodal Models"
+     ],
+     "author": [
+      {
+       "family": "Mathur",
+       "given": "Leena"
+      },
+      {
+       "family": "Qian",
+       "given": "Marian"
+      },
+      {
+       "family": "Liang",
+       "given": "Paul Pu"
+      },
+      {
+       "family": "Morency",
+       "given": "Louis-Philippe"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "24868-24891"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.1541",
+     "title": [
+      "Structured Moral Reasoning in Language Models: A Value-Grounded Evaluation Framework"
+     ],
+     "author": [
+      {
+       "family": "Chakraborty",
+       "given": "Mohna"
+      },
+      {
+       "family": "Wang",
+       "given": "Lu"
+      },
+      {
+       "family": "Jurgens",
+       "given": "David"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "30295-30323"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.547",
+     "title": [
+      "Disambiguating Reference in Visually Grounded Dialogues through Joint Modeling of Textual and Multimodal Semantic Structures"
+     ],
+     "author": [
+      {
+       "family": "Inadumi",
+       "given": "Shun"
+      },
+      {
+       "family": "Ueda",
+       "given": "Nobuhiro"
+      },
+      {
+       "family": "Yoshino",
+       "given": "Koichiro"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "11183-11198"
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "riferimento": "BIANCHI, Luca, FERRI, Anna, «Le note silenziose. Un corpus di citazioni nelle tesi triennali», in Atti di CLiC-it 2025, 2025, pp. 44-57",
+   "errore": "riferimento inventato",
+   "doi": null,
+   "ricerca": [
+    {
+     "DOI": "10.18653/v1/2025.acl-long.157",
+     "title": [
+      "A-TASC: Asian TED-Based Automatic Subtitling Corpus"
+     ],
+     "author": [
+      {
+       "family": "Zhou",
+       "given": "Yuhan"
+      },
+      {
+       "family": "Yoshinaga",
+       "given": "Naoki"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "3135-3148"
+    },
+    {
+     "DOI": "10.18653/v1/2025.acl-long.1222",
+     "title": [
+      "Mapping the Podcast Ecosystem with the Structured Podcast Research Corpus"
+     ],
+     "author": [
+      {
+       "family": "Litterer",
+       "given": "Benjamin Roger"
+      },
+      {
+       "family": "Jurgens",
+       "given": "David"
+      },
+      {
+       "family": "Card",
+       "given": "Dallas"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+     ],
+     "page": "25132-25154"
+    },
+    {
+     "DOI": "10.18653/v1/2025.emnlp-main.6",
+     "title": [
+      "QFrCoLA: a Quebec-French Corpus of Linguistic Acceptability Judgments"
+     ],
+     "author": [
+      {
+       "family": "Beauchemin",
+       "given": "David"
+      },
+      {
+       "family": "Khoury",
+       "given": "Richard"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2025
+       ]
+      ]
+     },
+     "type": "proceedings-article",
+     "container-title": [
+      "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+     ],
+     "page": "119-130"
+    }
+   ]
+  }
+ ]
+}

@@ -23,7 +23,7 @@ Un file CSV in un repository con cronologia, una riga per riferimento:
 ## Regole
 - Si salvano **solo dati bibliografici pubblici**, mai il testo dei clienti né il titolo del lavoro verificato.
 - Si aggiunge una riga solo quando la persona ha confermato il riferimento con una prova.
-- Il cliente può chiedere di escludere i riferimenti del suo lavoro (condizioni, punto 6). Oggi lo chiede per email; con il link di pagamento (D-25) lo indica con una casella al momento dell'ordine.
+- Il cliente può chiedere di escludere i riferimenti del suo lavoro (condizioni, punto 9). Oggi lo chiede per email; con il link di pagamento (D-25) lo indica con una casella al momento dell'ordine.
 - La proprietà dell'archivio va decisa per iscritto (D-11) prima del primo lavoro pagato: passo 6 di [18](18-revisione-critica.md).
 
 ## Bozza di accordo sulla proprietà dell'archivio (D-11)

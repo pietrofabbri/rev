@@ -1,6 +1,6 @@
 # Procedura di verifica
 
-Ultimo aggiornamento: 2026-11-19 · Revisione: dopo ogni 10 lavori, aggiornando i tempi reali · **Unica fonte dei tempi**
+Ultimo aggiornamento: 2026-12-24 · Revisione: dopo ogni 10 lavori, aggiornando i tempi reali · **Unica fonte dei tempi**
 
 ## Tempi obiettivo (stime mai misurate: si misurano al passo 4 di 18)
 
@@ -34,10 +34,10 @@ Da compilare durante il lavoro, un minuto per volta, poi riportare in 12.
 Articolo di storia con 104 note e 73 fonti. Controllo automatico: 37 secondi in tre blocchi. Stima del lavoro umano: **circa 2 ore** con bibliografia finale fornita, circa 2,5 senza. A pesare sono i libri che solo SBN registra, i saggi in volume e i quotidiani. Dettagli in `tests/dal-vivo/2026-11-19-prova-a-secco.md` e in 18 (R-49…R-54).
 
 ## Passi
-1. **Ricezione.** Il cliente invia bibliografia e, per il controllo fonte-frase, il testo con le citazioni (per le tesi: i 10 passaggi scelti). Oggi si risponde con prezzo o tetto e data di consegna, e si parte solo dopo l'accettazione scritta delle condizioni. *Con il link di pagamento (D-25, passo 10) il preventivo sparisce: l'accettazione delle condizioni e i consensi a registro e archivio si danno al momento del pagamento; si controlla solo che il file sia nella fascia pagata (altrimenti: condizioni, punto 11).*
+1. **Ricezione.** Il cliente invia bibliografia e, per il controllo fonte-frase, il testo con le citazioni (per le tesi: i 10 passaggi scelti). Oggi si risponde con prezzo o tetto e data di consegna, e si parte solo dopo l'accettazione scritta delle condizioni. *Con il link di pagamento (D-25, passo 10) il preventivo sparisce: l'accettazione delle condizioni e i consensi a registro e archivio si danno al momento del pagamento; si controlla solo che il file sia nella fascia pagata (altrimenti: condizioni, punto 7).*
 2. **Esistenza.** Si incolla la bibliografia nello strumento (in blocchi da 30) e si salva il rapporto copiato.
 3. **Fonte-frase.** Per ogni citazione con fonte accessibile si usa il prompt qui sotto. Se la fonte non è accessibile: "contenuto non verificabile".
-4. **Revisione umana.** La persona controlla **tutti** i gialli e i rossi, più 1 verde ogni 10 a campione. Un errore conta solo con la prova trovata o confermata dalla persona.
+4. **Revisione umana.** La persona controlla **tutti** i gialli e i rossi, più 1 verde ogni 10 a campione. *Dal 24 dic, in attesa di decisione (R-55 in [18](18-revisione-critica.md)): il verde dice che l'opera esiste, non che anno, autori e pagine sono giusti. Conviene confrontare questi dati per tutti i verdi.* Un errore conta solo con la prova trovata o confermata dalla persona.
 5. **Rapporto.** Si compila [05-modello-rapporto.md](05-modello-rapporto.md).
 6. **Chiusura.** Fattura, registro (se il cliente acconsente), archivio ([11](11-archivio-riferimenti.md)), cancellazione dei file del cliente.
 
