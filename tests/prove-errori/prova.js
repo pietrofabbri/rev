@@ -11,6 +11,7 @@ globalThis.REV_CONFIG = { maxRefs: 30, concurrency: 1, retryDelayMs: vivo ? 1500
 const X = require(path.join(__dirname, "..", "..", "assets", "checker.js"));
 const casi = require("./casi.json").casi.concat(require("./casi-libri.json").casi);
 
+const piatto = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const si = (body) => ({ status: 200, ok: true, json: async () => body, text: async () => JSON.stringify(body) });
 const no = { status: 404, ok: false, json: async () => ({}), text: async () => "" };
 const fetchVero = globalThis.fetch;
@@ -30,18 +31,6 @@ const fetchSimulato = async (url) => {
   throw new Error("Indirizzo non previsto dalla simulazione: " + url);
 };
 
-// Confronto proposto, NON presente nello strumento: i dati del catalogo contro il riferimento.
-const piatto = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-function differenze(ref, m) {
-  if (!m) return [];
-  const d = [], p = X.parseRef(ref), testo = " " + piatto(ref) + " ";
-  if (p.year && m.year && p.year !== m.year) d.push("anno");
-  if ((m.authors || []).some((a) => !testo.includes(" " + piatto(a.split(",")[0]) + " "))) d.push("autori");
-  const pag = ref.match(/pp\.\s*(\d+)[-–](\d+)/);
-  if (pag && m.pages && pag[1] + "-" + pag[2] !== String(m.pages).replace("–", "-")) d.push("pagine");
-  return d;
-}
-
 async function giro(titolo, fetchUsato, prima) {
   globalThis.fetch = fetchUsato;
   const conta = {}, esiti = {};
@@ -56,7 +45,7 @@ async function giro(titolo, fetchUsato, prima) {
     const cambia = prima && prima[caso.id] !== r.state;
     if (cambia) diversi++;
     console.log([caso.id.padEnd(4), r.state.padEnd(7), (caso.errore || "(giusto)").padEnd(32),
-      r.state === "verde" ? "confronto: " + (differenze(caso.riferimento, r.meta).join(", ") || "nessuna differenza") : "",
+      r.state === "verde" ? "nota: " + ((r.diff || []).map((d) => d.field).join(", ") || "nessuna") : "",
       cambia ? "  <-- nella simulazione: " + prima[caso.id] : ""].join(" "));
     if (verboso || prima) console.log("       " + r.found.replace(/<[^>]+>/g, ""));
     if (prima) await new Promise((f) => setTimeout(f, 300)); // gentilezza verso i cataloghi

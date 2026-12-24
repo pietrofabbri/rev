@@ -1,5 +1,7 @@
 # Prova su bibliografie con errori noti · 24 dicembre 2026
 
+> **Aggiornamento, 24 dicembre: la proposta è approvata e fatta (D-29).** I 12 verdi sbagliati restano verdi, ma 10 hanno ora la nota "Dati diversi dal catalogo"; nessuna nota sui riferimenti giusti. Sui 93 articoli la nota esce sempre per anno, autori e pagine, mai per il convegno; i 9 verdi di R-60 sono diventati rossi. Quello che segue descrive lo strumento **prima** della correzione. Resta da fare la prova dal vivo: nelle tabelle degli esiti attesi, A 5-9, B 5-8 e 10, L 4 e 7 sono verdi *con nota*.
+
 **In breve.** Il verde dice che l'opera esiste, non che i suoi dati sono giusti. Su 16 riferimenti sbagliati apposta, 12 sono usciti verdi: tutti con anno, autori, pagine, convegno o titolo sbagliati. Le fonti inventate e i DOI sbagliati invece non passano.
 
 **È un effetto della simulazione? No, per gli errori nei dati.** Dipende da come è scritto il codice: lo strumento non confronta quei dati (dimostrazione sotto). La simulazione lascia aperta un'altra domanda: quante volte i cataloghi veri *trovano* l'opera. Per questo serve la prova dal vivo, pronta in fondo.
@@ -73,7 +75,7 @@ Gli altri cataloghi non possono rimediare: `pick` tiene l'esito migliore, quindi
 - **Senza DOI** serve che la ricerca di Crossref trovi l'articolo tra i primi 3. Se non lo trova, l'esito è rosso **anche per i riferimenti giusti**: l'errore non è scoperto, manca solo l'opera.
 - **I 9 verdi dell'ultima riga sono un difetto nuovo** (R-60): lo strumento cerca il cognome anche dentro altre parole. "Lin" viene trovato in "Linguistics", "Han" in "mechanism".
 
-## Proposta, da approvare
+## Proposta (approvata, D-29)
 Mostrare le differenze che il catalogo già permette di vedere: "Trovato, ma l'anno nel catalogo è 2025". In `prova.js` c'è un confronto di prova su anno, cognomi e pagine:
 
 - segnala **10 dei 12** errori rimasti verdi nei gruppi A e B (non vede il convegno sbagliato e il sottotitolo tagliato), e 2 dei 3 nei libri (non vede l'editore);
@@ -92,10 +94,10 @@ Servono un computer con internet normale e Chrome. La prova 1 basta da sola. La 
 
 ### Prova 1, dal sito (Pietro, o Claude sul Mac con Chrome)
 1. Aprire https://pietrofabbri.github.io/rev/
-2. Aprire in un'altra scheda [gruppo-A.txt](https://github.com/pietrofabbri/rev/blob/cantiere/prove/tests/prove-errori/gruppo-A.txt) e copiare tutto il testo (pulsante "Copy raw file"). Se il branch è già stato unito, il file è in `main`.
+2. Aprire in un'altra scheda [gruppo-A.txt](https://github.com/pietrofabbri/rev/blob/main/tests/prove-errori/gruppo-A.txt) e copiare tutto il testo (pulsante "Copy raw file").
 3. Incollare nella casella "Un riferimento per riga" e premere **Controlla le fonti**. Aspettare "Fatto.".
 4. Premere **Copia il risultato** e incollarlo in un file di testo, sotto il titolo "Gruppo A".
-5. Premere **Svuota** e ripetere i passi 2-4 con [gruppo-B.txt](https://github.com/pietrofabbri/rev/blob/cantiere/prove/tests/prove-errori/gruppo-B.txt), [gruppo-C.txt](https://github.com/pietrofabbri/rev/blob/cantiere/prove/tests/prove-errori/gruppo-C.txt) e [gruppo-L.txt](https://github.com/pietrofabbri/rev/blob/cantiere/prove/tests/prove-errori/gruppo-L.txt). Un gruppo alla volta: il massimo è 30 righe.
+5. Premere **Svuota** e ripetere i passi 2-4 con [gruppo-B.txt](https://github.com/pietrofabbri/rev/blob/main/tests/prove-errori/gruppo-B.txt), [gruppo-C.txt](https://github.com/pietrofabbri/rev/blob/main/tests/prove-errori/gruppo-C.txt) e [gruppo-L.txt](https://github.com/pietrofabbri/rev/blob/main/tests/prove-errori/gruppo-L.txt). Un gruppo alla volta: il massimo è 30 righe.
 6. Se una riga dice "Non verificato" perché un catalogo non ha risposto, rifare quel gruppo dopo qualche minuto.
 7. Confrontare con la tabella qui sotto. La riga 1 del gruppo A è A1, la riga 2 è A2 e così via. "Trovato" = verde, "Da controllare" = giallo, "Non trovato" = rosso.
 
@@ -108,7 +110,7 @@ Servono un computer con internet normale e Chrome. La prova 1 basta da sola. La 
 
 ### Prova 2, dal terminale (Claude sul Mac; serve Node 18 o successivo)
 ```
-git clone --branch cantiere/prove https://github.com/pietrofabbri/rev.git rev-prove
+git clone https://github.com/pietrofabbri/rev.git rev-prove
 cd rev-prove
 node tests/prove-errori/prova.js --vivo | tee ~/Desktop/rev-prova-vivo.txt
 ```

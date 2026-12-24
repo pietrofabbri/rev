@@ -75,7 +75,8 @@
   function parseRef(ref){
     var r = String(ref||"").replace(/https?:\/\/\S+/g,"").replace(/\s+/g," ").trim();
     var m = r.match(/^(.{2,200}?)\s*\((\d{4})[a-z]?\)\.?\s*(.+)$/);
-    if (m){
+    // «Titolo», in Rivista, 12 (2008): è lo stile italiano, l'anno tra parentesi non viene dopo gli autori.
+    if (m && !/[«»]/.test(m[1])){
       var names = m[1].replace(/,?\s*et al\.?/i,"").split(/;|&| e | and |(?<=\.),\s+(?=[A-ZÀ-Ý])/)
         .map(function(a){ return a.replace(/^[\s,]+|[\s,]+$/g,""); }).filter(Boolean);
       var first = names[0] || "";
@@ -140,9 +141,80 @@
 
   function cleanLine(l){ return l.replace(/^\s*(\[\d+\]|\d+[.)]|[-•*])\s*/,"").trim(); }
   function splitRefs(text){ return text.split(/\r?\n/).map(cleanLine).filter(function(l){ return l.length >= 15; }); }
+  // Parole intere: "Lin" non deve combaciare con "Linguistics".
+  function hasWords(name, text){
+    var f = plain(name);
+    return !!f && (" " + plain(text) + " ").indexOf(" " + f + " ") !== -1;
+  }
+  // Lettere che NFD non scompone: "Łoś" e "Los", "Sørensen" e "Sorensen" sono la stessa persona.
+  var LETTERS = {"ł":"l","ø":"o","đ":"d","ð":"d","ı":"i","ß":"ss","æ":"ae","œ":"oe","þ":"th"};
+  function plain(s){ return normalize(String(s||"").toLowerCase().replace(/[łøđðıßæœþ]/g, function(c){ return LETTERS[c]; })); }
+  // Dove cercare gli autori: in APA solo prima dell'anno, così "Long" non combacia con "Long Papers".
+  var APA_HEAD = /^(.{2,}?)\s*\((1[5-9]\d\d|20\d\d)[a-z]?\)\.?\s/;
+  function authorText(ref){ var m = String(ref||"").match(APA_HEAD); return m && m[1].indexOf(",") > -1 && !/[«»]|\.\s+[^.,]{25,}/.test(m[1]) ? m[1] : ref; }
   function authorMatch(names, ref){
-    var r = normalize(ref);
-    return names.some(function(n){ var f = normalize(n); return f.length >= 3 && r.indexOf(f) !== -1; });
+    var where = authorText(ref);
+    return names.some(function(n){ return plain(n).length >= 3 && hasWords(n, where); });
+  }
+
+  // ---------- dati diversi dal catalogo ----------
+  // L'opera c'è, ma anno, autori o pagine del riferimento non sono quelli registrati.
+  // È una nota accanto all'esito, non un giallo: anche i cataloghi sbagliano, soprattutto le pagine.
+  // Non confronta rivista o convegno, editore e città.
+  function pageRange(a, b){ // "123-30" vale 123-130
+    if (b.length < a.length) b = a.slice(0, a.length - b.length) + b;
+    return parseInt(a,10) + "-" + parseInt(b,10);
+  }
+  function refPages(ref){
+    var r = ref.replace(/https?:\/\/\S+/g," ").replace(/10\.\d{4,9}\/\S+/g," "), out = [], m;
+    var re = /(?:\bpp?\.\s*|\d\)?\s*,\s*)(\d{1,6})\s*[-–—]\s*(\d{1,6})(?![\d\-–—])/g;
+    while ((m = re.exec(r))) out.push(pageRange(m[1], m[2]));
+    return out;
+  }
+  function differences(ref, meta){
+    var out = [];
+    if (!meta) return out;
+    var p = parseRef(ref), book = /book|monograph/.test(meta.type || "") && meta.type !== "book-chapter";
+    // Anno: online e a stampa possono differire, basta che torni uno dei due.
+    var years = (meta.years && meta.years.length ? meta.years : [meta.year]).filter(Boolean);
+    var apa = ref.match(APA_HEAD), mine = apa ? [parseInt(apa[2],10)] : [];
+    if (!apa){
+      var at = p.title ? ref.indexOf(p.title) : -1;
+      var rest = (at > -1 ? ref.slice(at + p.title.length) : ref).replace(/https?:\/\/\S+|10\.\d{4,9}\/\S+|ISBN[\s\d\-Xx:]+|\bpp?\.\s*\d+(\s*[-–—]\s*\d+)?/g, " ");
+      mine = (rest.match(/\b(1[5-9]\d\d|20\d\d)\b/g) || []).map(Number);
+    }
+    if (years.length && mine.length && !years.some(function(y){ return mine.indexOf(y) > -1; }))
+      out.push({field:"anno", text:"anno " + years[0] + " nel catalogo, " + mine[mine.length-1] + " nel riferimento" + (book ? " (può essere un'altra edizione)" : "")});
+    // Autori: solo persone, cioè nomi con la virgola "Cognome, Nome".
+    var where = authorText(ref);
+    var people = (meta.authors||[]).filter(function(a){ return a.indexOf(",") > 0; }).map(function(a){ return a.split(",")[0].trim(); })
+      .filter(function(s){ return plain(s); });
+    if (/\bAA\.?\s?VV\b|autori vari/i.test(ref)) people = [];
+    else if (/\bet al\b|\be altri\b|\be coll\b|…|\.\.\./i.test(where)) people = people.slice(0, 1);
+    // Due autori con lo stesso cognome nel catalogo devono essere due anche nel riferimento.
+    var padded = " " + plain(where).replace(/ /g, "  ") + " ", seen = {};
+    var missing = people.filter(function(s){
+      var f = plain(s); seen[f] = (seen[f] || 0) + 1;
+      return padded.split(" " + f.replace(/ /g, "  ") + " ").length - 1 < seen[f];
+    });
+    // Nei libri i cataloghi mettono tra gli autori anche curatori e traduttori: basta che ne torni uno.
+    if (book && missing.length < people.length) missing = [];
+    if (missing.length)
+      out.push({field:"autori", text:(missing.length === 1 ? "autore" : "autori") + " nel catalogo ma non nel riferimento: " +
+        missing.slice(0,3).join(", ") + (missing.length > 3 ? " e altri " + (missing.length - 3) : "")});
+    var cp = String(meta.pages||"").match(/^\s*(\d{1,6})\s*[-–—]\s*(\d{1,6})(?!\d)/), rp = refPages(ref);
+    if (cp && rp.length && rp.indexOf(pageRange(cp[1], cp[2])) === -1)
+      out.push({field:"pagine", text:"pagine " + pageRange(cp[1], cp[2]) + " nel catalogo, " + rp[rp.length-1] + " nel riferimento"});
+    return out;
+  }
+  function withDifferences(res, ref){
+    if (!res || res.state !== "verde") return res;
+    var d = differences(ref, res.meta);
+    if (d.length){
+      res.diff = d;
+      res.found += " <strong>Dati diversi dal catalogo:</strong> " + esc(d.map(function(x){ return x.text; }).join("; ")) + ".";
+    }
+    return res;
   }
   function lastName(full){ var p = String(full||"").replace(/,.*$/,"").trim().split(/\s+/); return p[p.length-1] || ""; }
   function familyFromCatalog(s){ // "Eco, Umberto; Rossi, Mario" -> ["Eco","Rossi"]
@@ -246,6 +318,14 @@
     var p = (it.issued && it.issued["date-parts"] && it.issued["date-parts"][0]) || [];
     return p[0] || null;
   }
+  function yearsOf(it){ // anno di riferimento, poi a stampa e online
+    var out = [];
+    ["issued","published-print","published-online"].forEach(function(k){
+      var y = it[k] && it[k]["date-parts"] && it[k]["date-parts"][0] && it[k]["date-parts"][0][0];
+      if (y && out.indexOf(y) === -1) out.push(y);
+    });
+    return out;
+  }
   async function checkRetraction(doi){
     try {
       var w = await getJSON("https://api.openalex.org/works/doi:" + encodeURIComponent(doi) + "?select=is_retracted");
@@ -267,7 +347,7 @@
     return {state:"giallo", found: base + " Il titolo nel riferimento sembra diverso da quello registrato.", source:"datacite", meta:meta};
   }
   function crossrefMeta(it){
-    return {source:"Crossref", type:it.type || "", title:(it.title||[""])[0], year:yearOf(it),
+    return {source:"Crossref", type:it.type || "", title:(it.title||[""])[0], year:yearOf(it), years:yearsOf(it),
       authors:(it.author||[]).map(function(a){ return a.family ? a.family + (a.given ? ", " + a.given : "") : (a.name || ""); }).filter(Boolean),
       container:(it["container-title"]||[""])[0] || "", volume:it.volume || "", issue:it.issue || "", pages:it.page || "",
       publisher:it.publisher || "", doi:it.DOI || ""};
@@ -284,7 +364,7 @@
     return {state:"giallo", found: base + " Il titolo nel riferimento sembra diverso da quello registrato.", source:"crossref", meta:meta};
   }
   async function checkCrossrefSearch(ref){
-    var data = await getJSON("https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,type,container-title,volume,issue,page,publisher&query.bibliographic=" + encodeURIComponent(ref.slice(0,300)));
+    var data = await getJSON("https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=" + encodeURIComponent(ref.slice(0,300)));
     var items = (data && data.message && data.message.items) || [];
     var parsed = parseRef(ref), year = parsed.year || extractYear(ref), best = null;
     items.forEach(function(it){
@@ -388,19 +468,22 @@
   }
   function pick(cands){
     var best = null;
-    cands.forEach(function(c){ if (c && (!best || RANK[c.state] > RANK[best.state])) best = c; });
+    // A parità di esito vince chi ha i dati uguali al riferimento.
+    function rank(c){ return RANK[c.state] - (c.diff ? .5 : 0); }
+    cands.forEach(function(c){ if (c && (!best || rank(c) > rank(best))) best = c; });
     return best;
   }
   async function checkOne(ref){
     var doi = extractDOI(ref);
     if (doi){
       var d = await safe(function(){ return checkCrossrefDOI(doi, ref); });
-      if (d.res) return d.res;
+      if (d.res) return withDifferences(d.res, ref);
       return {state:"errore", found:"Crossref non ha risposto: riprova tra qualche minuto."};
     }
     var errors = 0, cands = [];
     var loc = await safe(function(){ return checkLocal(ref); });
-    if (loc.res && loc.res.state === "verde") return loc.res;
+    withDifferences(loc.res, ref);
+    if (loc.res && loc.res.state === "verde" && !loc.res.diff) return loc.res;
     cands.push(loc.res);
 
     var round1 = await Promise.all([
@@ -409,7 +492,7 @@
       safe(function(){ return checkISBN(ref); })
     ]);
     var isbnInfo = round1[2].res || null;
-    round1.slice(0,2).forEach(function(x){ if (x.err) errors++; cands.push(x.res); });
+    round1.slice(0,2).forEach(function(x){ if (x.err) errors++; cands.push(withDifferences(x.res, ref)); });
     var gb = round1[1].res;
 
     // Regola: un ISBN che corrisponde a un altro titolo prevale su ogni verde.
@@ -445,7 +528,7 @@
       ix.forEach(function(i){
         var others = ix.filter(function(j){ return j !== i; }).map(function(j){ return j + 1; }).join(", ");
         var r = results[i] || {state:"errore", found:""};
-        results[i] = {state: r.state === "verde" ? "giallo" : r.state, source:r.source,
+        results[i] = {state: r.state === "verde" ? "giallo" : r.state, source:r.source, diff:r.diff,
           found: r.found + " <strong>Lo stesso ISBN compare anche alla riga " + others + ": almeno uno dei due riferimenti è sbagliato.</strong>"};
       });
     });
@@ -486,7 +569,7 @@
         container: (m && m.container) || p.container || "", volume: m && m.volume || "", issue: m && m.issue || "", pages: m && m.pages || "",
         doi: extractDOI(ref) || (m && m.doi) || "", isbn: extractISBN(ref) || (m && m.isbn) || "", url: (m && m.url) || "",
         note: "REV, controllo automatico del " + day + ": " + STATE_TXT[r.state || "errore"] + (m ? " (" + m.source + ")" : "") + ". " +
-          (r.state === "verde" ? "" : tmp.slice(0, 300) + " ") + "Riferimento originale: " + ref};
+          (r.state === "verde" ? (r.diff ? "Dati diversi dal catalogo: " + r.diff.map(function(x){ return x.text; }).join("; ") + ". " : "") : tmp.slice(0, 300) + " ") + "Riferimento originale: " + ref};
     });
   }
   function toRIS(recs){
@@ -563,7 +646,7 @@
   }
 
   var api = {buildRecords:buildRecords, toRIS:toRIS, toBibTeX:toBibTeX, lastFirst:lastFirst, isNewspaper:isNewspaper, parseRef:parseRef, mainTitle:mainTitle, bookSimilarity:bookSimilarity, surnameOf:surnameOf, markDuplicateISBN:markDuplicateISBN, searchLinks:searchLinks, firstSurname:firstSurname, normalize:normalize, titleSimilarity:titleSimilarity, extractYear:extractYear, extractDOI:extractDOI,
-    extractISBN:extractISBN, splitRefs:splitRefs, judge:judge, authorMatch:authorMatch, parseCSV:parseCSV,
+    extractISBN:extractISBN, splitRefs:splitRefs, judge:judge, authorMatch:authorMatch, differences:differences, parseCSV:parseCSV,
     checkOne:checkOne, checkAll:checkAll, _resetCatalogs:function(){ catalogsPromise = null; }};
   root.REV_CHECKER = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -608,10 +691,11 @@
     });
   }
   function render(list, results){
-    var counts = {verde:0, giallo:0, rosso:0, errore:0}, rows = $("rev-rows"), lines = [];
+    var counts = {verde:0, giallo:0, rosso:0, errore:0}, noted = 0, rows = $("rev-rows"), lines = [];
     rows.innerHTML = "";
     results.forEach(function(r, i){
       counts[r.state]++;
+      if (r.state === "verde" && r.diff) noted++;
       var lab = LABEL[r.state];
       var tr = document.createElement("tr");
       var more = r.state === "verde" ? "" : '<div class="small" style="margin-top:6px">Cerca a mano: ' +
@@ -622,14 +706,15 @@
       lines.push((i+1) + ". [" + lab[0] + "] " + list[i] + "\n   " + tmp.textContent);
     });
     var n = results.length, open = counts.giallo + counts.rosso + counts.errore;
-    $("rev-summary").innerHTML = "Su " + n + " riferiment" + (n === 1 ? "o" : "i") + ": <strong>" + counts.verde + " trovat" + (counts.verde === 1 ? "o" : "i") + "</strong>, " +
+    $("rev-summary").innerHTML = "Su " + n + " riferiment" + (n === 1 ? "o" : "i") + ": <strong>" + counts.verde + " trovat" + (counts.verde === 1 ? "o" : "i") + "</strong>" +
+      (noted ? " (" + noted + " con dati diversi dal catalogo)" : "") + ", " +
       (counts.giallo + counts.errore) + " da controllare, " + counts.rosso + " non trovat" + (counts.rosso === 1 ? "o" : "i") + ".";
     $("rev-results").classList.remove("hidden");
     if ($("rev-cta-title")) $("rev-cta-title").innerHTML = open ? 'Riferimenti da controllare a mano: <span id="rev-cta-count">' + open + "</span>"
-      : "Tutte le fonti sono nei cataloghi";
+      : "Tutte le fonti sono nei cataloghi" + (noted ? ", ma " + noted + (noted === 1 ? " ha" : " hanno") + " dati diversi" : "");
     else $("rev-cta-count").textContent = open;
     return "Controllo automatico della bibliografia (" + new Date().toLocaleDateString("it-IT") + ")\n\n" + lines.join("\n") +
-      "\n\n\"Non trovato\" non significa \"inesistente\". Controllo automatico: non valuta il contenuto delle fonti.";
+      "\n\n\"Non trovato\" non significa \"inesistente\". Controllo automatico: non confronta rivista, editore e città e non valuta il contenuto delle fonti.";
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })(typeof window !== "undefined" ? window : globalThis);
