@@ -41,9 +41,10 @@ async function giro(titolo, fetchUsato, prima) {
   let diversi = 0;
   console.log("\n== " + titolo + "\n");
   for (caso of casi) {
+    X._resetCatalogs();   // ogni caso per conto suo: un catalogo muto su un caso non si spegne per gli altri
     const r = await X.checkOne(caso.riferimento);
     if (fetchUsato.fermata && fetchUsato.fermata()) throw new Error("troppi 429: prova fermata al caso " + caso.id);
-    const nota = (r.diff || []).map((d) => d.field).join(", ");
+    const nota = (r.diff || []).map((d) => d.field).concat((r.limits || []).filter((l) => /^l'anno/.test(l)).map(() => "anno non controllato")).join(", ");
     esiti[caso.id] = r.state + (nota ? " con nota (" + nota + ")" : "");
     // "errore" vuol dire che un catalogo non ha risposto: non si conta né come scoperto né come perso.
     const voce = r.state === "errore" ? "nd" : caso.errore ? (r.state !== "verde" || nota ? "scoperti" : "sfuggiti")

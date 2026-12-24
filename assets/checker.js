@@ -71,7 +71,7 @@
     if (e < w.length && (!INITIALS.test(w[0]) || (w[0].indexOf(".") < 0 && w[0].length > w[e].replace(/\./g,"").length))) return w.slice(0, e).join(" ");
     var i = w.length - 1;
     while (i > 0 && PARTICLES.has(w[i-1].toLowerCase().replace(/[’']$/,""))) i--;
-    return w.slice(i).join(" ");
+    return w.slice(i).join(" ").replace(/^(.{3,})\.$/, "$1");
   }
   var YEAR_PART = /^(1[5-9]\d\d|20\d\d)\.?$/, ROMAN_YEAR = /^M[MDCLXVI]+\.?$/i;
   // Stile "COGNOME, Nome, Titolo…": cognome in maiuscolo seguito dal nome proprio.
@@ -106,7 +106,7 @@
         piece = piece.replace(/^[\s,]+|[\s,]+$/g,""); if (!piece) return;
         var t = piece.split(/\s*,\s*/).filter(Boolean);
         if (t.length > 1 && INIT_NAME.test(t[0]) && !ONLY_INITIALS.test(t[1])) t.forEach(function(x){ out.push(lastFirst(x)); });      // "M. Rossi, L. Bianchi"
-        else if (t.length > 1 && t.every(function(x){ return /^[A-ZÀ-ÝĆČĐĞİŁŃŌŐŘŚŞŠŹŻŽ].*\s[A-Z]{1,3}$/.test(x); })) t.forEach(function(x){ out.push(lastFirst(x)); }); // "Rossi M, Bianchi L"
+        else if (t.length > 1 && t.every(function(x){ return /^\S.*\s[A-Z]{1,3}$/.test(x); })) t.forEach(function(x){ out.push(lastFirst(x)); }); // "Rossi M, Bianchi L"
         else if (t.length > 1) for (var i = 0; i < t.length; i += 2) out.push(t[i] + (t[i+1] ? ", " + t[i+1] : ""));                    // "Rossi, M., Bianchi, L."
         else out.push(lastFirst(piece));
       });
@@ -143,7 +143,7 @@
     var r = String(ref||"").replace(/https?:\/\/\S+/g,"").replace(/\b(doi\s*:?\s*)?10\.\d{4,9}\/\S+/ig,"").replace(/\s+/g," ").trim();
     var q = quotes(r), m, title, rest;
     // 1. Anno subito dopo gli autori, tra parentesi: APA e "ECO U. (1977), Titolo, Bompiani, Milano".
-    m = r.match(/^(.{2,300}?)\s*,?\s*\((?:[^()]{0,12}\s)?(1[5-9]\d\d|20\d\d)[a-z]?(?:,[^()]{0,25})?\)\s*([.,:]?)\s*(.+)$/);
+    m = r.match(/^(.{2,300}?)\s*,?\s*\((?:[^()]{0,12}\s)?(1[5-9]\d\d|20\d\d)[a-z]?(?:[,\/–-][^()]{0,25})?\)\s*([.,:]?)\s*(.+)$/);
     if (m && !/[«»“”"]|\d{3}|\.\s+[^.,]{25,}/.test(m[1]) && !(m[3] === "," && !looksNames(m[1]) && m[1].split(",").length > 1)){
       rest = m[4];
       if (q.at > -1 && r.indexOf(rest) <= q.at) title = q.title;
@@ -164,12 +164,12 @@
     }
     // 3. Autore-data senza parentesi: "Eco, Umberto. 1977. Titolo." e "Eco, U. 1977, Titolo, Bompiani".
     m = r.match(/^([^\d«“"]{3,250}?)[.,]?\s+(1[5-9]\d\d|20\d\d)[a-z]?([.,:])\s+(.+)$/);
-    if (m && looksNames(m[1]) && tokens(m[4]).length >= 2 && !/^(pp?\.|ISBN|vol|n\.|ed\.|trad)/i.test(m[4])){
+    if (m && looksNames(m[1]) && tokens(m[4]).length >= 2 && !/^[A-ZÀ-Ý][^.:,]{1,30}:\s[^.]+(1[5-9]|20)\d\d/.test(m[4]) && !/^(pp?\.|ISBN|vol|n\.|ed\.|trad)/i.test(m[4])){
       title = m[3] === "." || !/,/.test(m[4]) ? firstSentence(m[4]) : m[4].split(/,\s+/)[0];
       return build("autore-data", m[1], title, +m[2], m[4].slice(m[4].indexOf(title) + title.length).replace(/^[.\s,]+/,""), {dated:true});
     }
     // 4. Vancouver: "Rossi M, Bianchi L, et al. Titolo. Rivista. 2020;12(3):1-9."
-    m = r.match(/^((?:[A-ZÀ-ÝĆČĐĞİŁŃŌŐŘŚŞŠŹŻŽ][A-Za-zÀ-ɏ'’\-]*(?:\s[A-ZÀ-ÝĆČĐĞİŁŃŌŐŘŚŞŠŹŻŽ][A-Za-zÀ-ɏ'’\-]+|\s(?:de|di|da|del|della|van|von|der))*\s[A-Z]{1,3}(?:,\s*|(?=\.)))+(?:et al)?)\.\s+(.{8,})$/);
+    m = r.match(/^((?:(?:(?:de|di|da|del|della|van|von|der|den|la|le)\s)*[A-ZÀ-ÝĆČĐĞİŁŃŌŐŘŚŞŠŹŻŽ][A-Za-zÀ-ɏ'’\-]*(?:\s[A-ZÀ-ÝĆČĐĞİŁŃŌŐŘŚŞŠŹŻŽ][A-Za-zÀ-ɏ'’\-]+|\s(?:de|di|da|del|della|van|von|der))*\s[A-Z]{1,3}(?:,\s*|(?=\.)))+(?:et al)?)\.\s+(.{8,})$/);
     // 5. MLA: "Eco, Umberto. Titolo. Bompiani, 1977."
     if (!m) m = r.match(/^([A-ZÀ-ÝĆČĐĞİŁŃŌŐŘŚŞŠŹŻŽ][A-Za-zÀ-ɏ'’\-]+(?:\s[A-ZÀ-ÝĆČĐĞİŁŃŌŐŘŚŞŠŹŻŽ][A-Za-zÀ-ɏ'’\-]+)?,\s+[A-ZÀ-ÝĆČĐĞİŁŃŌŐŘŚŞŠŹŻŽ][a-zà-ɏ'’\-]+(?:\s[A-ZÀ-ÝĆČĐĞİŁŃŌŐŘŚŞŠŹŻŽ](?:(?=\.)|[a-zà-ɏ]+))?(?:,?\s+(?:and|e|&)\s+[^.,]{3,40}|,\s+et al)?)\.\s+(.{8,})$/);
     if (m){
@@ -181,7 +181,7 @@
     }
     // 6. Stile italiano a virgole. "Bompiani, Milano 1977" diventa "Bompiani, Milano, 1977".
     var flip = false;
-    var rr = r.replace(/,\s*([A-ZÀ-ÝĆČĐĞİŁŃŌŐŘŚŞŠŹŻŽ][A-Za-zÀ-ɏ'’\-. ]{1,30}?)\s+((?:1[5-9]|20)\d\d)(?=\s*(?:[.,;(]|$))/, function(_, c, y){ flip = true; return ", " + c + ", " + y; });
+    var rr = r.replace(/,\s*\d+\s+voll?\.(?=\s*,)/i, "").replace(/,\s*([A-ZÀ-ÝĆČĐĞİŁŃŌŐŘŚŞŠŹŻŽ][A-Za-zÀ-ɏ'’\-. ]{1,30}?)\s+((?:1[5-9]|20)\d\d)(?=\s*(?:[.,;(]|$))/, function(_, c, y){ flip = true; return ", " + c + ", " + y; });
     var parts = rr.split(/,\s+/);
     if (parts.length >= 3){
       var ts = 1, headParts = parts[0], caps = false;
@@ -209,11 +209,13 @@
     return build("?", "", "", extractYear(r), "");
 
     function cityPub(j, from){
-      if (j >= from + 2){ var a = parts[j-2].trim(), b = parts[j-1].trim(); return flip ? {publisher:a, city:b} : {city:a, publisher:b}; }
+      if (j >= from + 2){ var a = parts[j-2].trim(), b = parts[j-1].trim(); if (CITY.test(a) !== CITY.test(b)) flip = CITY.test(b); return flip ? {publisher:a, city:b} : {city:a, publisher:b}; }
       if (j === from + 1 && !/\d/.test(parts[j-1])) return {publisher: parts[j-1].trim()};
       return {};
     }
   }
+  // Per capire se è "Milano, Bompiani" o "Bompiani, Milano" (serve solo all'esportazione).
+  var CITY = /^(roma(-bari)?|bari|milano|torino|bologna|firenze|napoli|venezia|padova|palermo|genova|ferrara|modena|parma|pisa|siena|verona|trieste|catania|perugia|brescia|bergamo|paris|parigi|london|londra|new york|berlin|berlino|oxford|cambridge|princeton|chicago)$/i;
   function capsHead(h){ return h.split(/,\s*/).map(function(x){ return CAPS_NAME.test(x.trim()) && x.trim().length > 1 && !ONLY_INITIALS.test(x.trim()) && !ANON.test(x.trim()) ? titleCase(x.trim()) : x.trim(); }).join(", "); }
   // Titolo principale: prima di ":" o " - ", senza le date tra parentesi.
   function mainTitle(t){
@@ -225,7 +227,9 @@
   function cleanTitle(t){ // "<i>", entità e a capo dei cataloghi
     return String(t||"").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/\s+/g," ").trim();
   }
-  function noBrackets(t){ return t.replace(/\s+\([^)]*\)(?=\s*(?:$|[\s:.,]))/g,"").trim() || t; }   // non tocca "(De)Composition"
+  // "RETRACTED: …", "RETRACTED ARTICLE: …": non fa parte del titolo. Coi due punti, così "Retraction rates in science" resta un titolo.
+  var RETRACTED_TITLE = /^\W*(retracted|withdrawn|retraction)(\s+(article|paper|notice))?\s*:\s*/i;
+  function noBrackets(t){ t = t.replace(RETRACTED_TITLE, ""); return t.replace(/\s+\([^)]*\)(?=\s*(?:$|[\s:.,]))/g,"").trim() || t; }   // non tocca "(De)Composition"
   function share(a, b){ // quota delle parole di a presenti in b
     var t = tokens(a), nb = normalize(b);
     // Titoli fatti solo di parole corte ("It"): vale solo la frase intera.
@@ -276,7 +280,7 @@
     if (starts && hasYear && ANY_YEAR.test(prev)) return false;
     if (/([,:;&]|\s(e|and|di|del|della|in|the|of|a|il|la|for|with|per|con))$/i.test(prev)) return true;
     if (!starts && (!hasYear || !/[.)»”"\d]$/.test(prev) || CONTAINER.test(line))) return true;
-    if (!ANY_YEAR.test(prev) && hasYear && !starts) return true;
+    if (!ANY_YEAR.test(prev) && hasYear && (!starts || !/[.)»”"\d]$/.test(prev))) return true;
     return !hasYear && !/[.)»”"\d]$/.test(prev);
   }
   function glue(prev, line){
@@ -492,6 +496,8 @@
   // opts.missingOk: il 404 vuol dire "non registrato". opts.shape: una risposta senza i campi attesi è un guasto, non un "non trovato".
   async function ask(url, opts, h, n){
     var fast = C.retryDelayMs === 0, waits = fast ? [0,0,0] : (C.waitsMs || [2000, 6000, 15000]);
+    // Vale la pena aspettare a lungo solo i cataloghi che dicono se l'opera esiste.
+    if (!/^(Crossref|Open Library)$/.test(h.name)) waits = waits.slice(0, 1);
     var slow = 0, broken = 0;
     for (;;){
       if (n.stopped) throw netError(h, "interrotto");
@@ -597,7 +603,6 @@
     });
     return out;
   }
-  var RETRACTED_TITLE = /^\W*(retracted|withdrawn|retraction)\b/i;
   // true, false, oppure null: non lo sappiamo.
   async function checkRetraction(doi, title){
     if (RETRACTED_TITLE.test(cleanTitle(title))) return true;
@@ -902,7 +907,7 @@
         year: p.year || (m && m.year) || "", publisher: p.publisher || (m && m.publisher) || "", city: p.city || "",
         container: (m && m.container) || p.container || "", volume: m && m.volume || "", issue: m && m.issue || "", pages: m && m.pages || "",
         doi: extractDOI(ref) || (m && m.doi) || "", isbn: extractISBN(ref) || (m && m.isbn) || "", url: (m && m.url) || "",
-        note: "REV, controllo automatico del " + day + ": " + STATE_TXT[r.state || "errore"] + (m ? " (" + m.source + ")" : "") + ". " +
+        note: "REV, controllo automatico del " + day + ": " + (r.retracted ? "articolo ritirato" : STATE_TXT[r.state || "errore"]) + (m ? " (" + m.source + ")" : "") + ". " +
           (r.state === "verde" ? (r.diff ? "Dati diversi dal catalogo: " + r.diff.map(function(x){ return x.text; }).join("; ") + ". " : "") : tmp.slice(0, 300) + " ") + "Riferimento originale: " + ref};
     });
   }
@@ -1052,13 +1057,14 @@
     });
   }
   function render(list, results, start, total){
-    var counts = {verde:0, giallo:0, rosso:0, errore:0}, noted = 0, limited = 0, retry = 0, rows = $("rev-rows"), lines = [];
+    var counts = {verde:0, giallo:0, rosso:0, errore:0}, noted = 0, limited = 0, retry = 0, gone = 0, rows = $("rev-rows"), lines = [];
     rows.innerHTML = "";
     results.forEach(function(r, i){
-      counts[r.state]++; if (r.retry) retry++;
+      if (r.retracted) gone++; else counts[r.state]++;
+      if (r.retry) retry++;
       if (r.state === "verde" && r.diff) noted++;
       if (r.state === "verde" && r.limits && r.limits.length) limited++;
-      var lab = LABEL[r.state], n = start + i + 1;
+      var lab = r.retracted ? ["Ritirato","r"] : LABEL[r.state], n = start + i + 1;
       var tr = document.createElement("tr"); tr.setAttribute("role", "row");
       var more = r.state === "verde" && !r.diff ? "" : '<div class="small links-row">Cerca a mano: ' +
         searchLinks(list[i]).map(function(l){ return link(l[1], l[0]); }).join(" · ") + "</div>";
@@ -1067,14 +1073,14 @@
       var tmp = document.createElement("div"); tmp.innerHTML = r.found;
       lines.push(n + ". [" + lab[0] + "] " + list[i] + "\n   " + tmp.textContent);
     });
-    var n = results.length, open = counts.giallo + counts.rosso + counts.errore, left = total - start - n;
+    var n = results.length, open = counts.giallo + counts.rosso + counts.errore + gone, left = total - start - n;
     function many(k, one, more){ return k + " " + (k === 1 ? one : more); }
     var extra = [];
     if (noted) extra.push(noted + " con dati diversi dal catalogo");
     if (limited) extra.push(limited + " con un dato che non abbiamo potuto controllare");
     var said = "Su " + many(n, "riferimento", "riferimenti") + ": " + "<strong>" + many(counts.verde, "trovato", "trovati") + "</strong>" + (extra.length ? " (" + extra.join(", ") + ")" : "") +
       ", " + counts.giallo + " da controllare, " + many(counts.rosso, "non trovato", "non trovati") +
-      (counts.errore ? ", " + counts.errore + " su cui non sappiamo rispondere" : "") + ".";
+      (gone ? ", <strong>" + many(gone, "ritirato", "ritirati") + "</strong>" : "") + (counts.errore ? ", " + counts.errore + " su cui non sappiamo rispondere" : "") + ".";
     var rest = left > 0 ? " <strong>" + (left === 1 ? "Resta 1 riferimento non ancora controllato." : "Restano " + left + " riferimenti non ancora controllati.") + "</strong>" : "";
     $("rev-summary").innerHTML = said + rest;
     show("rev-retry", retry > 0); if ($("rev-retry")) $("rev-retry").textContent = retry === 1 ? "Riprova la riga senza risposta" : "Riprova le " + retry + " righe senza risposta";

@@ -556,6 +556,14 @@ test("dieci modi di scrivere lo stesso libro", () => {
   assert.deepStrictEqual([r.title, r.container, r.year], ["La nascita del catasto", "Studi storici", 2008]);
   assert.strictEqual(X.parseRef("AA.VV., Storia della scuola, Laterza, Roma-Bari 1998.").surname, "");
 });
+test("casi particolari di lettura", () => {
+  const p = (r) => { const x = X.parseRef(r); return [x.surname, x.title, x.year, x.publisher, x.city].join("|"); };
+  assert.strictEqual(p("Orwell, George. 1984. Milano: Mondadori, 1950."), "Orwell|1984|1950|Mondadori|Milano");
+  assert.strictEqual(p("Butler, J. (2004/1990). Gender Trouble. New York: Routledge."), "Butler|Gender Trouble|2004|Routledge|New York");
+  assert.strictEqual(p("BRAUDEL F., Civiltà e imperi del Mediterraneo, 2 voll., Torino, Einaudi, 1953"), "BRAUDEL|Civiltà e imperi del Mediterraneo|1953|Einaudi|Torino");
+  assert.strictEqual(p("Le Goff, J., La nascita del Purgatorio, Einaudi, Torino, 1982."), "Le Goff|La nascita del Purgatorio|1982|Einaudi|Torino");
+  assert.strictEqual(X.parseRef("Smith J, van der Berg K. A trial of something. BMJ 2011;342:d549.").title, "A trial of something");
+});
 test("bibliografia incollata da un PDF: a capo, sillabazione, titoli, numeri di pagina, \"———\"", () => {
   const info = {}, r = X.splitRefs("Riferimenti bibliografici\n\nRossi, M. (2020). La nascita del catasto nel mezzo-\ngiorno d’Italia. Studi storici, 12,\n1-20.\n47\nEco, U. (1977). Come si fa una tesi. Bompiani.\n———, Il nome della rosa, Milano, Bompiani, 1980.\nciao ciao\n", info);
   assert.strictEqual(r.length, 3); assert.ok(r[0].includes("mezzogiorno d’Italia. Studi storici, 12, 1-20."));
@@ -567,6 +575,27 @@ test("indirizzi strani dai cataloghi: nessun link pericoloso", async () => {
   setup({ ...EMPTY, "googleapis.com/books": reply(200, { items: [{ volumeInfo: { title: "Lezioni <img src=x onerror=alert(1)> americane", authors: ["Italo Calvino"], publishedDate: "1988", infoLink: "javascript:alert(1)" } }] }) });
   const r = await X.checkOne("Italo Calvino, Lezioni americane, Milano, Garzanti, 1988");
   assert.ok(!/<img|href="javascript/.test(r.found));
+});
+
+test("voce a capo prima dell'anno, con la riga nuova che sembra un'altra voce", () => {
+  const r = X.splitRefs("CRAINZ, Guido, Il paese mancato. Dal miracolo economico agli anni\nOttanta, Roma, Donzelli, 2003.\nCalvino, Italo. Lezioni americane. Garzanti, 1988.");
+  assert.strictEqual(r.length, 2); assert.ok(r[0].includes("anni Ottanta, Roma"));
+});
+test("catalogo dei ritiri irraggiungibile: due tentativi, poi basta", async () => {
+  let n = 0;
+  setup({ ...conDOI(art("Attention is all you need", ["Vaswani"], 2017)), "openalex.org": () => { n++; throw new TypeError("Failed to fetch"); } });
+  await X.checkAll(Array(4).fill("Vaswani, A. (2017). Attention is all you need. doi:10.1234/abc")); assert.strictEqual(n, 2);
+});
+test("articolo ritirato con titolo corto, cercato senza DOI; \"Retraction\" come argomento non è un ritiro", async () => {
+  setup(cerca(art("RETRACTED ARTICLE: Uno studio annullato", ["Neri"], 1998)));
+  assert.ok((await X.checkOne("Neri, A. (1998). Uno studio annullato. Rivista, 3.")).retracted);
+  setup(cerca(art("Retraction rates in science", ["Neri"], 1998)));
+  assert.strictEqual((await X.checkOne("Neri, A. (1998). Retraction rates in science. Rivista, 3.")).state, "verde");
+});
+test("articolo ritirato: nell'esportazione è \"ritirato\", non \"non trovato\"", async () => {
+  setup(conDOI(art("RETRACTED: Attention is all you need", ["Vaswani"], 2017)));
+  const ref = "Vaswani, A. (2017). Attention is all you need. doi:10.1234/abc", r = await X.checkOne(ref);
+  assert.ok(X.toRIS(X.buildRecords([ref], [r])).includes("articolo ritirato"));
 });
 
 (async () => {
