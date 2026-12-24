@@ -452,6 +452,15 @@ test("Open Library: anno tra le edizioni note, nessun avviso; altrimenti \"non c
   setup(olib(libro)); r = await X.checkOne("Guido Crainz, Il paese mancato, Roma, Donzelli, 1995");
   assert.strictEqual(r.state, "verde"); assert.ok(!r.diff); assert.ok(r.limits[0].includes("l'anno 1995"));
 });
+test("libro: Google ha un'altra edizione, Open Library conosce quella citata: nessun falso allarme", async () => {
+  const google = { items: [{ volumeInfo: { title: "Come si fa una tesi di laurea", authors: ["Umberto Eco"], publishedDate: "1983" } }] };
+  const ol = (anni) => reply(200, { docs: [{ title: "Come si fa una tesi di laurea", author_name: ["Umberto Eco"], first_publish_year: anni[0], publish_year: anni, key: "/w" }] });
+  const ref = "Umberto Eco, Come si fa una tesi di laurea, Milano, Bompiani, 1977";
+  setup({ ...EMPTY, "googleapis.com/books": reply(200, google), "openlibrary.org": ol([1977, 1983]) });
+  let r = await X.checkOne(ref); assert.strictEqual(r.source, "openlibrary"); assert.ok(!r.diff);
+  setup({ ...EMPTY, "googleapis.com/books": reply(200, google), "openlibrary.org": ol([1989]) });
+  r = await X.checkOne(ref); assert.strictEqual(r.source, "googlebooks"); assert.strictEqual(r.diff[0].field, "anno");
+});
 test("solo le pagine non tornano: la nota avvisa che può sbagliare il catalogo (R-61)", async () => {
   setup(cerca(art("Il paese degli archivi", ["Neri"], 2019, { page: "11-20" })));
   assert.ok((await X.checkOne("Neri, A. (2019). Il paese degli archivi. Rivista, 3, 1-10.")).found.includes("guarda la prima pagina"));

@@ -833,9 +833,16 @@
     }
 
     var best = pick(cands);
-    if (best && best.state === "verde") return withISBN(best);
+    // Libro con un anno diverso: prima di segnalarlo si chiede a Open Library, che elenca più edizioni.
+    var otherEdition = best && best.state === "verde" && isBook(best.meta) && (best.diff || []).some(function(d){ return d.field === "anno"; });
+    if (best && best.state === "verde" && !otherEdition) return withISBN(best);
 
-    take(await safe(function(){ return checkOpenLibrary(ref); }));
+    var ol = await safe(function(){ return checkOpenLibrary(ref); });
+    if (otherEdition){
+      finish(ol.res, ref);
+      return withISBN(ol.res && ol.res.state === "verde" && !ol.res.diff && !ol.res.limits.length ? ol.res : best);
+    }
+    take(ol);
     best = withISBN(pick(cands));
     if (best){
       if (best.state === "giallo" && errors.length){ best.found += " " + silent(errors) + ": riprova, l'esito può cambiare."; best.retry = true; }
