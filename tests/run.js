@@ -328,6 +328,55 @@ test("errore temporaneo: secondo tentativo", async () => {
   assert.strictEqual(n, 2);
 });
 
+// ---- dati diversi dal catalogo (R-55) e cognomi interi (R-60) ----
+const ARTICOLO = { type: "journal-article", title: "Un titolo qualunque di prova", year: 2020, years: [2020, 2019],
+  authors: ["Sørensen, Anna", "De Vries, Jan", "Li, Wei"], pages: "123-130" };
+const campi = (ref, m) => X.differences(ref, m || ARTICOLO).map((d) => d.field).join(",");
+test("differenze: nessuna nota se i dati tornano", () => {
+  const t = "Un titolo qualunque di prova";
+  assert.strictEqual(campi(`Sorensen, A., De Vries, J., & Li, W. (2020). ${t}. Rivista, 12(3), 123-130.`), "");
+  assert.strictEqual(campi(`Sørensen, A., De Vries, J., & Li, W. (2019). ${t}. Rivista, 12(3), 123–30.`), "", "anno online, pagine abbreviate");
+  assert.strictEqual(campi(`Sørensen, A. et al. (2020). ${t}. Rivista, 12.`), "", "et al., senza pagine");
+  assert.strictEqual(campi(`Anna Sørensen, Jan De Vries, Wei Li, «${t}», in Rivista, 12 (2020), pp. 123-130`), "", "stile italiano");
+});
+test("differenze: anno, autori e pagine", () => {
+  const t = "Un titolo qualunque di prova";
+  assert.strictEqual(campi(`Sørensen, A., De Vries, J., & Li, W. (2014). ${t}. Rivista, 12(3), 123-130.`), "anno");
+  assert.strictEqual(campi(`Bianchi, L., De Vries, J., & Li, W. (2020). ${t}. Rivista, 12(3), 123-130.`), "autori");
+  assert.strictEqual(campi(`Bianchi, L. et al. (2020). ${t}. Rivista, 12(3), 123-130.`), "autori");
+  assert.strictEqual(campi(`Sørensen, A., De Vries, J., & Li, W. (2020). ${t}. Rivista, 12(3), 200-210.`), "pagine");
+  assert.strictEqual(campi(`Anna Sørensen, Jan De Vries, Wei Li, «${t}», in Rivista, 12 (2014), pp. 9-20`), "anno,pagine");
+});
+test("differenze: DOI, ISBN e anni nel titolo non confondono", () => {
+  const m = { type: "journal-article", title: "L'Italia del 1945", year: 2003, authors: ["Rossi, Mario"], pages: "1-20" };
+  assert.strictEqual(campi("Mario Rossi, «L'Italia del 1945», in Rivista, 12 (2003), pp. 1-20, https://doi.org/10.1000/1999-2001", m), "");
+  assert.strictEqual(campi("Mario Rossi, «L'Italia del 1945», in Rivista, 12 (2008), pp. 1-20", m), "anno");
+  const b = { type: "book", title: "Come si fa una tesi", year: 1977, authors: ["Eco, Umberto", "Neri, Carla"], pages: "" };
+  assert.strictEqual(campi("Umberto Eco, Come si fa una tesi, Milano, Bompiani, 1977, ISBN 978-88-452-0000-1", b), "", "traduttore o curatore in più");
+});
+test("cognomi: parole intere", () => {
+  assert.ok(!X.authorMatch(["Lin"], "Bianchi, L. (2019). Computational Linguistics today."));
+  assert.ok(!X.authorMatch(["Long"], "Bianchi, L. (2019). Titolo. In Proceedings (Long Papers)."));
+  assert.ok(X.authorMatch(["Lin"], "Lin, C. (2019). Computational Linguistics today."));
+});
+test("anno sbagliato con DOI: verde con nota, anche in Zotero", async () => {
+  setup({ ...EMPTY, "api.crossref.org/works/10.": reply(200, { message: { title: ["Attention Is All You Need"], type: "journal-article",
+    author: [{ family: "Vaswani", given: "Ashish" }], issued: { "date-parts": [[2017]] } } }) });
+  const ref = "Vaswani, A. (2011). Attention Is All You Need. doi:10.5555/3295222.3295349";
+  const r = await X.checkOne(ref);
+  assert.strictEqual(r.state, "verde");
+  assert.ok(r.found.includes("anno 2017 nel catalogo, 2011 nel riferimento"));
+  assert.ok(X.toRIS(X.buildRecords([ref], [r])).includes("Dati diversi dal catalogo"));
+});
+test("tra due verdi vince quello senza differenze", async () => {
+  setup({ ...EMPTY,
+    "api.crossref.org/works?": reply(200, { message: { items: [{ DOI: "10.1/r", type: "journal-article", title: ["Lezioni americane"], author: [{ family: "Neri", given: "C." }], issued: { "date-parts": [[1988]] } }] } }),
+    "googleapis.com/books": reply(200, { items: [{ volumeInfo: { title: "Lezioni americane", authors: ["Italo Calvino"], publishedDate: "1988", publisher: "Garzanti" } }] }) });
+  const r = await X.checkOne("Italo Calvino, Lezioni americane, Milano, Garzanti, 1988");
+  assert.strictEqual(r.source, "googlebooks");
+  assert.ok(!r.diff);
+});
+
 (async () => {
   let fail = 0;
   for (const [name, fn] of tests){

@@ -43,7 +43,8 @@ const conta = async (errore, conDoi, scenario) => {
   for (const m of lista) {
     stato = { articolo: m, ricerca: [m], ...scenario };
     const r = await X.checkOne(scrivi(errore(base(m)), conDoi));
-    n[r.state] = (n[r.state] || 0) + 1;
+    const esito = r.state + (r.diff ? " con nota" : "");
+    n[esito] = (n[esito] || 0) + 1;
     if (errore === errori["autori e anno (di 6) sbagliati"] && !conDoi && r.state === "verde") {
       // Quale cognome del catalogo ha "riconosciuto" lo strumento, se gli autori sono tutti cambiati?
       const rif = X.normalize(scrivi(errore(base(m)), conDoi));
