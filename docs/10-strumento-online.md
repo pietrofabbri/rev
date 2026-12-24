@@ -69,6 +69,8 @@ Su GitHub: Settings → Pages → Deploy from a branch → `main` / `(root)` →
 | 19 nov, 2° giro (strumento corretto) | **18** | 1 (ISBN ripetuto, giusto) | 0 | 11, tutti per Google Libri | ISBN scambiato: giallo, giusto. Inventato: non verificato | — | **Non ancora superato** (18 su 20), nessun falso verde. Manca solo la chiave Google Libri (R-40) |
 | 19 nov, 3° giro (con chiave Google Libri) | **23** | 4 (ISBN ripetuto ×2, 2 edizioni simili) | 1 (falso: Curatolo 1911) | 2 | Inventato: rosso. ISBN scambiato: giallo. Entrambi giusti | — | **Superato.** Nessun verde falso |
 
+**24 dic, prova sugli errori noti** (32 articoli e 8 libri, dal cloud, senza Google Libri): anno, autori e pagine sbagliati degli articoli tutti segnalati; falsi allarmi sulle pagine per un convegno registrato male in Crossref; libri di Open Library senza nota sull'anno. Dati e limiti in `tests/dal-vivo/2026-12-24-prove-errori.md`.
+
 ## Ordini
 Oggi: per email. Con D-25 (passo 10 di 18): link di pagamento; dopo il pagamento, **pagina di conferma con numero d'ordine e indirizzo a cui inviare il file**; nella pagina d'ordine, accettazione delle condizioni e due caselle di consenso (registro pubblico, archivio); avviso del pagamento sul telefono del responsabile.
 
