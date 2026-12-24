@@ -1,12 +1,31 @@
 # Condizioni del servizio (bozza 0.9)
 
-Ultimo aggiornamento: 2026-11-22 · **Bozza da far rivedere a un legale prima dell'uso** (passo 7 di 18) · Riscritta sul listino D-28. Il testo pubblico è in `condizioni.html` e deve restare uguale a questo.
+Ultimo aggiornamento: 2026-12-24 (solo le domande; il testo è del 22 novembre) · **Bozza da far rivedere a un legale prima dell'uso** (passo 7 di 18) · Riscritta sul listino D-28. Il testo pubblico è in `condizioni.html` e deve restare uguale a questo (oggi non lo è del tutto: vedi i difetti sotto).
 
-> **Punti da verificare con il legale**
-> - Informazioni precontrattuali per la vendita a distanza ai consumatori (art. 49 del Codice del consumo).
-> - Recesso: 14 giorni (art. 52). L'eccezione per i servizi interamente prestati (art. 59, comma 1, lettera a) vale solo con il consenso espresso del consumatore a iniziare subito e la sua accettazione di perdere il recesso. Va verificato come raccogliere e confermare questo consenso (casella in fase d'ordine, conferma per email) e quanto si paga se il consumatore recede a lavoro iniziato.
-> - Garanzia di rimborso "nessun errore": formulazione e limiti.
-> - Responsabilità, foro, trattamento dei dati.
+## Domande per il legale (rilettura del 24 dicembre)
+In ordine di urgenza. Le prime cinque bloccano la vendita online. Le norme citate vengono da ricerche sul web: gli articoli vanno controllati sul testo ufficiale.
+
+1. **Recesso e consenso a iniziare subito (punto 8).** Come si raccoglie e si conferma il consenso espresso, e la dichiarazione di perdere il recesso a lavoro finito (Codice del consumo, artt. 51 e 52; art. 59, comma 1, lettera a)? Basta una casella più un'email?
+2. **Funzione di recesso online.** Dal 19 giugno 2026 chi vende online ai consumatori dovrebbe offrire un "pulsante di recesso" (art. 54-bis, introdotto dal d.lgs. 209/2025; *da verificare*). Vale anche per un ordine con link di pagamento su un sito statico? Come si realizza?
+3. **Garanzia sul verde (punto 5).** Oggi non ha scadenza e rimborsa tutto anche per un solo dato sbagliato su 200 fonti. Si può mettere un termine, per esempio 30 giorni? Si può rimborsare solo per errori rilevanti?
+4. **Recesso a lavoro iniziato (punto 8).** L'importo dovuto è proporzionale al lavoro fatto (art. 57, comma 3)? Come si calcola: per fonti controllate o per ore?
+5. **Prima dell'ordine.** Quali informazioni vanno mostrate (art. 49)? Il prezzo deve comprendere le imposte? Quale scritta serve sul pulsante che obbliga a pagare?
+6. **"Nessun errore, rimborso" (punto 5).** Chi verifica incassa solo se trova un errore: può sembrare un conflitto di interessi e indebolire il rapporto. La formula regge? Chi decide se una segnalazione contestata è un errore?
+7. **Definizione di errore (punto 2).** Il contratto rimanda alla pagina del sito "alla data dell'ordine". Va allegata una copia? Un sottotitolo mancante o l'anno online diverso da quello a stampa sono errori?
+8. **File cancellati alla consegna (punto 9).** Se il cliente contesta dopo, il Fornitore non ha più il testo. Si può conservare per un periodo breve e dichiarato? Per quanto?
+9. **Dati personali (punto 9).** Il rapporto conserva nome e titolo dell'opera, che sono dati personali: il testo parla solo di dati pubblici. Per quanto si tiene? I servizi di IA usati vanno indicati come responsabili del trattamento?
+10. **"Nessun dato è usato per addestrare modelli" (punto 9).** La promessa dipende dai fornitori di IA. Come si formula, e quale contratto serve con loro?
+11. **Limite di responsabilità (punto 12).** Il limite al prezzo pagato è valido verso un consumatore, o rischia di essere una clausola vessatoria?
+12. **Foro e reclami (punto 14).** La clausola sul foro va bene così? Va indicato un modo per reclamare fuori dal tribunale? Quale?
+13. **Tesi e regole dell'università.** Serve una frase in cui lo studente dichiara di aver controllato le regole del suo ateneo?
+
+**Difetti del testo da correggere nella versione 1.0, dopo le risposte**
+- I due testi non sono uguali: la pagina pubblica dice "materie escluse" senza dire quali; qui c'è "giurisprudenza, D-10", un codice interno che un cliente non capisce.
+- Al punto 6 non è detto se "giorni lavorativi" comprende il sabato, né quando parte il termine se i file arrivano incompleti.
+- Al punto 7 manca il caso del cliente che non risponde alla proposta di cambiare fascia.
+- Il punto 11 rimanda al "testo indicato nel listino"; la pagina pubblica rimanda alla "pagina dei libri".
+
+## Testo
 
 1. **Fornitore.** Il servizio è reso da [nome e cognome], P.IVA [numero], [indirizzo], [email], di seguito "il Fornitore".
 2. **Oggetto.** Verifica dei riferimenti bibliografici di un testo secondo il listino, la definizione di errore e il metodo pubblicati sul sito alla data dell'ordine: esistenza delle opere, esattezza dei dati bibliografici e, dove previsto e se la fonte è consultabile, coerenza tra la fonte e la frase che la cita. Il Fornitore non valuta la correttezza delle tesi, la qualità del testo né la sua origine umana o artificiale, e non scrive né modifica il testo.
