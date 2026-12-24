@@ -15,9 +15,9 @@
     "nel nella con per tra fra sul sulla che of in on to an a des les du de et pour par dans der die das und von zu im").split(" "));
   function normalize(s){
     return (s||"").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"")
-      .replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+      .replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
   }
-  function tokens(s){ return normalize(s).split(" ").filter(function(w){ return w.length >= 3 && !STOP.has(w); }); }
+  function tokens(s){ return normalize(s).split(" ").filter(function(w){ return (w.length >= 3 || /^\d+$/.test(w)) && !STOP.has(w); }); }
   // Quota delle parole del titolo trovato che compaiono nel riferimento.
   function titleSimilarity(candidateTitle, ref){
     var t = tokens(candidateTitle); if (!t.length) return 0;
@@ -377,7 +377,9 @@
     if (ct && p.title){
       var lost = book ? [] : missingWords(tokens(noPar), ref);
       var extra = missingWords(tokens(book ? mainTitle(p.title) : p.title), ct + " " + (meta.subtitle || "") + " " + (meta.container || ""));
-      if (lost.length || extra.length) out.push({field:"titolo", other: extra.length > 0, text:"titolo «" + ct + "» nel catalogo"});
+      // Manca solo la fine (sottotitolo tolto): nota. Manca una parola in mezzo ("non", "not") o ce n'è una in più: può essere un'altra opera.
+      var all = tokens(noPar), tail = lost.length && lost.join(" ") === all.slice(-lost.length).join(" ");
+      if (lost.length || extra.length) out.push({field:"titolo", other: extra.length > 0 || !!(lost.length && !tail), text:"titolo «" + ct + "» nel catalogo"});
     }
     // Anno: online e a stampa possono differire, basta che torni uno dei due.
     var years = (meta.years && meta.years.length ? meta.years : [meta.year]).filter(Boolean), mine = refYears(ref, p);
@@ -619,7 +621,7 @@
     var a = assess(t, subtitle, names, years, ref, p);
     var whole = tokens(t).length >= 4 && share(t, ref) >= 0.85;     // titolo intero dentro il riferimento, anche se la lettura dello stile è fallita
     var same = a.sim >= 0.85 || (whole && a.aM && a.yM);
-    if (same && (a.aM || (a.noAuthors && a.yM) || !authorText(ref, p).trim() || (p.style === "?" && a.yM))) res.state = "verde";
+    if (same && (a.aM || (a.noAuthors && a.yM) || !authorText(ref, p).trim() || (p.style === "?" && a.yM && tokens(t).length >= 4))) res.state = "verde";
     else if (a.sim >= 0.6 && a.aM && a.yM) res.state = "verde";       // titolo un po' diverso: lo dice la nota
     else res.state = "giallo";
     res.found = base;
@@ -852,6 +854,7 @@
     if (other) return {state:"errore", found:other};
     if (errors.length) return {state:"errore", retry:true, found:"Non lo sappiamo: " + silent(errors) + " e gli altri cataloghi non conoscono l'opera. Riprova tra qualche minuto."};
     if (!parseRef(ref).title) return {state:"errore", found:"Non siamo riusciti a riconoscere autore e titolo, e la ricerca con la riga intera non dà risultati. Prova a scriverlo così: Autore, Titolo, Città, Editore, anno."};
+    if ((ref.match(/[^\p{Script=Latin}\P{L}]/gu) || []).length > ref.length * .2) return {state:"errore", found:"Riferimento in un alfabeto non latino: questi cataloghi lo conoscono poco, quindi \"non trovato\" non direbbe nulla. Va controllato a mano."};
     return {state:"rosso", found:"Non trovato nei cataloghi consultati (Crossref, Google Libri, Open Library). Può essere un'opera non catalogata online oppure un riferimento errato: va controllato a mano."};
   }
 
@@ -975,7 +978,7 @@
     // OPAC SBN per parole chiave: cognome + prime parole del titolo.
     // Prova del 19 nov: "Fofi" da solo dà 1.115 documenti, "Fofi senza Lenin" ne dà 2.
     var p = parseRef(ref), sur = p.surname || "";
-    var words = tokens(mainTitle(p.title || "")).slice(0, 4).join(" ");
+    var words = tokens(mainTitle(p.title || "")).filter(function(w){ return w.length >= 3; }).slice(0, 4).join(" ");
     var kw = (sur + " " + words).trim();
     if (sur && sur.length >= 3 && kw.length > sur.length){
       links.push(["OPAC SBN", "https://opac.sbn.it/risultati-ricerca-avanzata?fieldstruct%5B1%5D=ricerca.parole_tutte%3A4%3D6" +

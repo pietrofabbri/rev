@@ -411,6 +411,20 @@ test("mai verde: una parola del titolo sostituita", async () => {
   const r = await X.checkOne("Neri, A. (2019). Deep learning models for early detection of liver cancer in smokers. Rivista.");
   assert.strictEqual(r.state, "giallo"); assert.ok(r.found.includes("lung cancer"));
 });
+test("mai verde: un \"not\" tolto, un numero cambiato, una riga illeggibile con titolo di una parola", async () => {
+  setup(cerca(art("Coffee does not reduce mortality in adults with diabetes", ["Neri"], 2019)));
+  assert.strictEqual((await X.checkOne("Neri, A. (2019). Coffee does reduce mortality in adults with diabetes. Rivista.")).state, "giallo");
+  setup(cerca(art("Effects of vitamin D in phase 2 trials of asthma", ["Neri"], 2019)));
+  assert.strictEqual((await X.checkOne("Neri, A. (2019). Effects of vitamin D in phase 3 trials of asthma. Rivista.")).state, "giallo");
+  setup(conDOI(art("Memoria", ["Neri"], 2019)));
+  assert.strictEqual((await X.checkOne("Memoria e altre cose 2019 doi:10.1234/abc")).state, "giallo");
+});
+test("alfabeti non latini: si confrontano, e se non si trova nulla \"non lo sappiamo\"", async () => {
+  setup({ ...EMPTY }); let r = await X.checkOne("Иванов, И. (2015). История русской библиографии. Москва: Наука.");
+  assert.strictEqual(r.state, "errore"); assert.ok(r.found.includes("alfabeto non latino"));
+  setup(conDOI(art("История русской библиографии", ["Иванов"], 2015)));
+  assert.strictEqual((await X.checkOne("Иванов, И. (2015). История русской библиографии. Москва: Наука. doi:10.1234/abc")).state, "verde");
+});
 test("sottotitolo mancante: verde con nota sul titolo", async () => {
   setup(cerca(art("Il paese degli archivi: storia di una rivoluzione silenziosa", ["Neri"], 2019)));
   const r = await X.checkOne("Neri, A. (2019). Il paese degli archivi. Rivista, 3.");
