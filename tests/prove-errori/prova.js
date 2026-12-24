@@ -1,7 +1,7 @@
 // Prova dello strumento su bibliografie con errori noti.
 //   node tests/prove-errori/prova.js            cataloghi simulati, senza rete
 //   node tests/prove-errori/prova.js -v         come sopra, con i messaggi dello strumento
-//   node tests/prove-errori/prova.js --vivo     cataloghi veri, e confronto con la simulazione (circa 5 minuti)
+//   node tests/prove-errori/prova.js --vivo     cataloghi veri, e confronto con la simulazione (circa un quarto d'ora)
 //        aggiungendo --salva FILE le risposte dei cataloghi restano in un file
 //   node tests/prove-errori/prova.js --rileggi FILE   la stessa prova con le risposte salvate, senza rete
 // Nella simulazione Crossref risponde con dati bibliografici veri (casi.json) e
