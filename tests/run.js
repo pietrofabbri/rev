@@ -475,6 +475,21 @@ test("libro: Google ha un'altra edizione, Open Library conosce quella citata: ne
   setup({ ...EMPTY, "googleapis.com/books": reply(200, google), "openlibrary.org": ol([1989]) });
   r = await X.checkOne(ref); assert.strictEqual(r.source, "googlebooks"); assert.strictEqual(r.diff[0].field, "anno");
 });
+test("libro abbinato a una sua recensione: i dati della recensione non contano (R-70)", async () => {
+  const rec = art("Le città invisibili", ["Ricciardelli", "Calvino"], 1973, { page: "542", "container-title": ["Books Abroad"] });
+  const ref = "Calvino, I. (1972). Le città invisibili. Torino: Einaudi.";
+  const libro = { title: "Le città invisibili", author_name: ["Italo Calvino"], first_publish_year: 1972, publish_year: [1972], key: "/w" };
+  setup(cerca(rec)); let r = await X.checkOne(ref);
+  assert.strictEqual(r.state, "verde"); assert.ok(!r.diff); assert.ok(r.found.includes("recensione") && r.limits[0].includes("anno"));
+  setup({ ...cerca(rec), "openlibrary.org": reply(200, { docs: [libro] }) });
+  assert.strictEqual((await X.checkOne(ref)).source, "openlibrary");
+  // Un libro con l'anno sbagliato non si nasconde dietro la recensione.
+  setup({ ...cerca(rec), "googleapis.com/books": reply(200, { items: [{ volumeInfo: { title: "Le città invisibili", authors: ["Italo Calvino"], publishedDate: "1972" } }] }) });
+  r = await X.checkOne("Calvino, I. (1962). Le città invisibili. Torino: Einaudi."); assert.strictEqual(r.source, "googlebooks"); assert.strictEqual(r.diff[0].field, "anno");
+  setup(cerca(rec)); assert.notStrictEqual((await X.checkOne("Moravia, A. (1972). Le città invisibili. Torino: Einaudi.")).state, "verde");
+  // Un articolo vero resta confrontato come prima.
+  setup(cerca(rec)); assert.ok((await X.checkOne("Ricciardelli, M., Calvino, I. (1983). Le città invisibili. Books Abroad, 47(3), 542.")).diff);
+});
 test("solo le pagine non tornano: la nota avvisa che può sbagliare il catalogo (R-61)", async () => {
   setup(cerca(art("Il paese degli archivi", ["Neri"], 2019, { page: "11-20" })));
   assert.ok((await X.checkOne("Neri, A. (2019). Il paese degli archivi. Rivista, 3, 1-10.")).found.includes("guarda la prima pagina"));

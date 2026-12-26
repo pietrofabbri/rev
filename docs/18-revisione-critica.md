@@ -187,6 +187,7 @@ Revisione file per file del manuale alla luce di P-01…P-08. Ogni ritrovamento 
 | R-67 | A | `checker.js` | **Crossref chiede spesso di rallentare (429)** e nel browser questo arriva come un guasto qualunque. Lo strumento insisteva con tre domande alla volta e poi segnava errore | **Corretto:** una domanda alla volta, attese crescenti con avviso, poi ci si ferma. Pulsanti "Interrompi" e "Riprova" |
 | R-68 | B | `checker.js` · index.html | **Oltre 30 riferimenti** il resto era ignorato: alla fine si leggeva solo "Fatto." | **Corretto:** si dice quanti ne restano, con il pulsante per continuare |
 | R-69 | B | `checker.js` | **Etichette fuorvianti.** Un articolo ritirato era "Non trovato". Leggi, siti e tesi di laurea uscivano rossi, anche se nessuno di questi cataloghi li registra. I DOI di altre agenzie (mEDRA, usata da riviste italiane) uscivano rossi | **Corretto:** etichette "Ritirato" e "Non lo sappiamo", con dove cercare. Per i DOI si chiede a doi.org: **da provare dal sito**, dal cloud non si raggiunge |
+| R-70 | B | `checker.js` | **Un libro abbinato a una sua recensione.** Con i cataloghi veri (26 dic) tre libri italiani giusti su cinque uscivano con anno e autore «diversi»: erano quelli di una recensione su una rivista americana, registrata in Crossref con lo stesso titolo | Corretto: la recensione non si confronta, si cerca il libro in Open Library; se non c'è, è scritto che anno, editore e pagine non sono controllati |
 
 ---
 

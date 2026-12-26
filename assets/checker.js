@@ -675,6 +675,9 @@
     if (exists === false && hit.state === "rosso") return {state:"rosso", source:"doi", found: say + " E nessun catalogo conosce l'opera: va controllato a mano."};
     return {state:"errore", source:"doi", retry:true, found: say + " Potrebbe essere registrato altrove: apri " + open + ". Se il link non funziona, il DOI è sbagliato."};
   }
+  // Un libro (città ed editore) abbinato a un articolo di rivista con lo stesso titolo: è una recensione.
+  // Il suo anno e il suo autore non sono quelli del libro, quindi non si confrontano (R-70).
+  function isReview(meta, parsed){ return meta.type === "journal-article" && !!parsed.city && !!parsed.publisher && !parsed.container; }
   async function checkCrossrefSearch(ref){
     var data = await getJSON("https://api.crossref.org/works?rows=3&select=DOI,title,subtitle,author,issued,published-print,published-online,type,container-title,volume,issue,page,publisher&query.bibliographic=" + encodeURIComponent(ref.slice(0,300)),
       {shape:function(j){ return !!(j && j.message && Array.isArray(j.message.items)); }});
@@ -689,6 +692,10 @@
       " (" + (yearOf(best.it) || "anno n.d.") + "), DOI " + esc(doi) + ".";
     var gone = doi ? await checkRetraction(doi, meta.title) : false;
     if (gone && a.state === "verde") return {state:"rosso", found: found + " <strong>Risulta ritirato (retracted).</strong>", source:"crossref", meta:meta, retracted:true};
+    if (a.state === "verde" && isReview(meta, parsed))
+      return {state:"verde", source:"crossref", weak:true, review:true, limits:["anno, editore e pagine del libro"],
+        found:"Crossref conosce una recensione di questo libro: " + link("https://doi.org/" + doi, meta.title) + " (" + (yearOf(best.it) || "anno n.d.") + (meta.container ? ", " + esc(meta.container) : "") + ").",
+        meta:{source:"Crossref", type:"book", title:meta.title, authors:parsed.authors || [], year:null}};
     if (a.state === "giallo") found += partial(a.sim, a.aM, a.yM, a.year, yearOf(best.it), a.noAuthors);
     return {state:a.state, found:found, source:"crossref", meta:meta, weak:!a.aM, limits: gone === null && a.state === "verde" ? [NO_RETRACTION] : []};
   }
@@ -771,7 +778,7 @@
   function pick(cands){
     var best = null;
     // A parità di esito vince chi ha i dati uguali al riferimento, poi chi ha controllato di più.
-    function rank(c){ return RANK[c.state] - (c.diff ? .5 : 0) - (c.limits && c.limits.length ? .2 : 0) - (c.weak ? .1 : 0); }
+    function rank(c){ return RANK[c.state] - (c.diff ? .5 : 0) - (c.limits && c.limits.length ? .2 : 0) - (c.weak ? .1 : 0) - (c.review ? .5 : 0); }
     cands.forEach(function(c){ if (c && (!best || rank(c) > rank(best))) best = c; });
     return best;
   }
@@ -837,7 +844,7 @@
     var best = pick(cands);
     // Libro con un anno diverso: prima di segnalarlo si chiede a Open Library, che elenca più edizioni.
     var otherEdition = best && best.state === "verde" && isBook(best.meta) && (best.diff || []).some(function(d){ return d.field === "anno"; });
-    if (best && best.state === "verde" && !otherEdition) return withISBN(best);
+    if (best && best.state === "verde" && !otherEdition && !best.review) return withISBN(best);
 
     var ol = await safe(function(){ return checkOpenLibrary(ref); });
     if (otherEdition){
