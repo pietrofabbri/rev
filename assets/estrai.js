@@ -92,17 +92,31 @@
     var base = (root.REV_ASSETS || "assets/") + "vendor/pdfjs/";
     var pdfjs = await import(new URL(base + "pdf.mjs", root.location.href).href);
     pdfjs.GlobalWorkerOptions.workerSrc = new URL(base + "pdf.worker.mjs", root.location.href).href;
-    var doc = await pdfjs.getDocument({data: new Uint8Array(buf)}).promise, lines = [];
+    var doc = await pdfjs.getDocument({data: new Uint8Array(buf)}).promise, pages = [];
     for (var i = 1; i <= doc.numPages; i++){
-      var c = await (await doc.getPage(i)).getTextContent(), line = "", lastY = null;
+      var c = await (await doc.getPage(i)).getTextContent(), line = "", lastY = null, lines = [];
       c.items.forEach(function(it){
         var y = it.transform[5];
         if (lastY !== null && Math.abs(y - lastY) > 2){ if (line.trim()) lines.push(line.trim()); line = ""; }
         line += it.str; lastY = y;
       });
       if (line.trim()) lines.push(line.trim());
+      pages.push(lines);
     }
-    return {paragraphs: joinPdfLines(lines), notes: [], kind:"pdf"};
+    return {paragraphs: joinPdfLines(stripRunning(pages)), notes: [], kind:"pdf"};
+  }
+  // Numeri di pagina e testatine che si ripetono non fanno parte del testo.
+  function stripRunning(pages){
+    var seen = {}, key = function(l){ return l.replace(/\d+/g, "#").trim(); };
+    // tra i bordi della pagina: le prime due righe e le ultime due, nell'ordine in cui il PDF le scrive
+    var edge = function(ls, i){ return i < 2 || i >= ls.length - 2; };
+    pages.forEach(function(ls){ var mine = {}; ls.forEach(function(l, i){ if (edge(ls, i) && l.length < 90) mine[key(l)] = 1; }); Object.keys(mine).forEach(function(k){ seen[k] = (seen[k] || 0) + 1; }); });
+    var out = [];
+    pages.forEach(function(ls, n){ ls.forEach(function(l, i){
+      if (edge(ls, i) && ls.length > 4 && (/^[-–—\s]*\d{1,4}[-–—\s]*$/.test(l) || (l.length < 90 && pages.length >= 3 && seen[key(l)] >= Math.max(3, pages.length * 0.4)))) return;
+      out.push(l);
+    }); });
+    return out;
   }
   // Nei PDF una voce di bibliografia va a capo su più righe: le riuniamo.
   var ENTRY_START = /^([A-ZÀ-Ý][A-ZÀ-Ý'’\- ]{1,}|[A-ZÀ-Ý][a-zà-ÿ'’\-]+(\s+[A-ZÀ-Ý][a-zà-ÿ'’\-]+){0,2}),\s/;
@@ -191,7 +205,7 @@
     throw new Error("Formato non letto: usa un file Word (.docx), PDF o di testo.");
   }
 
-  var api = {unzip:unzip, paragraphs:paragraphs, notesFrom:notesFrom, readDocx:readDocx, joinPdfLines:joinPdfLines, decodeText:decodeText,
+  var api = {unzip:unzip, paragraphs:paragraphs, notesFrom:notesFrom, readDocx:readDocx, joinPdfLines:joinPdfLines, stripRunning:stripRunning, decodeText:decodeText,
     findBibliography:findBibliography, analyzeNotes:analyzeNotes, noteSurname:noteSurname, readFile:readFile};
   root.REV_ESTRAI = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

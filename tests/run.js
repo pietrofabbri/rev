@@ -251,6 +251,12 @@ test("Testo semplice: codifiche vecchie, e parole spezzate nei PDF", () => {
   for (const b of [Buffer.from(testo), Buffer.from("\ufeff" + testo), Buffer.from("\ufeff" + testo, "utf16le"), Buffer.from([80,101,114,99,104,233,32,108,146,101,116,224,32,232,32,99,111,115,236,46])]) assert.strictEqual(E.decodeText(b), testo);
   assert.strictEqual(E.joinPdfLines(["La responsabi-", "lità dal 1939-", "1945 è nota"])[0].text, "La responsabilità dal 1939-1945 è nota");
 });
+test("PDF: via numeri di pagina e testatine, resta il testo", () => {
+  const pagina = (n) => ["Capitolo primo", "Testo uno di pagina " + n + ".", "Altra riga " + "abc"[n - 1] + ".", "Nel 1950 finì.", "Riga quarta " + "xyz"[n - 1] + ".", String(n)];
+  const r = E.stripRunning([1, 2, 3].map(pagina));
+  assert.ok(!r.includes("Capitolo primo") && !r.includes("2")); assert.strictEqual(r.filter((l) => l === "Nel 1950 finì.").length, 3);
+  assert.deepStrictEqual(E.stripRunning([["Titolo", "1950"]]), ["Titolo", "1950"]);
+});
 test("Ibidem nella prima nota", () => {
   const r = E.analyzeNotes(["Ibidem, p. 3.", "FOFI, Goffredo, Il ’68 senza Lenin, Roma, e/o, 1998.", "a", "b", "c"], ["FOFI, Goffredo, Il ’68 senza Lenin, Roma, e/o, 1998."]);
   assert.strictEqual(r.rinvioIniziale, true);
