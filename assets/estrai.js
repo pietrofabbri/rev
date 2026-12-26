@@ -39,7 +39,20 @@
   }
 
   // ---------- Word ----------
+  // Via le copie: testo spostato con le revisioni e versione di riserva dei riquadri. I riquadri vanno in coda al paragrafo che li ospita.
+  function clean(xml){
+    xml = xml.replace(/<mc:Fallback[ >][\s\S]*?<\/mc:Fallback>/g, "").replace(/<w:moveFrom [\s\S]*?<\/w:moveFrom>/g, "").replace(/<w:p(?:\s[^>]*)?\/>/g, "");
+    if (xml.indexOf("<w:txbxContent") < 0) return xml;
+    var out = "", boxes = [], depth = 0, from = 0, last = 0, re = /<w:txbxContent[^>]*>|<\/w:txbxContent>|<\/w:p>/g, m;
+    while ((m = re.exec(xml))){
+      if (m[0] === "</w:p>"){ if (!depth && boxes.length){ out += xml.slice(last, re.lastIndex) + boxes.join(""); boxes = []; last = re.lastIndex; } }
+      else if (m[0][1] !== "/"){ if (!depth++){ out += xml.slice(last, m.index); from = re.lastIndex; } }
+      else if (depth && !--depth){ boxes.push(clean(xml.slice(from, m.index))); last = re.lastIndex; }
+    }
+    return out + xml.slice(last);
+  }
   function paragraphs(xml){
+    xml = clean(xml);
     var out = [], re = /<w:p[ >][\s\S]*?<\/w:p>/g, m;
     while ((m = re.exec(xml))){
       var style = (m[0].match(/<w:pStyle w:val="([^"]+)"/) || [])[1] || "";
@@ -49,9 +62,9 @@
     return out;
   }
   function runsText(px){
-    var parts = [], re = /<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>|<w:tab\/>|<w:br[^>]*\/>/g, m;
-    while ((m = re.exec(px))) parts.push(m[1] != null ? m[1] : " ");
-    return parts.join("").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&")
+    var parts = [], re = /<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>|<w:tab\/>|<w:br[^>]*\/>|<w:cr\/>|<w:noBreakHyphen\/>/g, m;
+    while ((m = re.exec(px))) parts.push(m[1] != null ? m[1] : /noBreak/.test(m[0]) ? "-" : " ");
+    return parts.join("").replace(/&#(x[0-9a-f]+|\d+);/gi, function(all, c){ var n = /^x/i.test(c) ? parseInt(c.slice(1), 16) : +c; return n > 0 && n <= 0x10ffff && n !== 38 && n !== 60 ? String.fromCodePoint(n) : n === 38 ? "&amp;" : n === 60 ? "&lt;" : all; }).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&")
       .replace(/\s+/g," ").trim();
   }
   function notesFrom(xml, tag){
@@ -65,6 +78,10 @@
   }
   async function readDocx(buf){
     var f = await unzip(buf, ["word/document.xml","word/footnotes.xml","word/endnotes.xml"]);
+    if (!f["word/document.xml"]){ // Word online a volte lo chiama document2.xml: il nome giusto sta nell'indice del file
+      var rels = (await unzip(buf, ["_rels/.rels"]))["_rels/.rels"] || "", rel = (rels.match(/<Relationship [^>]*\/officeDocument"[^>]*>/) || [""])[0], target = (rel.match(/Target="\/?([^"]+)"/) || [])[1];
+      if (target) f["word/document.xml"] = (await unzip(buf, [target]))[target];
+    }
     if (!f["word/document.xml"]) throw new Error("Nel file non c'è il testo del documento.");
     var notes = notesFrom(f["word/footnotes.xml"] || "", "footnote").concat(notesFrom(f["word/endnotes.xml"] || "", "endnote"));
     return {paragraphs: paragraphs(f["word/document.xml"]), notes: notes, kind:"docx"};
@@ -96,6 +113,7 @@
       var prev = out[out.length - 1];
       if (isHead || !prev || prev.heading || ENTRY_START.test(l) || /\.\s*$/.test(prev.text) && /^[A-ZÀ-Ý«"“]/.test(l))
         out.push({text:l, heading:isHead});
+      else if (/[a-zà-ÿ]-$/.test(prev.text) && /^[a-zà-ÿ]/.test(l)) prev.text = prev.text.slice(0, -1) + l; // parola spezzata a fine riga
       else prev.text += (/-$/.test(prev.text) ? "" : " ") + l;
     });
     return out;
@@ -159,15 +177,21 @@
     return res;
   }
 
+  // Testo semplice: UTF-8, oppure UTF-16 e Windows-1252 dei file più vecchi.
+  function decodeText(buf){
+    var b = new Uint8Array(buf), utf16 = b[0] === 0xff && b[1] === 0xfe ? "utf-16le" : b[0] === 0xfe && b[1] === 0xff ? "utf-16be" : "";
+    if (utf16) return new TextDecoder(utf16).decode(b);
+    try { return new TextDecoder("utf-8", {fatal:true}).decode(b); } catch (e){ return new TextDecoder("windows-1252").decode(b); }
+  }
   async function readFile(file){
     var buf = await file.arrayBuffer(), name = (file.name || "").toLowerCase();
     if (/\.docx$/.test(name)) return readDocx(buf);
     if (/\.pdf$/.test(name)) return readPdf(buf);
-    if (/\.(txt|md)$/.test(name)) return {paragraphs: new TextDecoder().decode(buf).split(/\r?\n/).map(function(t){ return {text:t.trim(), heading:false}; }).filter(function(p){ return p.text; }), notes:[], kind:"txt"};
+    if (/\.(txt|md)$/.test(name)) return {paragraphs: decodeText(buf).split(/\r\n|\r|\n/).map(function(t){ return {text:t.trim(), heading:false}; }).filter(function(p){ return p.text; }), notes:[], kind:"txt"};
     throw new Error("Formato non letto: usa un file Word (.docx), PDF o di testo.");
   }
 
-  var api = {unzip:unzip, paragraphs:paragraphs, notesFrom:notesFrom, readDocx:readDocx, joinPdfLines:joinPdfLines,
+  var api = {unzip:unzip, paragraphs:paragraphs, notesFrom:notesFrom, readDocx:readDocx, joinPdfLines:joinPdfLines, decodeText:decodeText,
     findBibliography:findBibliography, analyzeNotes:analyzeNotes, noteSurname:noteSurname, readFile:readFile};
   root.REV_ESTRAI = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

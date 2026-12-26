@@ -239,6 +239,18 @@ test("Word: bibliografia finale e note a piè di pagina", async () => {
   assert.strictEqual(r.nonCitate.length, 1);
   assert.ok(r.nonCitate[0].startsWith("BRUNETTA"));
 });
+test("Word: riquadri, spostamenti, trattini e caratteri scritti a numero", () => {
+  const t = (s) => "<w:r><w:t>" + s + "</w:t></w:r>", legge = (x) => E.paragraphs(x).map((p) => p.text);
+  const box = "<w:txbxContent><w:p>" + t("Riquadro.") + "</w:p></w:txbxContent>";
+  assert.deepStrictEqual(legge("<w:p>" + t("Prima. ") + '<w:r><mc:AlternateContent><mc:Choice Requires="wps">' + box + "</mc:Choice><mc:Fallback>" + box + "</mc:Fallback></mc:AlternateContent></w:r>" + t("Dopo.") + "</w:p>"), ["Prima. Dopo.", "Riquadro."]);
+  assert.deepStrictEqual(legge('<w:p w:rsidR="1"/><w:p><w:moveFrom w:id="1">' + t("Spostata.") + "</w:moveFrom>" + t("Resta.") + '</w:p><w:p><w:moveTo w:id="2">' + t("Spostata.") + "</w:moveTo></w:p>"), ["Resta.", "Spostata."]);
+  assert.deepStrictEqual(legge("<w:p>" + t("1939") + "<w:r><w:noBreakHyphen/></w:r>" + t("1945, l&#8217;et&#xE0; &#60;b&#62; &amp;lt;") + "</w:p>"), ["1939-1945, l’età <b> &lt;"]);
+});
+test("Testo semplice: codifiche vecchie, e parole spezzate nei PDF", () => {
+  const testo = "Perché l’età è così.";
+  for (const b of [Buffer.from(testo), Buffer.from("\ufeff" + testo), Buffer.from("\ufeff" + testo, "utf16le"), Buffer.from([80,101,114,99,104,233,32,108,146,101,116,224,32,232,32,99,111,115,236,46])]) assert.strictEqual(E.decodeText(b), testo);
+  assert.strictEqual(E.joinPdfLines(["La responsabi-", "lità dal 1939-", "1945 è nota"])[0].text, "La responsabilità dal 1939-1945 è nota");
+});
 test("Ibidem nella prima nota", () => {
   const r = E.analyzeNotes(["Ibidem, p. 3.", "FOFI, Goffredo, Il ’68 senza Lenin, Roma, e/o, 1998.", "a", "b", "c"], ["FOFI, Goffredo, Il ’68 senza Lenin, Roma, e/o, 1998."]);
   assert.strictEqual(r.rinvioIniziale, true);
